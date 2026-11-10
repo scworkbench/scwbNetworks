@@ -6,3 +6,4 @@ wb_operation_pack_load("scwbNetworks");wb_operation_pack_load("scwbNetworkOwnedG
 source("scientific_helpers.R");stopifnot(test_scientific_helpers())
 source("network_contracts.R")
 run_network_contracts(tempfile("network-contract-"))
+source("import_contracts.R");stopifnot(test_import_contracts(tempfile("import-contract-")))
