@@ -23,6 +23,11 @@ test_propagation_science <- function() {
   # Additional sparse solve on the same independently constructed operator.
   sparse<-as.numeric(Matrix::solve(Matrix::Diagonal(2*n)-(1-r)*Matrix::t(Matrix::Matrix(A,sparse=TRUE)),r*seed))
   stopifnot(max(abs(expected-sparse))<1e-10)
+  if(r<1&&sum(seed)>0){
+   direct_graph<-igraph::graph_from_adjacency_matrix(A,mode='directed',weighted=TRUE,diag=TRUE)
+   direct<-igraph::page_rank(direct_graph,algo='prpack',directed=TRUE,damping=1-r,personalized=seed/sum(seed),weights=igraph::edge_attr(direct_graph,'weight'))$vector*sum(seed)
+   stopifnot(max(abs(expected-direct))<1e-7)
+  }
   expected
  }
  check<-function(n,a,b,w,sign,s,r=.2,direction='directed',traversal='out') {
@@ -59,6 +64,8 @@ test_propagation_science <- function() {
  a<-f(g,t,defaults(edge_mode='unsigned',sign_attribute=NULL,score_mode='nonnegative'))
  b<-f(g,t,defaults(edge_mode='unsigned',sign_attribute=NULL,score_mode='signed'))
  stopifnot(max(abs(a$node_scores$net-b$node_scores$net))<1e-10)
+ unequal<-f(g,data.frame(node_id=g$nodes,score=c(1,-10,0)),defaults(edge_mode='unsigned',sign_attribute=NULL))
+ stopifnot(abs(sum(unequal$node_scores$positive)-1)<1e-9,abs(sum(unequal$node_scores$negative)-10)<1e-9)
  zero<-f(g,transform(t,score=0),defaults());stopifnot(all(zero$node_scores$magnitude==0),!zero$run_summary$backend_executed,is.na(zero$run_summary$backend_mass))
  empty<-f(g,t[FALSE,],defaults());stopifnot(all(empty$node_scores$magnitude==0))
  ng<-fixture(0,integer(),integer());e<-f(ng,data.frame(node_id=character(),score=numeric()),defaults());stopifnot(nrow(e$node_scores)==0)

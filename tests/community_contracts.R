@@ -17,6 +17,12 @@ test_community_science <- function() {
   internal/total-resolution*sum(vapply(unique(m),function(c)(sum(degree[m==c])/(2*total))^2,numeric(1)))
  }
  stopifnot(abs(out$run_summary$modularity-literal_modularity(m,a,b,w,1))<1e-12)
+ for(group in unique(m)){
+  r<-out$communities[out$communities$community_id==group,]
+  inside<-m[a]==group & m[b]==group;crossing<-xor(m[a]==group,m[b]==group)
+  literal_strength<-sum(w*(as.numeric(m[a]==group)+as.numeric(m[b]==group)))
+  stopifnot(r$nodes==sum(m==group),abs(r$internal_weight-sum(w[inside]))<1e-12,abs(r$cut_weight-sum(w[crossing]))<1e-12,abs(r$total_strength-literal_strength)<1e-12)
+ }
  # Direct backend on literal input, seed scope separate from implementation helper.
  top<-igraph::make_empty_graph(6,FALSE);top<-igraph::add_edges(top,as.vector(rbind(a,b)))
  set.seed(17);direct<-igraph::cluster_leiden(top,objective_function='modularity',weights=w,resolution=1,beta=.01,n_iterations=4)

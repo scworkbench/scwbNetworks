@@ -130,3 +130,21 @@ causality or direct binding for every displayed pair. The driver independently
 checks observed topology and every draw's LCC/internal-edge count with igraph.
 The figures communicate the real source and the conditional reference, not a
 significance claim.
+
+## Offline propagation and communities extension
+
+With scwbNetworks0.2.0, the same qualified core and igraph2.3.3:
+
+```sh
+Rscript -e 'source(system.file("examples/real_ppi_methods.R", package="scwbNetworks"))' real-ppi-methods
+```
+
+This preserves the original driver and its exact499-draw example in `real-ppi-methods/original/`, then produces a separate `methods.bundle` and useful exported generic tables. The real41-protein graph is deliberately projected to its42 distinct unordered non-loop pairs, each unit strength. Original evidence row IDs/counts remain traceable attributes; repeated records are not independent confidence weights. The illustrated MRN prior assigns MRE11=1,RAD50=.5,NBN=.25 and every other node0. These are demonstration choices, not measurements, DE or a discovered signature. Propagation restart.15 preserves combined input L1 mass1.75; disconnected zero-input components remain zero. Leiden uses modularity, resolution1, seed572 and4 finite iterations; isolates are singletons. No parameter search is used.
+
+Outputs `ppi_propagation.png/.pdf`, `ppi_communities.png/.pdf` share the original fixed node layout, include attribution/legends and disclose conditional panel/database limitations. A distinct `signed_toy.png/.pdf` demonstrates signed seeds/edges, cancellation, negative paths and a negative self-loop on an OWNED synthetic4-node graph. The toy's two negative hops through B arrive in the positive channel at C; the negative self-loop at D nearly cancels the net while both channel magnitudes remain substantial. No inhibitory signs are invented for physical PPI edges. These are diffusion and partition examples, not a disease module or causal-regulatory discovery.
+
+The typed `prop_*`, `comm_*`, `signed_*` TSV tables and native artifacts can feed subsequent keyed table/graph operations. See [method contracts](NETWORK_METHODS.md). Fresh core-only reading:
+
+```sh
+Rscript real-ppi-methods/read_network_methods.R real-ppi-methods/methods.bundle real-ppi-methods/methods_expected.rds
+```
