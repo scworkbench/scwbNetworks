@@ -48,6 +48,8 @@ test_community_science <- function() {
  err(f(fixture(2,1,2,-1),p),'nonnegative');err(f(g,params(resolution=0)),'Invalid resolution')
  err(f(g,params(iterations=0)),'Invalid iterations');err(f(g,params(iterations=1.5)),'integer')
  err(f(fixture(2,1,2,1e308),p),'total strength overflow')
+ err(f(fixture(2,1,2,1e-310),p),'effective resolution')
+ err(f(fixture(2,1,2,1e250),params(resolution=1e-100)),'effective resolution')
  err(f(g,params(memory_bytes=1)),'Materialization estimate')
  cat('LEIDEN_LITERAL_MODULARITY_PARTITION_PROJECTION_BOUNDARY_ORACLES_PASS\n');TRUE
 }

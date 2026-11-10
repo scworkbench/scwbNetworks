@@ -32,8 +32,14 @@
   if(length(active)) {
     active_top<-igraph::induced_subgraph(top,active)
     aw<-igraph::edge_attr(active_top,'strength')
+    # igraph's modularity wrapper derives this same strength sum and quotient.
+    # Check its actual scale, but pass the original resolution to avoid scaling twice.
+    active_strength<-.finite_sum(igraph::strength(active_top,weights=aw),'active Leiden strength',TRUE)
+    effective_resolution<-p$resolution/active_strength
+    if(!is.finite(effective_resolution)||effective_resolution<=0).fail('Leiden effective resolution must be finite and positive')
     found<-.with_rng(p$seed,igraph::cluster_leiden(active_top,objective_function='modularity',weights=aw,resolution=p$resolution,
       beta=p$beta,n_iterations=p$iterations,initial_membership=NULL,vertex_weights=NULL))
+    if(!is.null(found$quality)&&(!is.numeric(found$quality)||length(found$quality)!=1L||!is.finite(found$quality))).fail('Nonfinite or invalid Leiden backend quality')
     membership[active]<-as.integer(igraph::membership(found))
   }
   if(length(isolates))membership[isolates]<-max(c(membership,0L))+seq_along(isolates)
