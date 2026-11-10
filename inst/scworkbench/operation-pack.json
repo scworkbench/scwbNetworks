@@ -19,14 +19,14 @@
           "name": "edges",
           "kind": "obs_table",
           "participation": "reference",
-          "reference_policy": "current_provenance_bound_v1"
+          "reference_policy": "completed_producer_bound_v1"
         },
         {
           "name": "nodes",
           "kind": "obs_table",
           "participation": "reference",
           "required": false,
-          "reference_policy": "current_provenance_bound_v1"
+          "reference_policy": "completed_producer_bound_v1"
         }
       ],
       "outputs": [
@@ -45,10 +45,10 @@
             "max_wal_bytes": "8589934592",
             "max_spill_bytes": "4294967296",
             "max_memory_bytes": "2147483648",
-            "max_collect_bytes": "2147483648",
+            "max_collect_bytes": "536870912",
             "partition_limits": {
               "max_rows": "2048",
-              "max_decoded_bytes": "8388608"
+              "max_decoded_bytes": "1048576"
             }
           }
         },
@@ -154,10 +154,10 @@
             "max_wal_bytes": "8589934592",
             "max_spill_bytes": "4294967296",
             "max_memory_bytes": "2147483648",
-            "max_collect_bytes": "2147483648",
+            "max_collect_bytes": "536870912",
             "partition_limits": {
               "max_rows": "2048",
-              "max_decoded_bytes": "8388608"
+              "max_decoded_bytes": "1048576"
             }
           }
         }
@@ -177,7 +177,8 @@
           "hops": {
             "type": "integer",
             "minimum": 0,
-            "default": 0
+            "default": 0,
+            "maximum": 1000
           },
           "mode": {
             "type": "string",
@@ -300,7 +301,8 @@
           "seed": {
             "type": "integer",
             "minimum": 0,
-            "default": 1
+            "default": 1,
+            "maximum": 2147483647
           },
           "memory_bytes": {
             "type": "integer",

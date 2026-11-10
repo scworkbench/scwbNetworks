@@ -1,4 +1,4 @@
-# Intended public route. Current accepted core rejects pack validation first.
+# Public route. Requires the companion corrected core and this pack installed.
 library(scworkbench)
 wb_operation_pack_validate("scwbNetworks")
 wb_operation_pack_load("scwbNetworks")

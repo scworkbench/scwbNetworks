@@ -1,0 +1,8 @@
+Package: scwbNetworkOwnedGraph
+Version: 0.0.1
+Title: Owned Native Graph Test Fixture
+Description: Fixed owned graph through lawful current native writers.
+Authors@R: person("Hendrik", "de Weerd", email="dirkdeweerd.work@gmail.com", role=c("aut","cre"))
+License: GPL (>= 3)
+Imports: scworkbench
+Encoding: UTF-8

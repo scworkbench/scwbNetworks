@@ -8,6 +8,7 @@ register_operation_pack <- function() {
 }
 .fail <- function(x) stop(x, call.=FALSE)
 .ids <- function(x, unique=FALSE) {
+  if(is.list(x) && all(vapply(x,function(v)is.character(v)&&length(v)==1L,logical(1)))) x<-as.character(unlist(x,use.names=FALSE))
   if (!is.character(x) || anyNA(x) || any(!nzchar(x)) ||
       any(nchar(x,type="bytes")>256L) || any(!validUTF8(x)) ||
       any(grepl("[[:cntrl:]]",x))) .fail("IDs must be nonmissing UTF-8 strings, 1..256 bytes, without controls")
@@ -27,24 +28,24 @@ register_operation_pack <- function() {
   if(length(n)!=1L || !n %in% names(t)) .fail(paste("Missing column",n))
   t[[n]]
 }
-.attrs <- function(w,t,columns,scope) {
+.attrs <- function(t,columns,scope) {
+  columns<-as.character(unlist(columns,use.names=FALSE))
   if(anyDuplicated(columns) || !all(columns %in% names(t))) .fail("Attribute columns must be unique existing columns")
-  if(!length(columns)) return(invisible(NULL))
   types<-vapply(t[columns],function(v) {
     if(is.object(v) || !is.atomic(v)) .fail("Unsupported attribute column class")
+    if(is.double(v) && any(is.nan(v) | (!is.na(v)&!is.finite(v)))) .fail("Attributes reject NaN and infinite values")
     switch(typeof(v),logical="bool",integer="int64_decimal_string",double="float64_le_hex",character="utf8",.fail("Unsupported attribute type"))
   },character(1))
-  for(j in seq_along(columns)) {
-    v<-t[[columns[j]]]
-    if(is.double(v) && any(is.nan(v) | (!is.na(v)&!is.finite(v)))) .fail("Attributes reject NaN and infinite values")
-    w$write_part("attribute_fields",list(list(scope=scope,field_ordinal=as.character(j-1L),name=columns[j],type=types[j],nullable=anyNA(v))))
-  }
-  for(j in seq_along(columns)) {
-    v<-t[[columns[j]]]; type<-types[j]
-    .emit(w,"attribute_values",length(v),function(i) {
+  list(table=t[columns],columns=columns,types=types,scope=scope)
+}
+.write_attrs <- function(w,a,component) {
+  for(j in seq_along(a$columns)) {
+    v<-a$table[[j]];type<-a$types[j]
+    if(component=="attribute_fields")w$write_part(component,list(list(scope=a$scope,field_ordinal=as.character(j-1L),name=a$columns[j],type=unname(type),nullable=anyNA(v))))
+    else .emit(w,component,length(v),function(i) {
       value<-if(is.na(v[i])) NULL else switch(type,bool=unname(v[i]),utf8=unname(v[i]),
-        int64_decimal_string=as.character(v[i]),float64_le_hex=scworkbench::wb_graph_encode_finite_f64(v[i]))
-      list(scope=scope,field_ordinal=as.character(j-1L),entity_ordinal=as.character(i-1L),value=value)
+        int64_decimal_string=as.character(v[i]),float64_le_hex=scworkbench::wb_graph_encode_finite_f64(v[i])[[1L]])
+      list(scope=a$scope,field_ordinal=as.character(j-1L),entity_ordinal=as.character(i-1L),value=value)
     })
   }
 }
@@ -57,6 +58,9 @@ register_operation_pack <- function() {
   id<-if(nzchar(params$edge_id_column)) .ids(.column(e,params$edge_id_column),TRUE) else sprintf("edge.%09d",seq_len(nrow(e)))
   if(is.null(nt)&&length(params$node_attributes)) .fail("node_attributes require a node table")
   .memory(as.numeric(object.size(e))+as.numeric(object.size(nt))+length(n)*256+nrow(e)*1024,params$memory_bytes)
+  attributes<-list()
+  if(!is.null(nt))attributes[[1L]]<-.attrs(nt,params$node_attributes,"node")
+  attributes[[length(attributes)+1L]]<-.attrs(e,params$edge_attributes,"edge")
   w<-writers$open_graph("result",list(schema="scworkbench.graph.content.v1",direction_mode=params$direction))
   .emit(w,"nodes",length(n),function(i)list(node_id=n[i]))
   .emit(w,"edges",length(id),function(i)list(edge_id=id[i],kind="ordinary",direction=params$direction))
@@ -65,8 +69,8 @@ register_operation_pack <- function() {
     list(incidence_id=sprintf("incidence.%09d",i),edge_id=id[j],node_id=if(tail)s[j] else t[j],
       role=if(params$direction=="undirected")"member" else if(tail)"tail" else "head",ordinal=if(tail)0 else 1)
   })
-  if(!is.null(nt)) .attrs(w,nt,params$node_attributes,"node")
-  .attrs(w,e,params$edge_attributes,"edge"); w$finish()
+  for(component in c("attribute_fields","attribute_values"))for(a in attributes).write_attrs(w,a,component)
+  w$finish()
   .table(writers,"import_summary",data.frame(nodes=length(n),edges=length(id),loops=sum(s==t),direction=params$direction,
     generated_edge_ids=!nzchar(params$edge_id_column),stringsAsFactors=FALSE))
   invisible(NULL)
@@ -134,7 +138,11 @@ register_operation_pack <- function() {
 .graph_subgraph <- function(readers,writers,params,context) {
   g<-.read_graph(readers$source(),params$memory_bytes)
   s<-.selection(params$node_ids,g,params$unknown)$index
-  if(params$hops>0 && length(s))s<-unique(unlist(igraph::ego(g$topology,order=params$hops,nodes=s,mode=params$mode),use.names=FALSE))
+  if(params$hops>0 && length(s)) {
+    keep<-logical(length(g$nodes))
+    for(seed in s)keep[as.integer(igraph::ego(g$topology,order=params$hops,nodes=seed,mode=params$mode)[[1L]])]<-TRUE
+    s<-which(keep)
+  }
   .write_subset(g,seq_along(g$nodes)%in%s,writers)
 }
 .stats <- function(topology,ids) {
@@ -178,11 +186,14 @@ register_operation_pack <- function() {
   strata<-data.frame(stratum=as.integer(bins),requested=as.integer(need),available=as.integer(available),
     observed_mean_degree=vapply(bins,function(b){d<-deg[selected[bin[selected]==b]];if(length(d))mean(d) else NA_real_},numeric(1)))
   exceed<-sum(null$largest_component>=observed[4]);pv<-(1+exceed)/(1+params$draws)
+  odd<-if(length(g$inode))seq.int(1L,length(g$inode),by=2L) else integer()
+  selected_edges<-sum(g$inode[odd] %in% g$nodes[selected] & g$inode[odd+1L] %in% g$nodes[selected])
+  loops<-sum(igraph::which_loop(g$topology))
   summary<-data.frame(nodes=as.integer(observed[1]),internal_edges=as.integer(observed[2]),components=as.integer(observed[3]),largest_component=as.integer(observed[4]),
     primary_statistic="largest_component",empirical_p=pv,exceedances=as.integer(exceed),draws=as.integer(params$draws),seed=as.integer(params$seed),
     tail="upper_inclusive_plus_one",rng="Mersenne-Twister/Inversion/Rejection",eligible=length(bg$index),draw_pool=length(pool),exclude_selected=params$exclude_selected,
     selected_requested=s$requested,selected_duplicates=s$duplicates,selected_unknown=s$unknown,selected_ineligible=length(ineligible),
-    background_unknown=bg$unknown,background_duplicates=bg$duplicates,projection="simple_undirected",input_edges=length(g$edges),simple_edges=igraph::ecount(top),
+    background_unknown=bg$unknown,background_duplicates=bg$duplicates,projection="simple_undirected",input_edges=length(g$edges),simple_edges=igraph::ecount(top),loops_removed=as.integer(loops),parallel_edges_collapsed=as.integer(length(g$edges)-loops-igraph::ecount(top)),selected_input_edges=as.integer(selected_edges),
     mean_degree=if(length(selected))mean(deg[selected]) else 0,null_mean_largest_component=mean(null$largest_component),
     lcc_effect=unname(observed[4])-mean(null$largest_component),stringsAsFactors=FALSE,row.names=NULL)
   list(summary=summary,null_stats=null,null_membership=membership,strata=strata)

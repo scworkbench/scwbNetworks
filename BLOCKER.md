@@ -1,3 +1,7 @@
+Historical blocker on accepted base; Dirk authorized the narrow correction on
+2026-11-10. The corrected candidate has passed the real minimal public chain.
+This file preserves the original diagnosis, not the current readiness status.
+
 # Public SDK admission blocker
 
 On accepted core `18023cfb3f09fa610b50c8e1a91ffa7550a7a8e9` / scworkbench 0.1.8:

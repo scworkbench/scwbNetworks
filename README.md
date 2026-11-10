@@ -1,23 +1,22 @@
 # scwbNetworks — blocked first-slice prototype
 
-This local prototype is **not a qualified operation pack**. Accepted scworkbench
-0.1.8, commit `18023cfb3f09fa610b50c8e1a91ffa7550a7a8e9`, rejects observation-table
-inputs on graph operations during public manifest validation. Therefore the
-required edge-table → graph → table route cannot run. No scientific runner,
-composed lifecycle chain or benchmark has passed. No core changes or private
-storage bypass are included. See `BLOCKER.md`.
+This first-slice candidate requires the companion core table-to-graph correction
+(`63729c89eef4245b36548eb41a7565a52d314b4d`) based on scworkbench `18023cfb3f09fa610b50c8e1a91ffa7550a7a8e9` (0.1.8).
+The accepted base alone rejects table-to-graph declarations; see the historical
+`BLOCKER.md`. The correction reuses existing primitive owners. Combined
+qualification and independent review status are recorded in the delivery handoff.
 
-The draft interface contains three current native R operations:
+The interface contains three current native R operations:
 
 - `scwbnetworks::graph_from_edge_table`: provenance-bound ordinary observation
   edge table, explicit source/target column selectors, optional edge ID column,
   optional node table, homogeneous directed/undirected graph and import summary.
-- `scwbnetworks::graph_subgraph`: induced selection with optional k-hop expansion,
+- `scwbnetworks::graph_subgraph`: induced selection with optional k-hop expansion (0–1000 hops),
   `in`/`out`/`all` traversal, preserving source order and native identities.
 - `scwbnetworks::graph_connectivity_test`: summary, null statistics, sampled-node
   membership and stratum tables from an explicitly simple undirected analysis.
 
-## Frozen scientific contract for completing the prototype
+## Scientific contract
 
 IDs are nonmissing UTF-8 strings of 1–256 bytes without control characters. They
 are never trimmed or normalized. Explicit edge IDs must be unique. Repeated
@@ -60,7 +59,7 @@ RNG state is restored. The inclusive upper tail uses
 Low draw counts limit p-value resolution. This is a conditional graph null,
 not a calibrated biological association test.
 
-The intended implementation builds one igraph topology per invocation, without
+The implementation builds one igraph topology per invocation, without
 a duplicate JSON graph carrier or rebuilding the full graph per permutation.
 It is bounded **in-memory**, not an above-RAM algorithm. `memory_bytes` defaults
 to 512 MiB and checks conservative topology/attribute and draw-membership
@@ -72,7 +71,29 @@ igraph is imported under its GPL (>=2) license; this package uses GPL (>=3).
 Algorithms use official [ego traversal](https://r.igraph.org/reference/ego.html),
 [induced subgraphs](https://r.igraph.org/reference/subgraph.html) and
 [components](https://r.igraph.org/reference/components.html). Qualified runtime
-inspection found igraph 2.3.3; these prototype algorithms remain untested here.
+inspection found igraph 2.3.3; the retained tests include native public lifecycle and independent scientific oracles.
 
 `inst/examples/edge_table.R` supplies an honest owned edge table and the intended
-public chain. Current core rejects registration before its runner executes.
+public chain. Run it with the companion corrected core and this pack in a private library.
+
+
+## Run locally
+
+Install the companion core Git archive and this package into a private R library,
+then activate explicitly with `wb_operation_pack_load("scwbNetworks")`. Namespace
+loading alone does not register operations. For example:
+
+```sh
+R CMD INSTALL --library=/path/to/private-lib /path/to/core-archive.tar
+R CMD INSTALL --library=/path/to/private-lib /path/to/scwbNetworks-archive.tar
+R_LIBS_USER=/path/to/private-lib Rscript inst/examples/edge_table.R
+R_LIBS_USER=/path/to/private-lib Rscript inst/examples/benchmark.R /path/to/new-results
+```
+
+The benchmark owns 20,000 synthetic nodes, 250,000 edges, 200 selected nodes and
+19 null draws. It compares identical direct and registered scientific tables,
+records graph construction/compute/import/promotion/finalize/reopen timings and
+result sizes, and makes no production-scale or above-RAM claim. An external
+process monitor supplies peak RSS in the delivery evidence. The contract tests
+also use a tiny separately registered native graph fixture solely for authority
+and matrix/graph positive controls.

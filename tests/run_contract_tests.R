@@ -1,9 +1,8 @@
-# Blocker assertion only: this is not scientific or lifecycle qualification.
-args <- commandArgs(TRUE)
 library(scworkbench)
-err <- tryCatch({wb_operation_pack_validate("scwbNetworks",
-  lib.loc=if(length(args))args[[1L]] else NULL);NULL},error=identity)
-stopifnot(inherits(err,"error"),grepl(
-  "Graph operations require existing graph source and terminal owners.",
-  conditionMessage(err),fixed=TRUE))
-cat("EXPECTED_CURRENT_SDK_ADMISSION_BLOCKER_REPRODUCED\n")
+fixture_lib<-tempfile("network-test-library-");dir.create(fixture_lib)
+stopifnot(system2(file.path(R.home("bin"),"R"),c("CMD","INSTALL",shQuote(paste0("--library=",fixture_lib)),shQuote("fixtures/owned-graph")))==0L)
+.libPaths(c(fixture_lib,.libPaths()))
+wb_operation_pack_load("scwbNetworks");wb_operation_pack_load("scwbNetworkOwnedGraph")
+source("scientific_helpers.R");stopifnot(test_scientific_helpers())
+source("network_contracts.R")
+run_network_contracts(tempfile("network-contract-"))
