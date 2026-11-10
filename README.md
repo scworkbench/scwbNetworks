@@ -1,10 +1,9 @@
-# scwbNetworks — blocked first-slice prototype
+# scwbNetworks
 
-This first-slice candidate requires the companion core table-to-graph correction
-(`63729c89eef4245b36548eb41a7565a52d314b4d`) based on scworkbench `18023cfb3f09fa610b50c8e1a91ffa7550a7a8e9` (0.1.8).
-The accepted base alone rejects table-to-graph declarations; see the historical
-`BLOCKER.md`. The correction reuses existing primitive owners. Combined
-qualification and independent review status are recorded in the delivery handoff.
+Optional native graph operations. The current local qualified core is scworkbench
+`03e56c595667d25b1a877242b3d69d3fb0286571` (0.1.8); the older core embedded in
+the collaborator SIF does not contain these corrections. This pack stays outside
+the standard profile. Historical table-admission findings remain in `BLOCKER.md`.
 
 The interface contains three current native R operations:
 
@@ -97,3 +96,10 @@ result sizes, and makes no production-scale or above-RAM claim. An external
 process monitor supplies peak RSS in the delivery evidence. The contract tests
 also use a tiny separately registered native graph fixture solely for authority
 and matrix/graph positive controls.
+
+## Small real PPI example
+
+An offline human DNA-repair example uses pinned IntAct/IMEx evidence and UniProt
+accessions, the existing three operations, a known MRN selection, and a clearly
+conditional null. See [the worked example](inst/examples/REAL_PPI.md). Data
+attribution and CC BY 4.0 terms are separate from GPL code licensing.

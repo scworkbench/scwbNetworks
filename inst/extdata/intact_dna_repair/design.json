@@ -1,0 +1,12 @@
+{
+  "chosen_before_retrieval_or_connectivity": true,
+  "theme": "Human DNA double-strand-break sensing and repair",
+  "panel_symbols": ["ATM","ATR","ATRIP","CHEK1","CHEK2","TP53","MRE11","RAD50","NBN","MDC1","H2AX","RNF8","RNF168","TP53BP1","RIF1","RBBP8","BRCA1","BARD1","BRCA2","PALB2","RAD51","RAD52","RAD54L","XRCC2","XRCC3","RPA1","RPA2","RPA3","PRKDC","XRCC4","XRCC5","XRCC6","LIG4","NHEJ1","PAXX","EXO1","BLM","WRN","BRIP1","FANCD2","FANCI"],
+  "selected_symbols": ["MRE11","RAD50","NBN"],
+  "selection_reason": "Known MRN DNA-break-sensing complex, chosen as a recognizable demonstration, not an observed expression signature",
+  "retrieval": "Human-human physical records with both endpoints in fixed panel; prefer bounded IntAct PSI-MITAB; retain all qualifying evidence records and all panel nodes including isolates",
+  "statistics": "Parent panel graph, all panel proteins eligible; observed MRN3 selected; default floor(log2(degree+1)) matching; selected remain eligible;499 draws;seed572;conditional descriptive null, not whole-interactome enrichment",
+  "display": "One-hop MRN neighbourhood via graph_subgraph; readable deterministic layout, all source pairs within chosen display graph; parallel evidence visually summarized, no invented edges",
+  "bounds": {"download_bytes_max": 5242880,"nodes_target_min":20,"nodes_target_max":80,"draws":499},
+  "no_parameter_or_significance_search": true
+}

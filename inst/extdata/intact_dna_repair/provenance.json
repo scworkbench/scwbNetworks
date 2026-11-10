@@ -1,0 +1,135 @@
+{
+  "retrieved_utc": "2026-11-10T20:10:12.571816+00:00",
+  "source": "IntAct/IMEx via PSICQUIC MITAB2.7",
+  "query": "taxidA:9606 AND taxidB:9606 AND idA:( Q13315 OR Q13535 OR Q8WXE1 OR O14757 OR O96017 OR P04637 OR P49959 OR Q92878 OR O60934 OR Q14676 OR P16104 OR O76064 OR Q8IYW5 OR Q12888 OR Q5UIP0 OR Q99708 OR P38398 OR Q99728 OR P51587 OR Q86YC2 OR Q06609 OR P43351 OR Q92698 OR O43543 OR O43542 OR P27694 OR P15927 OR P35244 OR P78527 OR Q13426 OR P13010 OR P12956 OR P49917 OR Q9H9Q4 OR Q9BUH6 OR Q9UQ84 OR P54132 OR Q14191 OR Q9BX63 OR Q9BXW9 OR Q9NVI1 ) AND idB:( Q13315 OR Q13535 OR Q8WXE1 OR O14757 OR O96017 OR P04637 OR P49959 OR Q92878 OR O60934 OR Q14676 OR P16104 OR O76064 OR Q8IYW5 OR Q12888 OR Q5UIP0 OR Q99708 OR P38398 OR Q99728 OR P51587 OR Q86YC2 OR Q06609 OR P43351 OR Q92698 OR O43543 OR O43542 OR P27694 OR P15927 OR P35244 OR P78527 OR Q13426 OR P13010 OR P12956 OR P49917 OR Q9H9Q4 OR Q9BUH6 OR Q9UQ84 OR P54132 OR Q14191 OR Q9BX63 OR Q9BXW9 OR Q9NVI1 ) AND type:( \"physical association\" OR \"direct interaction\" ) AND ptypeA:protein AND ptypeB:protein",
+  "requests": [
+    {
+      "url": "https://www.ebi.ac.uk/Tools/webservices/psicquic/intact/webservices/current/search/query/taxidA%3A9606%20AND%20taxidB%3A9606%20AND%20idA%3A%28%20Q13315%20OR%20Q13535%20OR%20Q8WXE1%20OR%20O14757%20OR%20O96017%20OR%20P04637%20OR%20P49959%20OR%20Q92878%20OR%20O60934%20OR%20Q14676%20OR%20P16104%20OR%20O76064%20OR%20Q8IYW5%20OR%20Q12888%20OR%20Q5UIP0%20OR%20Q99708%20OR%20P38398%20OR%20Q99728%20OR%20P51587%20OR%20Q86YC2%20OR%20Q06609%20OR%20P43351%20OR%20Q92698%20OR%20O43543%20OR%20O43542%20OR%20P27694%20OR%20P15927%20OR%20P35244%20OR%20P78527%20OR%20Q13426%20OR%20P13010%20OR%20P12956%20OR%20P49917%20OR%20Q9H9Q4%20OR%20Q9BUH6%20OR%20Q9UQ84%20OR%20P54132%20OR%20Q14191%20OR%20Q9BX63%20OR%20Q9BXW9%20OR%20Q9NVI1%20%29%20AND%20idB%3A%28%20Q13315%20OR%20Q13535%20OR%20Q8WXE1%20OR%20O14757%20OR%20O96017%20OR%20P04637%20OR%20P49959%20OR%20Q92878%20OR%20O60934%20OR%20Q14676%20OR%20P16104%20OR%20O76064%20OR%20Q8IYW5%20OR%20Q12888%20OR%20Q5UIP0%20OR%20Q99708%20OR%20P38398%20OR%20Q99728%20OR%20P51587%20OR%20Q86YC2%20OR%20Q06609%20OR%20P43351%20OR%20Q92698%20OR%20O43543%20OR%20O43542%20OR%20P27694%20OR%20P15927%20OR%20P35244%20OR%20P78527%20OR%20Q13426%20OR%20P13010%20OR%20P12956%20OR%20P49917%20OR%20Q9H9Q4%20OR%20Q9BUH6%20OR%20Q9UQ84%20OR%20P54132%20OR%20Q14191%20OR%20Q9BX63%20OR%20Q9BXW9%20OR%20Q9NVI1%20%29%20AND%20type%3A%28%20%22physical%20association%22%20OR%20%22direct%20interaction%22%20%29%20AND%20ptypeA%3Aprotein%20AND%20ptypeB%3Aprotein?format=count",
+      "status": 200,
+      "bytes": 3
+    },
+    {
+      "url": "https://www.ebi.ac.uk/Tools/webservices/psicquic/intact/webservices/current/search/query/taxidA%3A9606%20AND%20taxidB%3A9606%20AND%20idA%3A%28%20Q13315%20OR%20Q13535%20OR%20Q8WXE1%20OR%20O14757%20OR%20O96017%20OR%20P04637%20OR%20P49959%20OR%20Q92878%20OR%20O60934%20OR%20Q14676%20OR%20P16104%20OR%20O76064%20OR%20Q8IYW5%20OR%20Q12888%20OR%20Q5UIP0%20OR%20Q99708%20OR%20P38398%20OR%20Q99728%20OR%20P51587%20OR%20Q86YC2%20OR%20Q06609%20OR%20P43351%20OR%20Q92698%20OR%20O43543%20OR%20O43542%20OR%20P27694%20OR%20P15927%20OR%20P35244%20OR%20P78527%20OR%20Q13426%20OR%20P13010%20OR%20P12956%20OR%20P49917%20OR%20Q9H9Q4%20OR%20Q9BUH6%20OR%20Q9UQ84%20OR%20P54132%20OR%20Q14191%20OR%20Q9BX63%20OR%20Q9BXW9%20OR%20Q9NVI1%20%29%20AND%20idB%3A%28%20Q13315%20OR%20Q13535%20OR%20Q8WXE1%20OR%20O14757%20OR%20O96017%20OR%20P04637%20OR%20P49959%20OR%20Q92878%20OR%20O60934%20OR%20Q14676%20OR%20P16104%20OR%20O76064%20OR%20Q8IYW5%20OR%20Q12888%20OR%20Q5UIP0%20OR%20Q99708%20OR%20P38398%20OR%20Q99728%20OR%20P51587%20OR%20Q86YC2%20OR%20Q06609%20OR%20P43351%20OR%20Q92698%20OR%20O43543%20OR%20O43542%20OR%20P27694%20OR%20P15927%20OR%20P35244%20OR%20P78527%20OR%20Q13426%20OR%20P13010%20OR%20P12956%20OR%20P49917%20OR%20Q9H9Q4%20OR%20Q9BUH6%20OR%20Q9UQ84%20OR%20P54132%20OR%20Q14191%20OR%20Q9BX63%20OR%20Q9BXW9%20OR%20Q9NVI1%20%29%20AND%20type%3A%28%20%22physical%20association%22%20OR%20%22direct%20interaction%22%20%29%20AND%20ptypeA%3Aprotein%20AND%20ptypeB%3Aprotein?format=tab27&firstResult=0&maxResults=500",
+      "status": 200,
+      "bytes": 2400768
+    }
+  ],
+  "reported_total": 189,
+  "raw_rows": 189,
+  "retained_rows": 183,
+  "filter_counts": {
+    "included": 183,
+    "interaction_type_outside_explicit_physical_whitelist": 6
+  },
+  "panel_nodes": 41,
+  "endpoint_nodes": 35,
+  "unique_unordered_pairs": 49,
+  "spoke_expanded_rows": 17,
+  "direct_interaction_rows": 35,
+  "distinct_pubmed_ids": [
+    "10449415",
+    "10551859",
+    "10876243",
+    "11427532",
+    "11702069",
+    "11877378",
+    "11919194",
+    "11927569",
+    "12442171",
+    "12527904",
+    "12750383",
+    "14734561",
+    "14759370",
+    "15115758",
+    "15125843",
+    "15133502",
+    "15735006",
+    "15800615",
+    "15965237",
+    "16169070",
+    "16291740",
+    "16377563",
+    "16439205",
+    "17525332",
+    "17525340",
+    "17612295",
+    "18001824",
+    "18001825",
+    "18212739",
+    "18285836",
+    "19303847",
+    "19338310",
+    "19804756",
+    "20360068",
+    "20603015",
+    "2159011",
+    "21988832",
+    "22529269",
+    "22792074",
+    "22980979",
+    "23144622",
+    "25402006",
+    "25416956",
+    "25910212",
+    "26175416",
+    "26869104",
+    "28864920",
+    "30021884",
+    "30410870",
+    "31515488",
+    "32296183",
+    "33961781",
+    "41935050",
+    "9380510",
+    "9396801",
+    "9560268"
+  ],
+  "mapping": {
+    "url": "https://rest.uniprot.org/uniprotkb/search?query=reviewed%3Atrue+AND+organism_id%3A9606+AND+%28gene_exact%3AATM+OR+gene_exact%3AATR+OR+gene_exact%3AATRIP+OR+gene_exact%3ACHEK1+OR+gene_exact%3ACHEK2+OR+gene_exact%3ATP53+OR+gene_exact%3AMRE11+OR+gene_exact%3ARAD50+OR+gene_exact%3ANBN+OR+gene_exact%3AMDC1+OR+gene_exact%3AH2AX+OR+gene_exact%3ARNF8+OR+gene_exact%3ARNF168+OR+gene_exact%3ATP53BP1+OR+gene_exact%3ARIF1+OR+gene_exact%3ARBBP8+OR+gene_exact%3ABRCA1+OR+gene_exact%3ABARD1+OR+gene_exact%3ABRCA2+OR+gene_exact%3APALB2+OR+gene_exact%3ARAD51+OR+gene_exact%3ARAD52+OR+gene_exact%3ARAD54L+OR+gene_exact%3AXRCC2+OR+gene_exact%3AXRCC3+OR+gene_exact%3ARPA1+OR+gene_exact%3ARPA2+OR+gene_exact%3ARPA3+OR+gene_exact%3APRKDC+OR+gene_exact%3AXRCC4+OR+gene_exact%3AXRCC5+OR+gene_exact%3AXRCC6+OR+gene_exact%3ALIG4+OR+gene_exact%3ANHEJ1+OR+gene_exact%3APAXX+OR+gene_exact%3AEXO1+OR+gene_exact%3ABLM+OR+gene_exact%3AWRN+OR+gene_exact%3ABRIP1+OR+gene_exact%3AFANCD2+OR+gene_exact%3AFANCI%29&fields=accession%2Cid%2Cgene_primary%2Cprotein_name%2Corganism_id&format=tsv&size=100",
+    "raw_rows": 47,
+    "exact_primary_symbol_rows": 41,
+    "alias_only_hits_excluded": [
+      "ANTXR1",
+      "ATRX",
+      "INSL6",
+      "LRIF1",
+      "MRPL36",
+      "SERPINA2"
+    ],
+    "isoform_collapse": false,
+    "release_headers": {
+      "X-UniProt-Release": "2026_04",
+      "X-UniProt-Release-Date": "04-November-2026"
+    }
+  },
+  "edge_policy": "One retained source row per graph edge, row ordinal IDs; repeated interaction IDs/evidence are not independent experiments. No invented edges.",
+  "data_license": "CC BY4.0",
+  "license_urls": [
+    "https://www.imexconsortium.org/about/",
+    "https://www.uniprot.org/help/license"
+  ],
+  "citations": [
+    "https://doi.org/10.1093/nar/gkab1006",
+    "https://doi.org/10.1002/cpz1.70018",
+    "https://doi.org/10.1093/nar/gkac1052"
+  ],
+  "format_docs": "https://psicquic.github.io/MITAB27Format.html",
+  "query_docs": "https://psicquic.github.io/MiqlReference27.html",
+  "sha256": {
+    "UNIPROT_LICENSE.md": "e9d9dbc4ef39450b51e1cb1206dc7249534641ef5926f99fe988cedcc4dca0df",
+    "design.json": "b6921affcb449a370055c211cdafcad8a8256ad08d5791c92f445efb818d1bce",
+    "edges.tsv": "3eb9d64fa3e918f2ff3a22c1a217d98b4118fd956b989da84947932692a68d07",
+    "filter_audit.tsv": "9106f81f8ce7a05b2ddc2adee7d8b6cf8730626efb5172c286f7f5a2b8a4b31c",
+    "intact.mitab.gz": "2d1740670ba8249e6ff1db8e9e413df7620479bf309def58cb1e550fc3a39971",
+    "nodes.tsv": "251a264bf996e50b439945437e25e7ad5002d6d7b17f597e67792e10561be7ca",
+    "uniprot-query.tsv": "4b8e0f4e5c8fc5b03e06f139086ce4cf89ef4844c75b9020df578af7e843155b"
+  },
+  "service_headers": {
+    "X-PSICQUIC-Supports-Formats": "xml25, tab25, tab26, tab27, tab28, biopax, xgmml, rdf-xml, rdf-xml-abbrev, rdf-n3, rdf-turtle, count, biopax-L2, biopax-L3",
+    "X-PSICQUIC-Count": "189",
+    "X-PSICQUIC-Impl": "Reference Implementation",
+    "X-PSICQUIC-Impl-Version": "1.5.3",
+    "X-PSICQUIC-Spec-Version": "1.4"
+  },
+  "database_release": "Not supplied by this PSICQUIC response; retain retrieval timestamp and exact snapshot hashes"
+}

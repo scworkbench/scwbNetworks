@@ -1,0 +1,42 @@
+node_id	symbol	protein_name	taxid	selected_mrn
+Q13315	ATM	Serine-protein kinase ATM (EC 2.7.11.1) (Ataxia telangiectasia mutated) (A-T mutated)	9606	False
+Q13535	ATR	Serine/threonine-protein kinase ATR (EC 2.7.11.1) (Ataxia telangiectasia and Rad3-related protein) (FRAP-related protein 1)	9606	False
+Q8WXE1	ATRIP	ATR-interacting protein (ATM and Rad3-related-interacting protein)	9606	False
+O14757	CHEK1	Serine/threonine-protein kinase Chk1 (EC 2.7.11.1) (CHK1 checkpoint homolog) (Cell cycle checkpoint kinase) (Checkpoint kinase-1)	9606	False
+O96017	CHEK2	Serine/threonine-protein kinase Chk2 (EC 2.7.11.1) (CHK2 checkpoint homolog) (Cds1 homolog) (Hucds1) (hCds1) (Checkpoint kinase 2)	9606	False
+P04637	TP53	Cellular tumor antigen p53 (Antigen NY-CO-13) (Phosphoprotein p53) (Tumor suppressor p53)	9606	False
+P49959	MRE11	Double-strand break repair protein MRE11 (EC 3.1.-.-) (Meiotic recombination 11 homolog 1) (MRE11 homolog 1) (Meiotic recombination 11 homolog A) (MRE11 homolog A)	9606	True
+Q92878	RAD50	DNA repair protein RAD50 (hRAD50) (EC 3.6.-.-)	9606	True
+O60934	NBN	Nibrin (Cell cycle regulatory protein p95) (Nijmegen breakage syndrome protein 1) (hNbs1)	9606	True
+Q14676	MDC1	Mediator of DNA damage checkpoint protein 1 (Nuclear factor with BRCT domains 1)	9606	False
+P16104	H2AX	Histone H2AX (H2a/x) (Histone H2A.X)	9606	False
+O76064	RNF8	E3 ubiquitin-protein ligase RNF8 (hRNF8) (EC 2.3.2.27) (RING finger protein 8) (RING-type E3 ubiquitin transferase RNF8)	9606	False
+Q8IYW5	RNF168	E3 ubiquitin-protein ligase RNF168 (hRNF168) (EC 2.3.2.27) (RING finger protein 168) (RING-type E3 ubiquitin transferase RNF168)	9606	False
+Q12888	TP53BP1	TP53-binding protein 1 (53BP1) (p53-binding protein 1) (p53BP1)	9606	False
+Q5UIP0	RIF1	Telomere-associated protein RIF1 (Rap1-interacting factor 1 homolog)	9606	False
+Q99708	RBBP8	DNA endonuclease RBBP8 (EC 3.1.-.-) (CtBP-interacting protein) (CtIP) (Retinoblastoma-binding protein 8) (RBBP-8) (Retinoblastoma-interacting protein and myosin-like) (RIM) (Sporulation in the absence of SPO11 protein 2 homolog) (SAE2)	9606	False
+P38398	BRCA1	Breast cancer type 1 susceptibility protein (EC 2.3.2.27) (RING finger protein 53) (RING-type E3 ubiquitin transferase BRCA1)	9606	False
+Q99728	BARD1	BRCA1-associated RING domain protein 1 (BARD-1) (EC 2.3.2.27) (RING-type E3 ubiquitin transferase BARD1)	9606	False
+P51587	BRCA2	Breast cancer type 2 susceptibility protein (Fanconi anemia group D1 protein)	9606	False
+Q86YC2	PALB2	Partner and localizer of BRCA2	9606	False
+Q06609	RAD51	DNA repair protein RAD51 homolog 1 (HsRAD51) (hRAD51) (EC 3.6.4.-) (RAD51 homolog A)	9606	False
+P43351	RAD52	DNA repair protein RAD52 homolog	9606	False
+Q92698	RAD54L	DNA repair and recombination protein RAD54-like (EC 3.6.4.-) (RAD54 homolog) (hHR54) (hRAD54)	9606	False
+O43543	XRCC2	DNA repair protein XRCC2 (X-ray repair cross-complementing protein 2)	9606	False
+O43542	XRCC3	DNA repair protein XRCC3 (X-ray repair cross-complementing protein 3)	9606	False
+P27694	RPA1	Replication protein A 70 kDa DNA-binding subunit (RP-A p70) (Replication factor A protein 1) (RF-A protein 1) (Single-stranded DNA-binding protein) [Cleaved into: Replication protein A 70 kDa DNA-binding subunit, N-terminally processed]	9606	False
+P15927	RPA2	Replication protein A 32 kDa subunit (RP-A p32) (Replication factor A protein 2) (RF-A protein 2) (Replication protein A 34 kDa subunit) (RP-A p34)	9606	False
+P35244	RPA3	Replication protein A 14 kDa subunit (RP-A p14) (Replication factor A protein 3) (RF-A protein 3)	9606	False
+P78527	PRKDC	DNA-dependent protein kinase catalytic subunit (DNA-PK catalytic subunit) (DNA-PKcs) (EC 2.7.11.1) (DNPK1) (Ser-473 kinase) (S473K) (p460)	9606	False
+Q13426	XRCC4	DNA repair protein XRCC4 (hXRCC4) (X-ray repair cross-complementing protein 4) [Cleaved into: Protein XRCC4, C-terminus (XRCC4/C)]	9606	False
+P13010	XRCC5	DNA repair protein Ku80 (EC 4.2.99.18) (EC 5.6.2.4) (86 kDa subunit of Ku antigen) (ATP-dependent DNA helicase 2 subunit 2) (ATP-dependent DNA helicase II 80 kDa subunit) (CTC box-binding factor 85 kDa subunit) (CTC85) (CTCBF) (DNA repair protein XRCC5) (Ku80) (Ku86) (Lupus Ku autoantigen protein p86) (Nuclear factor IV) (Thyroid-lupus autoantigen) (TLAA) (X-ray repair complementing defective repair in Chinese hamster cells 5 (double-strand-break rejoining)) (X-ray repair cross-complementing protein 5)	9606	False
+P12956	XRCC6	DNA repair protein Ku70 (EC 4.2.99.18) (EC 5.6.2.4) (5'-deoxyribose-5-phosphate lyase Ku70) (5'-dRP lyase Ku70) (70 kDa subunit of Ku antigen) (ATP-dependent DNA helicase 2 subunit 1) (ATP-dependent DNA helicase II 70 kDa subunit) (CTC box-binding factor 75 kDa subunit) (CTC75) (CTCBF) (DNA repair protein XRCC6) (Lupus Ku autoantigen protein p70) (Ku70) (Thyroid-lupus autoantigen) (TLAA) (X-ray repair complementing defective repair in Chinese hamster cells 6) (X-ray repair cross-complementing protein 6)	9606	False
+P49917	LIG4	DNA ligase 4 (EC 6.5.1.1) (DNA ligase IV) (Polydeoxyribonucleotide synthase [ATP] 4)	9606	False
+Q9H9Q4	NHEJ1	Non-homologous end-joining factor 1 (Protein cernunnos) (XRCC4-like factor)	9606	False
+Q9BUH6	PAXX	Protein PAXX (Paralog of XRCC4 and XLF) (XRCC4-like small protein)	9606	False
+Q9UQ84	EXO1	Exonuclease 1 (hExo1) (EC 3.1.-.-) (Exonuclease I) (hExoI)	9606	False
+P54132	BLM	RecQ-like DNA helicase BLM (EC 5.6.2.4) (Bloom syndrome protein) (DNA 3'-5' helicase BLM) (DNA helicase, RecQ-like type 2) (RecQ2) (RecQ protein-like 3)	9606	False
+Q14191	WRN	Bifunctional 3'-5' exonuclease/ATP-dependent helicase WRN (DNA helicase, RecQ-like type 3) (RecQ protein-like 2) (Werner syndrome protein) [Includes: 3'-5' exonuclease (EC 3.1.-.-); ATP-dependent helicase (EC 5.6.2.4) (DNA 3'-5' helicase WRN)]	9606	False
+Q9BX63	BRIP1	Fanconi anemia group J protein (EC 5.6.2.3) (BRCA1-associated C-terminal helicase 1) (BRCA1-interacting protein C-terminal helicase 1) (BRCA1-interacting protein 1) (DNA 5'-3' helicase FANCJ)	9606	False
+Q9BXW9	FANCD2	Fanconi anemia group D2 protein (Protein FACD2)	9606	False
+Q9NVI1	FANCI	Fanconi anemia group I protein (Protein FACI)	9606	False
