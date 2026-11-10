@@ -3,7 +3,7 @@
   "namespace": "scwbnetworks",
   "package": {
     "name": "scwbNetworks",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "backend": "R",
   "entry_point": "scwbNetworks::register_operation_pack",
@@ -344,6 +344,248 @@
           "null_stats",
           "null_membership",
           "strata"
+        ]
+      }
+    },
+    {
+      "name": "graph_propagate",
+      "qualified_name": "scwbnetworks::graph_propagate",
+      "title": "Random walk with restart",
+      "description": "Signed or nonnegative fixed-operator diffusion with explicit selectors and residual diagnostics.",
+      "runner": ".graph_propagate",
+      "inputs": [
+        {
+          "name": "source",
+          "kind": "graph",
+          "participation": "reference",
+          "source_policy": "completed_staged_or_retained_v1",
+          "binding_policy": "forbidden"
+        },
+        {
+          "name": "scores",
+          "kind": "obs_table",
+          "participation": "reference",
+          "reference_policy": "completed_producer_bound_v1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "node_scores",
+          "kind": "obs_table",
+          "table_type": "network_node_scores",
+          "entity_kind": "generic"
+        },
+        {
+          "name": "run_summary",
+          "kind": "obs_table",
+          "table_type": "network_run_summary",
+          "entity_kind": "generic"
+        }
+      ],
+      "params_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "node_id_column": {
+            "type": "string",
+            "default": "node_id"
+          },
+          "score_column": {
+            "type": "string",
+            "default": "score"
+          },
+          "score_mode": {
+            "type": "string",
+            "enum": [
+              "nonnegative",
+              "signed"
+            ],
+            "default": "nonnegative"
+          },
+          "edge_mode": {
+            "type": "string",
+            "enum": [
+              "unsigned",
+              "signed"
+            ],
+            "default": "unsigned"
+          },
+          "weight_attribute": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "default": null
+          },
+          "sign_attribute": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "default": null
+          },
+          "restart": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "default": 0.15
+          },
+          "normalization": {
+            "type": "string",
+            "enum": [
+              "preserve_l1",
+              "unit_l1"
+            ],
+            "default": "preserve_l1"
+          },
+          "traversal": {
+            "type": "string",
+            "enum": [
+              "out",
+              "in",
+              "all"
+            ],
+            "default": "out"
+          },
+          "tolerance": {
+            "type": "number",
+            "minimum": 1e-12,
+            "maximum": 0.001,
+            "default": 1e-08
+          },
+          "memory_bytes": {
+            "type": "integer",
+            "minimum": 1048576,
+            "default": 536870912,
+            "maximum": 2147483647
+          }
+        },
+        "required": []
+      },
+      "dependencies": [],
+      "promotion_closure": {
+        "node_scores": [
+          "node_scores",
+          "run_summary"
+        ],
+        "run_summary": [
+          "node_scores",
+          "run_summary"
+        ]
+      }
+    },
+    {
+      "name": "graph_communities",
+      "qualified_name": "scwbnetworks::graph_communities",
+      "title": "Weighted modularity Leiden communities",
+      "description": "Explicit nonnegative strengths and undirected projection; descriptive partition.",
+      "runner": ".graph_communities",
+      "inputs": [
+        {
+          "name": "source",
+          "kind": "graph",
+          "participation": "reference",
+          "source_policy": "completed_staged_or_retained_v1",
+          "binding_policy": "forbidden"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "memberships",
+          "kind": "obs_table",
+          "table_type": "network_memberships",
+          "entity_kind": "generic"
+        },
+        {
+          "name": "communities",
+          "kind": "obs_table",
+          "table_type": "network_communities",
+          "entity_kind": "generic"
+        },
+        {
+          "name": "run_summary",
+          "kind": "obs_table",
+          "table_type": "network_run_summary",
+          "entity_kind": "generic"
+        }
+      ],
+      "params_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "weight_attribute": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "default": null
+          },
+          "sign_attribute": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "default": null
+          },
+          "projection": {
+            "type": "string",
+            "enum": [
+              "undirected_only",
+              "sum_undirected"
+            ],
+            "default": "undirected_only"
+          },
+          "resolution": {
+            "type": "number",
+            "minimum": 0,
+            "default": 1
+          },
+          "beta": {
+            "type": "number",
+            "minimum": 0,
+            "default": 0.01
+          },
+          "iterations": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 2
+          },
+          "seed": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 1,
+            "maximum": 2147483647
+          },
+          "memory_bytes": {
+            "type": "integer",
+            "minimum": 1048576,
+            "default": 536870912,
+            "maximum": 2147483647
+          }
+        },
+        "required": []
+      },
+      "dependencies": [],
+      "promotion_closure": {
+        "memberships": [
+          "memberships",
+          "communities",
+          "run_summary"
+        ],
+        "communities": [
+          "memberships",
+          "communities",
+          "run_summary"
+        ],
+        "run_summary": [
+          "memberships",
+          "communities",
+          "run_summary"
         ]
       }
     }

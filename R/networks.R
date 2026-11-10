@@ -4,7 +4,9 @@ register_operation_pack <- function() {
     system.file("scworkbench", "operation-pack.json", package="scwbNetworks"),
     list(`scwbnetworks::graph_from_edge_table`=.graph_from_edge_table,
          `scwbnetworks::graph_subgraph`=.graph_subgraph,
-         `scwbnetworks::graph_connectivity_test`=.graph_connectivity_test))
+         `scwbnetworks::graph_connectivity_test`=.graph_connectivity_test,
+         `scwbnetworks::graph_propagate`=.graph_propagate,
+         `scwbnetworks::graph_communities`=.graph_communities))
 }
 .fail <- function(x) stop(x, call.=FALSE)
 .ids <- function(x, unique=FALSE) {

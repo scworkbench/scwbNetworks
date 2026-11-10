@@ -5,7 +5,7 @@ Optional native graph operations. The current local qualified core is scworkbenc
 the collaborator SIF does not contain these corrections. This pack stays outside
 the standard profile. Historical table-admission findings remain in `BLOCKER.md`.
 
-The interface contains three current native R operations:
+The interface contains five current native R operations:
 
 - `scwbnetworks::graph_from_edge_table`: provenance-bound ordinary observation
   edge table, explicit source/target column selectors, optional edge ID column,
@@ -14,6 +14,10 @@ The interface contains three current native R operations:
   `in`/`out`/`all` traversal, preserving source order and native identities.
 - `scwbnetworks::graph_connectivity_test`: summary, null statistics, sampled-node
   membership and stratum tables from an explicitly simple undirected analysis.
+- `scwbnetworks::graph_propagate`: keyed continuous/binary node scores, optional
+  signed seeds and explicitly signed edges, common-mass channels and residual diagnostics.
+- `scwbnetworks::graph_communities`: nonnegative weighted modularity Leiden,
+  explicit directed projection and stable membership/summary tables.
 
 ## Scientific contract
 
@@ -58,7 +62,7 @@ RNG state is restored. The inclusive upper tail uses
 Low draw counts limit p-value resolution. This is a conditional graph null,
 not a calibrated biological association test.
 
-The implementation builds one igraph topology per invocation, without
+Connectivity builds one igraph topology per invocation, without
 a duplicate JSON graph carrier or rebuilding the full graph per permutation.
 It is bounded **in-memory**, not an above-RAM algorithm. `memory_bytes` defaults
 to 512 MiB (supported range 1 MiB–2 GiB) and checks conservative topology/attribute and draw-membership
@@ -103,3 +107,7 @@ An offline human DNA-repair example uses pinned IntAct/IMEx evidence and UniProt
 accessions, the existing three operations, a known MRN selection, and a clearly
 conditional null. See [the worked example](inst/examples/REAL_PPI.md). Data
 attribution and CC BY 4.0 terms are separate from GPL code licensing.
+
+## Propagation and communities
+
+Version0.2.0 adds `scwbnetworks::graph_propagate` (continuous/binary, signed seeds and explicit signed edges with a shared-mass two-channel walk) and `scwbnetworks::graph_communities` (nonnegative weighted modularity Leiden). See [method contracts](inst/examples/NETWORK_METHODS.md) for selectors, equations, supported graph types, diagnostics and limits. No graph topology is mutated.
