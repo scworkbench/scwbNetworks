@@ -55,7 +55,7 @@ register_operation_pack <- function() {
   s<-.ids(.column(e,params$source_column));t<-.ids(.column(e,params$target_column))
   n<-if(is.null(nt)) unique(as.vector(rbind(s,t))) else .ids(.column(nt,params$node_id_column),TRUE)
   if(any(!s %in% n)|any(!t %in% n)) .fail("Unknown endpoint in explicit node table")
-  id<-if(nzchar(params$edge_id_column)) .ids(.column(e,params$edge_id_column),TRUE) else sprintf("edge.%09d",seq_len(nrow(e)))
+  id<-if(!is.null(params$edge_id_column)) .ids(.column(e,params$edge_id_column),TRUE) else sprintf("edge.%09d",seq_len(nrow(e)))
   if(is.null(nt)&&length(params$node_attributes)) .fail("node_attributes require a node table")
   .memory(as.numeric(object.size(e))+as.numeric(object.size(nt))+length(n)*256+nrow(e)*1024,params$memory_bytes)
   attributes<-list()
@@ -72,7 +72,7 @@ register_operation_pack <- function() {
   for(component in c("attribute_fields","attribute_values"))for(a in attributes).write_attrs(w,a,component)
   w$finish()
   .table(writers,"import_summary",data.frame(nodes=length(n),edges=length(id),loops=sum(s==t),direction=params$direction,
-    generated_edge_ids=!nzchar(params$edge_id_column),stringsAsFactors=FALSE))
+    generated_edge_ids=is.null(params$edge_id_column),stringsAsFactors=FALSE))
   invisible(NULL)
 }
 # Compact scientific columns, not wb_graph_to_igraph's duplicate JSON carrier.

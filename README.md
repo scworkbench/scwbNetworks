@@ -62,7 +62,7 @@ not a calibrated biological association test.
 The implementation builds one igraph topology per invocation, without
 a duplicate JSON graph carrier or rebuilding the full graph per permutation.
 It is bounded **in-memory**, not an above-RAM algorithm. `memory_bytes` defaults
-to 512 MiB and checks conservative topology/attribute and draw-membership
+to 512 MiB (supported range 1 MiB–2 GiB) and checks conservative topology/attribute and draw-membership
 estimates; native output quotas additionally limit resources. Estimates are
 admission checks, not a measured hard process-RSS guarantee. Large attributes or
 many draws may require a larger supported budget or refusal.

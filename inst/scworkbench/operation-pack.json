@@ -72,8 +72,12 @@
             "default": "target"
           },
           "edge_id_column": {
-            "type": "string",
-            "default": ""
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "default": null
           },
           "node_id_column": {
             "type": "string",
@@ -106,7 +110,8 @@
           "memory_bytes": {
             "type": "integer",
             "minimum": 1048576,
-            "default": 536870912
+            "default": 536870912,
+            "maximum": 2147483648
           }
         },
         "required": []
@@ -200,7 +205,8 @@
           "memory_bytes": {
             "type": "integer",
             "minimum": 1048576,
-            "default": 536870912
+            "default": 536870912,
+            "maximum": 2147483648
           }
         },
         "required": []
@@ -307,7 +313,8 @@
           "memory_bytes": {
             "type": "integer",
             "minimum": 1048576,
-            "default": 536870912
+            "default": 536870912,
+            "maximum": 2147483648
           }
         },
         "required": []
