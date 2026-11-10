@@ -1,0 +1,342 @@
+{
+  "schema_version": "scworkbench.operation_pack.current",
+  "namespace": "scwbnetworks",
+  "package": {
+    "name": "scwbNetworks",
+    "version": "0.1.0"
+  },
+  "backend": "R",
+  "entry_point": "scwbNetworks::register_operation_pack",
+  "operations": [
+    {
+      "name": "graph_from_edge_table",
+      "qualified_name": "scwbnetworks::graph_from_edge_table",
+      "title": "graph from edge table",
+      "description": "Bounded ordinary network operation; see package scientific contract.",
+      "runner": ".graph_from_edge_table",
+      "inputs": [
+        {
+          "name": "edges",
+          "kind": "obs_table",
+          "participation": "reference",
+          "reference_policy": "current_provenance_bound_v1"
+        },
+        {
+          "name": "nodes",
+          "kind": "obs_table",
+          "participation": "reference",
+          "required": false,
+          "reference_policy": "current_provenance_bound_v1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "result",
+          "kind": "graph",
+          "binding_policy": "forbidden",
+          "axis_sources": [],
+          "resource_budgets": {
+            "max_nodes": "100000000",
+            "max_edges": "100000000",
+            "max_incidences": "200000000",
+            "max_attribute_fields": "100000",
+            "max_staged_bytes": "4294967296",
+            "max_published_bytes": "4294967296",
+            "max_wal_bytes": "8589934592",
+            "max_spill_bytes": "4294967296",
+            "max_memory_bytes": "2147483648",
+            "max_collect_bytes": "2147483648",
+            "partition_limits": {
+              "max_rows": "2048",
+              "max_decoded_bytes": "8388608"
+            }
+          }
+        },
+        {
+          "name": "import_summary",
+          "kind": "obs_table",
+          "table_type": "network_import_summary",
+          "entity_kind": "generic"
+        }
+      ],
+      "params_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "source_column": {
+            "type": "string",
+            "default": "source"
+          },
+          "target_column": {
+            "type": "string",
+            "default": "target"
+          },
+          "edge_id_column": {
+            "type": "string",
+            "default": ""
+          },
+          "node_id_column": {
+            "type": "string",
+            "default": "node_id"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "directed",
+              "undirected"
+            ],
+            "default": "undirected"
+          },
+          "edge_attributes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "default": []
+          },
+          "node_attributes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "default": []
+          },
+          "memory_bytes": {
+            "type": "integer",
+            "minimum": 1048576,
+            "default": 536870912
+          }
+        },
+        "required": []
+      },
+      "dependencies": [],
+      "promotion_closure": {
+        "result": [
+          "result",
+          "import_summary"
+        ],
+        "import_summary": [
+          "result",
+          "import_summary"
+        ]
+      }
+    },
+    {
+      "name": "graph_subgraph",
+      "qualified_name": "scwbnetworks::graph_subgraph",
+      "title": "graph subgraph",
+      "description": "Bounded ordinary network operation; see package scientific contract.",
+      "runner": ".graph_subgraph",
+      "inputs": [
+        {
+          "name": "source",
+          "kind": "graph",
+          "participation": "reference",
+          "source_policy": "completed_staged_or_retained_v1",
+          "binding_policy": "forbidden"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "result",
+          "kind": "graph",
+          "binding_policy": "forbidden",
+          "axis_sources": [],
+          "resource_budgets": {
+            "max_nodes": "100000000",
+            "max_edges": "100000000",
+            "max_incidences": "200000000",
+            "max_attribute_fields": "100000",
+            "max_staged_bytes": "4294967296",
+            "max_published_bytes": "4294967296",
+            "max_wal_bytes": "8589934592",
+            "max_spill_bytes": "4294967296",
+            "max_memory_bytes": "2147483648",
+            "max_collect_bytes": "2147483648",
+            "partition_limits": {
+              "max_rows": "2048",
+              "max_decoded_bytes": "8388608"
+            }
+          }
+        }
+      ],
+      "params_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "node_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "default": []
+          },
+          "hops": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "all",
+              "in",
+              "out"
+            ],
+            "default": "all"
+          },
+          "unknown": {
+            "type": "string",
+            "enum": [
+              "error",
+              "omit"
+            ],
+            "default": "error"
+          },
+          "memory_bytes": {
+            "type": "integer",
+            "minimum": 1048576,
+            "default": 536870912
+          }
+        },
+        "required": []
+      },
+      "dependencies": [],
+      "promotion_closure": {
+        "result": [
+          "result"
+        ]
+      }
+    },
+    {
+      "name": "graph_connectivity_test",
+      "qualified_name": "scwbnetworks::graph_connectivity_test",
+      "title": "graph connectivity test",
+      "description": "Bounded ordinary network operation; see package scientific contract.",
+      "runner": ".graph_connectivity_test",
+      "inputs": [
+        {
+          "name": "source",
+          "kind": "graph",
+          "participation": "reference",
+          "source_policy": "completed_staged_or_retained_v1",
+          "binding_policy": "forbidden"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "summary",
+          "kind": "obs_table",
+          "table_type": "network_summary",
+          "entity_kind": "generic"
+        },
+        {
+          "name": "null_stats",
+          "kind": "obs_table",
+          "table_type": "network_null_stats",
+          "entity_kind": "generic"
+        },
+        {
+          "name": "null_membership",
+          "kind": "obs_table",
+          "table_type": "network_null_membership",
+          "entity_kind": "generic"
+        },
+        {
+          "name": "strata",
+          "kind": "obs_table",
+          "table_type": "network_strata",
+          "entity_kind": "generic"
+        }
+      ],
+      "params_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "node_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "default": []
+          },
+          "background_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "default": []
+          },
+          "projection": {
+            "type": "string",
+            "enum": [
+              "undirected_only",
+              "simple_undirected"
+            ],
+            "default": "undirected_only"
+          },
+          "unknown": {
+            "type": "string",
+            "enum": [
+              "error",
+              "omit"
+            ],
+            "default": "error"
+          },
+          "exclude_selected": {
+            "type": "boolean",
+            "default": false
+          },
+          "draws": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 99
+          },
+          "seed": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 1
+          },
+          "memory_bytes": {
+            "type": "integer",
+            "minimum": 1048576,
+            "default": 536870912
+          }
+        },
+        "required": []
+      },
+      "dependencies": [],
+      "promotion_closure": {
+        "summary": [
+          "summary",
+          "null_stats",
+          "null_membership",
+          "strata"
+        ],
+        "null_stats": [
+          "summary",
+          "null_stats",
+          "null_membership",
+          "strata"
+        ],
+        "null_membership": [
+          "summary",
+          "null_stats",
+          "null_membership",
+          "strata"
+        ],
+        "strata": [
+          "summary",
+          "null_stats",
+          "null_membership",
+          "strata"
+        ]
+      }
+    }
+  ]
+}

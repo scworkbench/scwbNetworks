@@ -1,0 +1,11 @@
+Package: scwbNetworks
+Title: Native Graph Import, Subgraphs and Matched Connectivity Tests
+Version: 0.1.0
+Authors@R: person("Hendrik de Weerd", email = "dirkdeweerd.work@gmail.com", role = c("aut", "cre"))
+Description: Ordinary graph operations through current scworkbench native readers
+    and writers, using igraph traversal and components with reproducible degree
+    stratified random sets. Bounded in-memory algorithms preserve external identity.
+License: GPL (>= 3)
+Encoding: UTF-8
+Imports: scworkbench (>= 0.1.8), igraph (>= 2.0.0)
+Suggests: jsonlite
