@@ -7,7 +7,8 @@ register_operation_pack <- function() {
          `scwbnetworks::graph_connectivity_test`=.graph_connectivity_test,
          `scwbnetworks::graph_propagate`=.graph_propagate,
          `scwbnetworks::graph_communities`=.graph_communities,
-         `scwbnetworks::graph_node_metrics`=.graph_node_metrics))
+         `scwbnetworks::graph_node_metrics`=.graph_node_metrics,
+         `scwbnetworks::network_compare`=.network_compare_runner))
 }
 .fail <- function(x) stop(x, call.=FALSE)
 .ids <- function(x, unique=FALSE) {

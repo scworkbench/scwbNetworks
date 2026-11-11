@@ -639,6 +639,197 @@
           "metrics"
         ]
       }
+    },
+    {
+      "name": "network_compare",
+      "qualified_name": "scwbnetworks::network_compare",
+      "title": "Compare keyed network node and edge records",
+      "description": "Compare aligned explicit node IDs and edge record IDs within a declared node universe, retaining parallel records.",
+      "runner": ".network_compare_runner",
+      "inputs": [
+        {
+          "name": "a_nodes",
+          "kind": "obs_table",
+          "participation": "reference",
+          "reference_policy": "completed_producer_bound_v1"
+        },
+        {
+          "name": "b_nodes",
+          "kind": "obs_table",
+          "participation": "reference",
+          "reference_policy": "completed_producer_bound_v1"
+        },
+        {
+          "name": "a_edges",
+          "kind": "obs_table",
+          "participation": "reference",
+          "reference_policy": "completed_producer_bound_v1"
+        },
+        {
+          "name": "b_edges",
+          "kind": "obs_table",
+          "participation": "reference",
+          "reference_policy": "completed_producer_bound_v1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "nodes",
+          "kind": "obs_table",
+          "table_type": "network_nodes",
+          "entity_kind": "generic"
+        },
+        {
+          "name": "edges",
+          "kind": "obs_table",
+          "table_type": "network_edges",
+          "entity_kind": "generic"
+        },
+        {
+          "name": "summary",
+          "kind": "obs_table",
+          "table_type": "network_summary",
+          "entity_kind": "generic"
+        }
+      ],
+      "params_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "a_node_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "b_node_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "a_edge_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "b_edge_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "a_source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "a_target": {
+            "type": "string",
+            "minLength": 1
+          },
+          "b_source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "b_target": {
+            "type": "string",
+            "minLength": 1
+          },
+          "node_namespace": {
+            "type": "string",
+            "minLength": 1
+          },
+          "edge_namespace": {
+            "type": "string",
+            "minLength": 1
+          },
+          "a_direction": {
+            "type": "string",
+            "enum": [
+              "directed",
+              "undirected"
+            ]
+          },
+          "b_direction": {
+            "type": "string",
+            "enum": [
+              "directed",
+              "undirected"
+            ]
+          },
+          "node_universe": {
+            "type": "string",
+            "enum": [
+              "union",
+              "intersection"
+            ]
+          },
+          "a_weight": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "default": null
+          },
+          "b_weight": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "default": null
+          },
+          "a_sign": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "default": null
+          },
+          "b_sign": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "default": null
+          },
+          "memory_bytes": {
+            "type": "integer",
+            "minimum": 1048576,
+            "maximum": 2147483647,
+            "default": 536870912
+          }
+        },
+        "required": [
+          "a_node_key",
+          "b_node_key",
+          "a_edge_key",
+          "b_edge_key",
+          "a_source",
+          "a_target",
+          "b_source",
+          "b_target",
+          "node_namespace",
+          "edge_namespace",
+          "a_direction",
+          "b_direction",
+          "node_universe"
+        ]
+      },
+      "dependencies": [],
+      "promotion_closure": {
+        "nodes": [
+          "nodes",
+          "edges",
+          "summary"
+        ],
+        "edges": [
+          "nodes",
+          "edges",
+          "summary"
+        ],
+        "summary": [
+          "nodes",
+          "edges",
+          "summary"
+        ]
+      }
     }
   ]
 }

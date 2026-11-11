@@ -113,3 +113,7 @@ attribution and CC BY 4.0 terms are separate from GPL code licensing.
 ## Propagation and communities
 
 Version0.2.0 adds `scwbnetworks::graph_propagate` (continuous/binary, signed seeds and explicit signed edges with a shared-mass two-channel walk) and `scwbnetworks::graph_communities` (nonnegative weighted modularity Leiden). See [method contracts](inst/examples/NETWORK_METHODS.md) for selectors, equations, supported graph types, diagnostics and limits. No graph topology is mutated.
+
+The table-based `scwbnetworks::network_compare` compares aligned node and edge
+records, retaining parallel-edge identities. See [the comparison contract and
+native graph export recipe](inst/examples/NETWORK_COMPARE.md).
