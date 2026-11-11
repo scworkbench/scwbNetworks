@@ -301,9 +301,8 @@
           },
           "draws": {
             "type": "integer",
-            "minimum": 2,
-            "default": 99,
-            "maximum": 100000
+            "minimum": 1,
+            "default": 99
           },
           "seed": {
             "type": "integer",
@@ -948,6 +947,148 @@
         ],
         "summary": [
           "pairs",
+          "node_domain",
+          "summary"
+        ]
+      }
+    },
+    {
+      "name": "graph_numeric_autocorrelation",
+      "qualified_name": "scwbnetworks::graph_numeric_autocorrelation",
+      "title": "Global Moran autocorrelation",
+      "description": "Sparse global Moran I randomization with explicitly descriptive local contributions.",
+      "runner": ".graph_numeric_autocorrelation",
+      "inputs": [
+        {
+          "name": "source",
+          "kind": "graph",
+          "participation": "reference",
+          "source_policy": "completed_staged_or_retained_v1",
+          "binding_policy": "forbidden"
+        },
+        {
+          "name": "annotations",
+          "kind": "obs_table",
+          "participation": "reference"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "statistics",
+          "kind": "obs_table",
+          "table_type": "network_statistics",
+          "entity_kind": "generic"
+        },
+        {
+          "name": "local_contributions",
+          "kind": "obs_table",
+          "table_type": "network_local_contributions",
+          "entity_kind": "generic"
+        },
+        {
+          "name": "node_domain",
+          "kind": "obs_table",
+          "table_type": "network_node_domain",
+          "entity_kind": "generic"
+        },
+        {
+          "name": "summary",
+          "kind": "obs_table",
+          "table_type": "network_summary",
+          "entity_kind": "generic"
+        }
+      ],
+      "params_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "draws": {
+            "type": "integer",
+            "minimum": 2,
+            "default": 99,
+            "maximum": 100000
+          },
+          "seed": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 1,
+            "maximum": 2147483647
+          },
+          "memory_bytes": {
+            "type": "integer",
+            "minimum": 1048576,
+            "default": 536870912,
+            "maximum": 2147483648
+          },
+          "node_id_column": {
+            "type": "string",
+            "default": "node_id"
+          },
+          "stratum_column": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "weight_attribute": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "missing": {
+            "type": "string",
+            "enum": [
+              "error",
+              "omit"
+            ],
+            "default": "error"
+          },
+          "variables": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "normalization": {
+            "type": "string",
+            "enum": [
+              "row",
+              "raw"
+            ],
+            "default": "row"
+          }
+        },
+        "required": [
+          "variables"
+        ]
+      },
+      "dependencies": [],
+      "promotion_closure": {
+        "statistics": [
+          "statistics",
+          "local_contributions",
+          "node_domain",
+          "summary"
+        ],
+        "local_contributions": [
+          "statistics",
+          "local_contributions",
+          "node_domain",
+          "summary"
+        ],
+        "node_domain": [
+          "statistics",
+          "local_contributions",
+          "node_domain",
+          "summary"
+        ],
+        "summary": [
+          "statistics",
+          "local_contributions",
           "node_domain",
           "summary"
         ]

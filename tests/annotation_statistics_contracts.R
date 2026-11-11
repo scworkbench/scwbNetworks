@@ -2,7 +2,7 @@
 .annotation_test_graph <- function(nodes,a,b,direction='undirected',w=NULL) {
   top<-igraph::make_empty_graph(length(nodes),directed=direction=='directed')
   if(length(a))top<-igraph::add_edges(top,as.vector(rbind(a,b)))
-  g<-list(nodes=nodes,edges=paste0('e',seq_along(a)),inode=as.vector(rbind(nodes[a],nodes[b])),direction=direction,topology=top,fields=list(),values=list())
+  g<-list(nodes=nodes,edges=if(length(a))paste0('e',seq_along(a)) else character(),inode=as.vector(rbind(nodes[a],nodes[b])),direction=direction,topology=top,fields=list(),values=list())
   if(!is.null(w)) {
     g$fields<-list(list(scope='edge',name='strength',type='float64_le_hex',field_ordinal='0'))
     g$values<-list(lapply(seq_along(w),function(i)list(scope='edge',field_ordinal='0',entity_ordinal=as.character(i-1L),value=scworkbench::wb_graph_encode_finite_f64(w[i])[[1L]])))
@@ -35,6 +35,12 @@ test_label_enrichment_science <- function() {
   u<-gg(ids,c(1,1,1),c(1,2,2),w=c(2,3,4));ut<-data.frame(node_id=ids,label=c('A','B','B','B'))
   z<-f(u,ut,.annotation_test_params(weight_attribute='strength',draws=99L))
   stopifnot(sum(z$pairs$observed_mass)==9,sum(z$pairs$observed_edges)==3,z$summary$included_loops==1)
+  for(scale in c(1e-20,1e20)) {
+    scaled<-f(gg(ids,c(1,1,1),c(1,2,2),w=c(2,3,4)*scale),ut,.annotation_test_params(weight_attribute='strength',draws=99L))
+    stopifnot(identical(scaled$pairs$inference_status,z$pairs$inference_status),
+      identical(scaled$pairs$p_two_sided,z$pairs$p_two_sided),
+      max(abs(scaled$pairs$observed_mass/scale-z$pairs$observed_mass))<1e-12)
+  }
   dg<-u;dg$direction<-'directed';q<-f(dg,ut,.annotation_test_params(weight_attribute='strength',draws=99L))
   stopifnot(nrow(q$pairs)==4,q$pairs$observed_mass[q$pairs$label_from=='B'&q$pairs$label_to=='A']==0)
   one<-f(g,transform(t,label='only'),.annotation_test_params(draws=99L))
@@ -87,4 +93,72 @@ run_annotation_public <- function(root,kind='label') {
   saveRDS(tables,file.path(root,'expected.rds'))
   stopifnot(file.rename(file.path(root,'annotation.bundle'),file.path(root,'relocated.bundle')))
   cat(toupper(kind),'_PUBLIC_PROMOTION_FINALIZE_RELOCATE_PASS\n',sep='')
+}
+
+test_numeric_autocorrelation_science <- function() {
+  stopifnot(requireNamespace('spdep',quietly=TRUE))
+  f<-getFromNamespace('.numeric_autocorrelation','scwbNetworks');gg<-.annotation_test_graph
+  p<-.annotation_test_params(variables=c('x','affine','constant'),normalization='row',draws=999L)
+  ids<-c('P12345','cell:B','node-z','isolated');g<-gg(ids,c(1,2,1),c(2,3,2),w=c(2,3,1))
+  x<-c(-2,0,1,3);t<-data.frame(node_id=ids,x=x,affine=10-2*x,constant=1)
+  for(norm in c('row','raw')) {
+    p$normalization<-norm;p$weight_attribute<-'strength';out<-f(g,t,p)
+    w<-matrix(0,4,4);w[1,2]<-w[2,1]<-3;w[2,3]<-w[3,2]<-3
+    lw<-spdep::mat2listw(w,style=if(norm=='row')'W' else 'B',zero.policy=TRUE)
+    # General strengths: create listw with raw neighbour/weight vectors.
+    if(norm=='raw') {
+      nb<-spdep::mat2listw(w,style='W',zero.policy=TRUE)$neighbours
+      glist<-lapply(seq_len(nrow(w)),function(i) {j<-nb[[i]];if(identical(j,0L))numeric() else w[i,j]})
+      lw<-spdep::nb2listw(nb,glist=glist,style='B',zero.policy=TRUE)
+    }
+    oracle<-spdep::moran(x,lw,n=4,S0=spdep::Szero(lw),zero.policy=TRUE)$I
+    loc<-spdep::localmoran(x,lw,zero.policy=TRUE,mlvar=TRUE,adjust.x=FALSE)[,'Ii']
+    stopifnot(abs(out$statistics$observed_I[1]-oracle)<1e-12,
+      max(abs(out$local_contributions$local_I[1:4]-loc))<1e-12,
+      abs(out$statistics$observed_I[1]-out$statistics$observed_I[2])<1e-12,
+      abs(mean(loc)-spdep::Szero(lw)/4*oracle)<1e-12,
+      out$statistics$inference_status[3]=='undefined_constant',is.na(out$statistics$p_two_sided[3]),
+      out$statistics$isolates[1]==1)
+    for(scale in c(1e-20,1e20)) {
+      scaled<-f(gg(ids,c(1,2,1),c(2,3,2),w=c(2,3,1)*scale),t,p)
+      stopifnot(max(abs(scaled$statistics$observed_I[1:2]-out$statistics$observed_I[1:2]))<1e-12,
+        identical(scaled$statistics$p_two_sided,out$statistics$p_two_sided))
+    }
+    set.seed(234);old<-.Random.seed;again<-f(g,t,p)
+    stopifnot(identical(old,.Random.seed),identical(again,out))
+    revt<-t[4:1,];stopifnot(identical(f(g,revt,p),out))
+    # All 24 permutations are an independent tiny oracle for moments and tails.
+    permute<-function(a)if(length(a)==1)list(a) else unlist(lapply(seq_along(a),function(i)lapply(permute(a[-i]),function(z)c(a[i],z))),recursive=FALSE)
+    raww<-if(norm=='row'){d<-rowSums(w);w/pmax(d,1)} else w
+    exact<-vapply(permute(1:4),function(ix){z<-x[ix]-mean(x);4/sum(raww)*sum(raww*outer(z,z))/sum(z*z)},numeric(1))
+    obs<-out$statistics$observed_I[1]
+    stopifnot(abs(out$statistics$null_mean[1]-mean(exact))<.06,
+      abs(out$statistics$p_upper[1]-mean(exact>=obs-1e-12))<.06)
+  }
+  # Hand path: z=(-1,0,1), raw and row lag products sum zero => I=0.
+  hand<-f(gg(ids[1:3],1:2,2:3),data.frame(node_id=ids[1:3],x=1:3),
+    .annotation_test_params(variables='x',normalization='row',draws=99L))
+  stopifnot(hand$statistics$observed_I==0,all(hand$local_contributions$inference=='descriptive_only_no_local_test'))
+  # Order invariance in both graph and annotation axes.
+  rg<-gg(rev(ids),c(4,3,4),c(3,2,3),w=c(2,3,1))
+  p$variables<-'x';out<-f(g,t,p);reordered<-f(rg,t,p)
+  stopifnot(abs(out$statistics$observed_I-reordered$statistics$observed_I)<1e-12)
+  err<-function(ggg=g,tt=t,pp=p)inherits(tryCatch(f(ggg,tt,pp),error=identity),'error')
+  dg<-g;dg$direction<-'directed'
+  stopifnot(err(dg),err(gg(ids,1,1)),err(tt=transform(t,x=Inf)),err(tt=transform(t,x=NaN)),
+    err(tt=t[-1,]),err(tt=rbind(t,t[1,])),err(tt=transform(t,node_id=c(ids[1:3],'extra'))),
+    err(pp=modifyList(p,list(weight_attribute='absent'))),
+    err(gg(ids,1,2,w=-1)),err(pp=modifyList(p,list(variables=c('x','x')))))
+  zero<-f(gg(ids,integer(),integer()),t,modifyList(p,list(weight_attribute=NULL),keep.null=TRUE))
+  stopifnot(zero$statistics$inference_status=='undefined_zero_total_weight',is.na(zero$statistics$observed_I))
+  small<-f(gg(ids[1:2],1,2),t[1:2,],modifyList(p,list(weight_attribute=NULL),keep.null=TRUE))
+  stopifnot(small$statistics$inference_status=='undefined_small_domain')
+  missing<-t;missing$x[1]<-NA_real_;omit<-f(g,missing,modifyList(p,list(missing='omit')))
+  stopifnot(omit$summary$excluded_nodes==1,omit$statistics$n==3)
+  locked<-f(g,transform(t,stratum=node_id),modifyList(p,list(stratum_column='stratum')))
+  stopifnot(locked$statistics$movable_nodes==0,is.na(locked$statistics$p_two_sided))
+  # A genuinely moving within-stratum null, with one locked singleton.
+  st<-f(g,transform(t,stratum=c('pair','pair','a','b')),modifyList(p,list(stratum_column='stratum')))
+  stopifnot(st$statistics$movable_nodes==2,st$summary$singleton_strata==2)
+  cat('NUMERIC_MORAN_SPDEP_SCIENCE_PASS\n')
 }
