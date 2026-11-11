@@ -6,7 +6,8 @@ register_operation_pack <- function() {
          `scwbnetworks::graph_subgraph`=.graph_subgraph,
          `scwbnetworks::graph_connectivity_test`=.graph_connectivity_test,
          `scwbnetworks::graph_propagate`=.graph_propagate,
-         `scwbnetworks::graph_communities`=.graph_communities))
+         `scwbnetworks::graph_communities`=.graph_communities,
+         `scwbnetworks::graph_node_metrics`=.graph_node_metrics))
 }
 .fail <- function(x) stop(x, call.=FALSE)
 .ids <- function(x, unique=FALSE) {

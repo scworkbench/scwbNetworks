@@ -5,7 +5,7 @@ Optional native graph operations. The current local qualified core is scworkbenc
 the collaborator SIF does not contain these corrections. This pack stays outside
 the standard profile. Historical table-admission findings remain in `BLOCKER.md`.
 
-The interface contains five current native R operations:
+The interface contains six current native R operations:
 
 - `scwbnetworks::graph_from_edge_table`: provenance-bound ordinary observation
   edge table, explicit source/target column selectors, optional edge ID column,
@@ -18,6 +18,8 @@ The interface contains five current native R operations:
   signed seeds and explicitly signed edges, common-mass channels and residual diagnostics.
 - `scwbnetworks::graph_communities`: nonnegative weighted modularity Leiden,
   explicit directed projection and stable membership/summary tables.
+- `scwbnetworks::graph_node_metrics`: degree, strength, components and isolate status
+  in native node order. See [node metrics](inst/examples/NODE_METRICS.md).
 
 ## Scientific contract
 

@@ -11,5 +11,6 @@ source("import_contracts.R");stopifnot(test_import_contracts(tempfile("import-co
 source("propagation_contracts.R");stopifnot(test_propagation_science())
 source("community_contracts.R");stopifnot(test_community_science())
 source("method_lifecycle.R");run_method_lifecycle(tempfile("methods-contract-"))
+source("node_metrics_contracts.R");run_node_metrics_contracts(tempfile("node-metrics-contract-"))
 
 source("joint_chain_contracts.R");joint_result<-run_joint_method_chain(Sys.getenv("SCWB_NETWORKS_JOINT_ROOT",tempfile("joint-contract-")))

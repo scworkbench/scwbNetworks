@@ -588,6 +588,57 @@
           "run_summary"
         ]
       }
+    },
+    {
+      "name": "graph_node_metrics",
+      "qualified_name": "scwbnetworks::graph_node_metrics",
+      "title": "Node degree, strength and components",
+      "description": "Return topology and strength metrics in native node order. Directed components are weak.",
+      "runner": ".graph_node_metrics",
+      "inputs": [
+        {
+          "name": "source",
+          "kind": "graph",
+          "participation": "reference",
+          "source_policy": "completed_staged_or_retained_v1",
+          "binding_policy": "forbidden"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "metrics",
+          "kind": "obs_table",
+          "table_type": "network_metrics",
+          "entity_kind": "generic"
+        }
+      ],
+      "params_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "weight_attribute": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "default": null
+          },
+          "memory_bytes": {
+            "type": "integer",
+            "minimum": 1048576,
+            "default": 536870912,
+            "maximum": 2147483647
+          }
+        },
+        "required": []
+      },
+      "dependencies": [],
+      "promotion_closure": {
+        "metrics": [
+          "metrics"
+        ]
+      }
     }
   ]
 }
