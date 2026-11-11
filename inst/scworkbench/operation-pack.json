@@ -891,7 +891,7 @@
             "type": "integer",
             "minimum": 1048576,
             "default": 536870912,
-            "maximum": 2147483648
+            "maximum": 2147483647
           },
           "node_id_column": {
             "type": "string",
@@ -1018,7 +1018,7 @@
             "type": "integer",
             "minimum": 1048576,
             "default": 536870912,
-            "maximum": 2147483648
+            "maximum": 2147483647
           },
           "node_id_column": {
             "type": "string",

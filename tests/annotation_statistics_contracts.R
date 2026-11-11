@@ -9,7 +9,7 @@
   }
   g
 }
-.annotation_test_params <- function(...) modifyList(list(draws=1999L,seed=42L,memory_bytes=2147483648,
+.annotation_test_params <- function(...) modifyList(list(draws=1999L,seed=42L,memory_bytes=2147483647,
   node_id_column='node_id',label_column='label',categories=list(),stratum_column=NULL,
   weight_attribute=NULL,missing='error'),list(...),keep.null=TRUE)
 test_label_enrichment_science <- function() {
@@ -157,6 +157,19 @@ test_numeric_autocorrelation_science <- function() {
   stopifnot(omit$summary$excluded_nodes==1,omit$statistics$n==3)
   locked<-f(g,transform(t,stratum=node_id),modifyList(p,list(stratum_column='stratum')))
   stopifnot(locked$statistics$movable_nodes==0,is.na(locked$statistics$p_two_sided))
+  for(scale in c(1e-20,1e20)) {
+    scaled<-f(g,transform(t,x=x*scale),p)
+    stopifnot(abs(scaled$statistics$observed_I-out$statistics$observed_I)<1e-12,
+      identical(scaled$statistics$p_two_sided,out$statistics$p_two_sided))
+  }
+  for(scale in c(1e-200,-1e-200)) {
+    tiny<-tryCatch(f(g,transform(t,x=x*scale),p),error=identity)
+    stopifnot(inherits(tiny,'error'),grepl('underflow',conditionMessage(tiny)))
+  }
+  empty<-f(gg(character(),integer(),integer()),t[FALSE,],modifyList(p,list(weight_attribute=NULL),keep.null=TRUE))
+  stopifnot(empty$statistics$n==0L,empty$statistics$inference_status=='undefined_small_domain',
+    nrow(empty$local_contributions)==0L,is.character(empty$local_contributions$node_id),
+    is.double(empty$local_contributions$local_I),nrow(empty$node_domain)==0L)
   # A genuinely moving within-stratum null, with one locked singleton.
   st<-f(g,transform(t,stratum=c('pair','pair','a','b')),modifyList(p,list(stratum_column='stratum')))
   stopifnot(st$statistics$movable_nodes==2,st$summary$singleton_strata==2)
