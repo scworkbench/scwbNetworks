@@ -162,7 +162,7 @@ test_numeric_autocorrelation_science <- function() {
     stopifnot(abs(scaled$statistics$observed_I-out$statistics$observed_I)<1e-12,
       identical(scaled$statistics$p_two_sided,out$statistics$p_two_sided))
   }
-  for(scale in c(1e-200,-1e-200)) {
+  for(scale in c(1e-200,-1e-200,1e-161,-1e-161)) {
     tiny<-tryCatch(f(g,transform(t,x=x*scale),p),error=identity)
     stopifnot(inherits(tiny,'error'),grepl('underflow',conditionMessage(tiny)))
   }

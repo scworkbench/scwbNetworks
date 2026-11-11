@@ -160,7 +160,7 @@
   centers<-if(n)colMeans(x) else rep(NA_real_,v)
   z<-if(n)sweep(x,2L,centers,'-') else x
   ss<-colSums(z*z)
-  if(n&&any(ss==0 & colSums(z!=0)>0)).fail('Moran variance underflow for nonconstant values; rescale variable explicitly')
+  if(n&&any(z!=0 & z*z<.Machine$double.xmin)).fail('Moran variance underflow or subnormal squared deviations; rescale variable explicitly')
   if(n&&any(!is.finite(centers))||any(!is.finite(ss))).fail('Nonfinite Moran centering or sum of squares')
   status<-rep('ok',v)
   if(n<3L)status[]<-'undefined_small_domain'
