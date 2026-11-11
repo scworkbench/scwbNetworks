@@ -5,6 +5,7 @@ register_operation_pack <- function() {
     list(`scwbnetworks::graph_from_edge_table`=.graph_from_edge_table,
          `scwbnetworks::graph_subgraph`=.graph_subgraph,
          `scwbnetworks::graph_connectivity_test`=.graph_connectivity_test,
+         `scwbnetworks::graph_label_enrichment`=.graph_label_enrichment,
          `scwbnetworks::graph_propagate`=.graph_propagate,
          `scwbnetworks::graph_communities`=.graph_communities,
          `scwbnetworks::graph_node_metrics`=.graph_node_metrics,

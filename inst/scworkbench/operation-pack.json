@@ -301,8 +301,9 @@
           },
           "draws": {
             "type": "integer",
-            "minimum": 1,
-            "default": 99
+            "minimum": 2,
+            "default": 99,
+            "maximum": 100000
           },
           "seed": {
             "type": "integer",
@@ -827,6 +828,127 @@
         "summary": [
           "nodes",
           "edges",
+          "summary"
+        ]
+      }
+    },
+    {
+      "name": "graph_label_enrichment",
+      "qualified_name": "scwbnetworks::graph_label_enrichment",
+      "title": "Label neighbourhood enrichment",
+      "description": "Fixed-graph label-pair strength enrichment under unrestricted or within-stratum label permutations.",
+      "runner": ".graph_label_enrichment",
+      "inputs": [
+        {
+          "name": "source",
+          "kind": "graph",
+          "participation": "reference",
+          "source_policy": "completed_staged_or_retained_v1",
+          "binding_policy": "forbidden"
+        },
+        {
+          "name": "annotations",
+          "kind": "obs_table",
+          "participation": "reference"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pairs",
+          "kind": "obs_table",
+          "table_type": "network_pairs",
+          "entity_kind": "generic"
+        },
+        {
+          "name": "node_domain",
+          "kind": "obs_table",
+          "table_type": "network_node_domain",
+          "entity_kind": "generic"
+        },
+        {
+          "name": "summary",
+          "kind": "obs_table",
+          "table_type": "network_summary",
+          "entity_kind": "generic"
+        }
+      ],
+      "params_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "draws": {
+            "type": "integer",
+            "minimum": 2,
+            "default": 99,
+            "maximum": 100000
+          },
+          "seed": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 1,
+            "maximum": 2147483647
+          },
+          "memory_bytes": {
+            "type": "integer",
+            "minimum": 1048576,
+            "default": 536870912,
+            "maximum": 2147483648
+          },
+          "node_id_column": {
+            "type": "string",
+            "default": "node_id"
+          },
+          "label_column": {
+            "type": "string",
+            "default": "label"
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "stratum_column": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "weight_attribute": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "missing": {
+            "type": "string",
+            "enum": [
+              "error",
+              "omit"
+            ],
+            "default": "error"
+          }
+        },
+        "required": []
+      },
+      "dependencies": [],
+      "promotion_closure": {
+        "pairs": [
+          "pairs",
+          "node_domain",
+          "summary"
+        ],
+        "node_domain": [
+          "pairs",
+          "node_domain",
+          "summary"
+        ],
+        "summary": [
+          "pairs",
+          "node_domain",
           "summary"
         ]
       }
