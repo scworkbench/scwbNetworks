@@ -1,11 +1,12 @@
 # scwbNetworks
 
-Optional native graph operations. The current local qualified core is scworkbench
-`03e56c595667d25b1a877242b3d69d3fb0286571` (0.1.8); the older core embedded in
-the collaborator SIF does not contain these corrections. This pack stays outside
-the standard profile. Historical table-admission findings remain in `BLOCKER.md`.
+Optional native graph operations for the current R operation-pack contract.
+Use a compatible scworkbench 0.1.8 source-pinned distribution; exact core and
+pack identities are recorded by the distribution's installation receipts.
+This pack remains outside the seven-pack standard profile. Installation is
+inert; activate it explicitly with `wb_operation_pack_load("scwbNetworks")`.
 
-The interface contains six current native R operations:
+The interface contains nine current native R operations:
 
 - `scwbnetworks::graph_from_edge_table`: provenance-bound ordinary observation
   edge table, explicit source/target column selectors, optional edge ID column,
@@ -20,6 +21,14 @@ The interface contains six current native R operations:
   explicit directed projection and stable membership/summary tables.
 - `scwbnetworks::graph_node_metrics`: degree, strength, components and isolate status
   in native node order. See [node metrics](inst/examples/NODE_METRICS.md).
+- `scwbnetworks::network_compare`: keyed node/edge table comparison with parallel
+  edge identities and explicit alignment semantics.
+- `scwbnetworks::graph_label_enrichment`: keyed categorical annotations and
+  fixed-graph label-neighbourhood enrichment with an explicit permutation null.
+- `scwbnetworks::graph_moran`: keyed numeric annotations with global/local
+  Moran statistics and explicit graph projection, isolates and null semantics.
+  See [annotation statistics](inst/examples/ANNOTATION_STATISTICS.md).
+
 
 ## Scientific contract
 
@@ -79,7 +88,7 @@ Algorithms use official [ego traversal](https://r.igraph.org/reference/ego.html)
 inspection found igraph 2.3.3; the retained tests include native public lifecycle and independent scientific oracles.
 
 `inst/examples/edge_table.R` supplies an honest owned edge table and the intended
-public chain. Run it with the companion corrected core and this pack in a private library.
+public chain. Run it with the source-pinned compatible core and this pack in a private library.
 
 
 ## Run locally
@@ -106,13 +115,13 @@ and matrix/graph positive controls.
 ## Small real PPI example
 
 An offline human DNA-repair example uses pinned IntAct/IMEx evidence and UniProt
-accessions, the existing three operations, a known MRN selection, and a clearly
+accessions, the documented import, selection and connectivity operations, a known MRN selection, and a clearly
 conditional null. See [the worked example](inst/examples/REAL_PPI.md). Data
 attribution and CC BY 4.0 terms are separate from GPL code licensing.
 
 ## Propagation and communities
 
-Version0.2.0 adds `scwbnetworks::graph_propagate` (continuous/binary, signed seeds and explicit signed edges with a shared-mass two-channel walk) and `scwbnetworks::graph_communities` (nonnegative weighted modularity Leiden). See [method contracts](inst/examples/NETWORK_METHODS.md) for selectors, equations, supported graph types, diagnostics and limits. No graph topology is mutated.
+Version 0.2.0 adds `scwbnetworks::graph_propagate` (continuous/binary, signed seeds and explicit signed edges with a shared-mass two-channel walk) and `scwbnetworks::graph_communities` (nonnegative weighted modularity Leiden). See [method contracts](inst/examples/NETWORK_METHODS.md) for selectors, equations, supported graph types, diagnostics and limits. No graph topology is mutated.
 
 The table-based `scwbnetworks::network_compare` compares aligned node and edge
 records, retaining parallel-edge identities. See [the comparison contract and
