@@ -1,6 +1,5 @@
 #!/usr/bin/env Rscript
-# Offline IntAct example. Requires exact qualified local core03e56c5 (not the
-# older core in the collaborator SIF) and this installed example pack.
+# Offline IntAct example. See installed examples/REAL_PPI.md for the tested profile.
 args <- commandArgs(TRUE)
 if (!length(args)) stop('Usage: Rscript real_ppi.R OUTPUT_DIRECTORY [DATA_DIRECTORY]')
 suppressPackageStartupMessages(library(scworkbench))

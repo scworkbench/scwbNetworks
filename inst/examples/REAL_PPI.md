@@ -6,13 +6,13 @@ It is a worked example, not a discovery or a differential-expression analysis.
 
 ## Run
 
-Use scworkbench **03e56c595667d25b1a877242b3d69d3fb0286571** (0.1.8) and this
-installed scwbNetworks example candidate (0.1.0), with igraph >=2.0 and jsonlite.
-The older core embedded in the collaborator SIF is insufficient; use the
-qualified local core library. The pack is optional and outside the standard
-profile. No new operation or online API dependency is required.
+Use an installed current scworkbench and scwbNetworks with igraph >=2.3.3
+and jsonlite. The tested profile dated 2026-11-26 supplies scworkbench 0.1.14,
+scwbNetworks 0.2.0 and igraph 2.3.3. If your R library has only the base pack
+profile, install scwbNetworks separately. Both installed drivers explicitly
+activate scwbNetworks and use the bundled offline data.
 
-With these libraries on R's library path:
+With those packages on R's library path:
 
 ```sh
 Rscript -e 'source(system.file("examples/real_ppi.R", package="scwbNetworks"))' real-ppi-results
@@ -133,7 +133,7 @@ significance claim.
 
 ## Offline propagation and communities extension
 
-With scwbNetworks0.2.0, the same qualified core and igraph2.3.3:
+Use the same installed libraries as for the original example:
 
 ```sh
 Rscript -e 'source(system.file("examples/real_ppi_methods.R", package="scwbNetworks"))' real-ppi-methods
@@ -148,3 +148,10 @@ The typed `prop_*`, `comm_*`, `signed_*` TSV tables and native artifacts can fee
 ```sh
 Rscript real-ppi-methods/read_network_methods.R real-ppi-methods/methods.bundle real-ppi-methods/methods_expected.rds
 ```
+
+## Historical qualification
+
+The original example was qualified with scworkbench 0.1.8 at
+`03e56c595667d25b1a877242b3d69d3fb0286571`, scwbNetworks 0.1.0 and
+igraph >=2.0 in a local library for the collaborator image. These pins record
+that qualification.
