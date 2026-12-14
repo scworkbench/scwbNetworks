@@ -1,10 +1,8 @@
 # scwbNetworks
 
-Optional native graph operations for the current R operation-pack contract.
-Use a compatible scworkbench 0.1.8 source-pinned distribution; exact core and
-pack identities are recorded by the distribution's installation receipts.
-This pack remains outside the seven-pack standard profile. Installation is
-inert; activate it explicitly with `wb_operation_pack_load("scwbNetworks")`.
+Native graph operations for the current R operation-pack contract.
+Install the pack with compatible dependencies and activate it in each R
+process with `wb_operation_pack_load("scwbNetworks")`.
 
 The interface contains nine current native R operations:
 
