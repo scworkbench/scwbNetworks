@@ -126,6 +126,78 @@
           "result",
           "import_summary"
         ]
+      },
+      "public_interface": {
+        "intent": [
+          "graph",
+          "from",
+          "edge",
+          "table"
+        ],
+        "inputs": [
+          {
+            "name": "edges",
+            "label": "Edges",
+            "help": "Observation table of edge records with source and target IDs. Declare unique edge keys for parallel records."
+          },
+          {
+            "name": "nodes",
+            "label": "Nodes",
+            "help": "Node table with one row per node ID. Include isolates that have no edge records."
+          }
+        ],
+        "parameters": [
+          {
+            "name": "source_column",
+            "type": "string",
+            "help": "Column holding the starting node ID for each edge."
+          },
+          {
+            "name": "target_column",
+            "type": "string",
+            "help": "Column holding the destination node ID for each edge."
+          },
+          {
+            "name": "edge_id_column",
+            "type": "string",
+            "help": "Column uniquely identifying individual edge records, including parallel edges."
+          },
+          {
+            "name": "node_id_column",
+            "type": "string",
+            "help": "Column used to match each row to a graph node by ID."
+          },
+          {
+            "name": "direction",
+            "type": "choice",
+            "help": "Treat each edge as oriented from source to target or as an unordered pair."
+          },
+          {
+            "name": "edge_attributes",
+            "type": "string_vec",
+            "help": "Extra edge columns to retain for later weighting, signs or annotations."
+          },
+          {
+            "name": "node_attributes",
+            "type": "string_vec",
+            "help": "Additional node columns to carry into the imported graph."
+          },
+          {
+            "name": "memory_bytes",
+            "type": "int",
+            "help": "Working memory limit in bytes. Reduce input size if the estimated allocation exceeds it."
+          }
+        ],
+        "outputs": [
+          {
+            "name": "result",
+            "description": "Graph with explicit node and edge identities for downstream network methods."
+          },
+          {
+            "name": "import_summary",
+            "description": "Counts and import settings for checking the graph against its source tables."
+          }
+        ]
       }
     },
     {
@@ -215,6 +287,52 @@
       "promotion_closure": {
         "result": [
           "result"
+        ]
+      },
+      "public_interface": {
+        "intent": [
+          "graph",
+          "subgraph"
+        ],
+        "inputs": [
+          {
+            "name": "source",
+            "label": "Source",
+            "help": "Graph reference from a completed graph import or subgraph operation. Node IDs are independent of cell IDs."
+          }
+        ],
+        "parameters": [
+          {
+            "name": "node_ids",
+            "type": "string_vec",
+            "help": "Node IDs selected for the analysis. Match the identifiers in the source graph."
+          },
+          {
+            "name": "hops",
+            "type": "int",
+            "help": "Number of edge steps to expand from the selected nodes. Zero keeps just the supplied nodes."
+          },
+          {
+            "name": "mode",
+            "type": "choice",
+            "help": "Follow incoming, outgoing or both directions when expanding the neighborhood."
+          },
+          {
+            "name": "unknown",
+            "type": "choice",
+            "help": "Decide whether unknown node IDs should stop the operation or be omitted."
+          },
+          {
+            "name": "memory_bytes",
+            "type": "int",
+            "help": "Working memory limit in bytes. Reduce input size if the estimated allocation exceeds it."
+          }
+        ],
+        "outputs": [
+          {
+            "name": "result",
+            "description": "Graph with explicit node and edge identities for downstream network methods."
+          }
         ]
       }
     },
@@ -345,6 +463,80 @@
           "null_membership",
           "strata"
         ]
+      },
+      "public_interface": {
+        "intent": [
+          "graph",
+          "connectivity",
+          "test"
+        ],
+        "inputs": [
+          {
+            "name": "source",
+            "label": "Source",
+            "help": "Graph reference from a completed graph import or subgraph operation. Node IDs are independent of cell IDs."
+          }
+        ],
+        "parameters": [
+          {
+            "name": "node_ids",
+            "type": "string_vec",
+            "help": "Node IDs selected for the analysis. Match the identifiers in the source graph."
+          },
+          {
+            "name": "background_ids",
+            "type": "string_vec",
+            "help": "Eligible node IDs for random draws. Omit to use the graph population."
+          },
+          {
+            "name": "projection",
+            "type": "choice",
+            "help": "Specify how to handle direction before applying an undirected algorithm. The strict mode rejects directed input."
+          },
+          {
+            "name": "unknown",
+            "type": "choice",
+            "help": "Decide whether unknown node IDs should stop the operation or be omitted."
+          },
+          {
+            "name": "exclude_selected",
+            "type": "bool",
+            "help": "Remove the selected nodes from the pool of eligible background nodes before sampling."
+          },
+          {
+            "name": "draws",
+            "type": "int",
+            "help": "Number of random replicates used to estimate the null distribution. Increase for finer tail resolution."
+          },
+          {
+            "name": "seed",
+            "type": "int",
+            "help": "Random seed for reproducible sampling or initialization under the same runtime."
+          },
+          {
+            "name": "memory_bytes",
+            "type": "int",
+            "help": "Working memory limit in bytes. Reduce input size if the estimated allocation exceeds it."
+          }
+        ],
+        "outputs": [
+          {
+            "name": "summary",
+            "description": "Connectivity of selected nodes compared with random selections from the declared background."
+          },
+          {
+            "name": "null_stats",
+            "description": "Connectivity statistics for each random draw, used to assess the observed selection."
+          },
+          {
+            "name": "null_membership",
+            "description": "Node identifiers sampled for each background draw to audit the null distribution."
+          },
+          {
+            "name": "strata",
+            "description": "Counts describing the sampling or permutation groups used to construct the null distribution."
+          }
+        ]
       }
     },
     {
@@ -474,6 +666,91 @@
           "node_scores",
           "run_summary"
         ]
+      },
+      "public_interface": {
+        "intent": [
+          "graph",
+          "propagate"
+        ],
+        "inputs": [
+          {
+            "name": "source",
+            "label": "Source",
+            "help": "Graph reference from a completed graph import or subgraph operation. Node IDs are independent of cell IDs."
+          },
+          {
+            "name": "scores",
+            "label": "Scores",
+            "help": "Table keyed by node ID with numeric starting scores to diffuse over the graph."
+          }
+        ],
+        "parameters": [
+          {
+            "name": "node_id_column",
+            "type": "string",
+            "help": "Column used to match each row to a graph node by ID."
+          },
+          {
+            "name": "score_column",
+            "type": "string",
+            "help": "Numeric column supplying the initial value at each scored node."
+          },
+          {
+            "name": "score_mode",
+            "type": "choice",
+            "help": "Allow signed starting scores or require nonnegative inputs."
+          },
+          {
+            "name": "edge_mode",
+            "type": "choice",
+            "help": "Treat all edges as unsigned or use edge signs to propagate positive and negative influence."
+          },
+          {
+            "name": "weight_attribute",
+            "type": "string",
+            "help": "Edge attribute supplying nonnegative strengths. Omit for unit weights."
+          },
+          {
+            "name": "sign_attribute",
+            "type": "string",
+            "help": "Edge attribute carrying interaction signs. Interpret these separately from edge strengths."
+          },
+          {
+            "name": "restart",
+            "type": "dbl",
+            "help": "Probability of returning to the starting scores at each step. Larger values keep influence more local."
+          },
+          {
+            "name": "normalization",
+            "type": "choice",
+            "help": "Keep the original absolute score mass or rescale it to one before propagation."
+          },
+          {
+            "name": "traversal",
+            "type": "choice",
+            "help": "Direction in which scores travel relative to directed edges."
+          },
+          {
+            "name": "tolerance",
+            "type": "dbl",
+            "help": "Numerical convergence threshold for the iterative propagation solver."
+          },
+          {
+            "name": "memory_bytes",
+            "type": "int",
+            "help": "Working memory limit in bytes. Reduce input size if the estimated allocation exceeds it."
+          }
+        ],
+        "outputs": [
+          {
+            "name": "node_scores",
+            "description": "Propagated value at each node, aligned to the original graph identifiers."
+          },
+          {
+            "name": "run_summary",
+            "description": "Propagation settings and convergence diagnostics for checking the solution."
+          }
+        ]
       }
     },
     {
@@ -587,6 +864,75 @@
           "communities",
           "run_summary"
         ]
+      },
+      "public_interface": {
+        "intent": [
+          "graph",
+          "communities"
+        ],
+        "inputs": [
+          {
+            "name": "source",
+            "label": "Source",
+            "help": "Graph reference from a completed graph import or subgraph operation. Node IDs are independent of cell IDs."
+          }
+        ],
+        "parameters": [
+          {
+            "name": "weight_attribute",
+            "type": "string",
+            "help": "Edge attribute supplying nonnegative strengths. Omit for unit weights."
+          },
+          {
+            "name": "sign_attribute",
+            "type": "string",
+            "help": "Edge attribute carrying interaction signs. Interpret these separately from edge strengths."
+          },
+          {
+            "name": "projection",
+            "type": "choice",
+            "help": "Specify how to handle direction before applying an undirected algorithm. The strict mode rejects directed input."
+          },
+          {
+            "name": "resolution",
+            "type": "dbl",
+            "help": "Modularity resolution for Leiden clustering. Higher values tend to favor smaller communities."
+          },
+          {
+            "name": "beta",
+            "type": "dbl",
+            "help": "Randomness of the Leiden refinement step. Hold this and the seed fixed for repeat comparisons."
+          },
+          {
+            "name": "iterations",
+            "type": "int",
+            "help": "Number of Leiden refinement iterations to run on the graph."
+          },
+          {
+            "name": "seed",
+            "type": "int",
+            "help": "Random seed for reproducible sampling or initialization under the same runtime."
+          },
+          {
+            "name": "memory_bytes",
+            "type": "int",
+            "help": "Working memory limit in bytes. Reduce input size if the estimated allocation exceeds it."
+          }
+        ],
+        "outputs": [
+          {
+            "name": "memberships",
+            "description": "Community assignment for each node in the graph."
+          },
+          {
+            "name": "communities",
+            "description": "Summary of the nodes assigned to each detected community."
+          },
+          {
+            "name": "run_summary",
+            "description": "Graph projection and optimization diagnostics for the Leiden partition."
+          }
+        ]
       }
     },
     {
@@ -637,6 +983,38 @@
       "promotion_closure": {
         "metrics": [
           "metrics"
+        ]
+      },
+      "public_interface": {
+        "intent": [
+          "graph",
+          "node",
+          "metrics"
+        ],
+        "inputs": [
+          {
+            "name": "source",
+            "label": "Source",
+            "help": "Graph reference from a completed graph import or subgraph operation. Node IDs are independent of cell IDs."
+          }
+        ],
+        "parameters": [
+          {
+            "name": "weight_attribute",
+            "type": "string",
+            "help": "Edge attribute supplying nonnegative strengths. Omit for unit weights."
+          },
+          {
+            "name": "memory_bytes",
+            "type": "int",
+            "help": "Working memory limit in bytes. Reduce input size if the estimated allocation exceeds it."
+          }
+        ],
+        "outputs": [
+          {
+            "name": "metrics",
+            "description": "Per-node graph statistics keyed by node ID for joining to external annotations."
+          }
         ]
       }
     },
@@ -829,6 +1207,140 @@
           "edges",
           "summary"
         ]
+      },
+      "public_interface": {
+        "intent": [
+          "network",
+          "compare"
+        ],
+        "inputs": [
+          {
+            "name": "a_nodes",
+            "label": "A nodes",
+            "help": "Node table for network A with one row per unique node identifier."
+          },
+          {
+            "name": "b_nodes",
+            "label": "B nodes",
+            "help": "Node table for network B with one row per unique node identifier."
+          },
+          {
+            "name": "a_edges",
+            "label": "A edges",
+            "help": "Edge table for network A with a unique record ID and two endpoints per row."
+          },
+          {
+            "name": "b_edges",
+            "label": "B edges",
+            "help": "Edge table for network B with a unique record ID and two endpoints per row."
+          }
+        ],
+        "parameters": [
+          {
+            "name": "a_node_key",
+            "type": "string",
+            "help": "Column uniquely identifying nodes in network A."
+          },
+          {
+            "name": "b_node_key",
+            "type": "string",
+            "help": "Column uniquely identifying nodes in network B."
+          },
+          {
+            "name": "a_edge_key",
+            "type": "string",
+            "help": "Column identifying individual edge records in network A, including parallel links."
+          },
+          {
+            "name": "b_edge_key",
+            "type": "string",
+            "help": "Column identifying individual edge records in network B, including parallel links."
+          },
+          {
+            "name": "a_source",
+            "type": "string",
+            "help": "Column giving the source node ID of each edge in network A."
+          },
+          {
+            "name": "a_target",
+            "type": "string",
+            "help": "Column giving the target node ID of each edge in network A."
+          },
+          {
+            "name": "b_source",
+            "type": "string",
+            "help": "Column giving the source node ID of each edge in network B."
+          },
+          {
+            "name": "b_target",
+            "type": "string",
+            "help": "Column giving the target node ID of each edge in network B."
+          },
+          {
+            "name": "node_namespace",
+            "type": "string",
+            "help": "Common identifier system asserted for node keys in both networks."
+          },
+          {
+            "name": "edge_namespace",
+            "type": "string",
+            "help": "Common identifier system for edge records. Matching keys assert correspondence across networks."
+          },
+          {
+            "name": "a_direction",
+            "type": "choice",
+            "help": "Specify whether endpoint order matters for network A."
+          },
+          {
+            "name": "b_direction",
+            "type": "choice",
+            "help": "Specify whether endpoint order matters for network B."
+          },
+          {
+            "name": "node_universe",
+            "type": "choice",
+            "help": "Compare nodes present in either network or restrict to IDs shared by both."
+          },
+          {
+            "name": "a_weight",
+            "type": "string",
+            "help": "Optional numeric edge column used to compare strengths in network A."
+          },
+          {
+            "name": "b_weight",
+            "type": "string",
+            "help": "Optional numeric edge column used to compare strengths in network B."
+          },
+          {
+            "name": "a_sign",
+            "type": "string",
+            "help": "Optional edge column encoding the sign of each interaction in network A."
+          },
+          {
+            "name": "b_sign",
+            "type": "string",
+            "help": "Optional edge column encoding the sign of each interaction in network B."
+          },
+          {
+            "name": "memory_bytes",
+            "type": "int",
+            "help": "Working memory limit in bytes. Reduce input size if the estimated allocation exceeds it."
+          }
+        ],
+        "outputs": [
+          {
+            "name": "nodes",
+            "description": "Aligned node records showing which network contains each node ID."
+          },
+          {
+            "name": "edges",
+            "description": "Aligned edge IDs and endpoint comparisons, preserving parallel records."
+          },
+          {
+            "name": "summary",
+            "description": "Agreement and coverage of the networks on the declared node universe."
+          }
+        ]
       }
     },
     {
@@ -949,6 +1461,86 @@
           "pairs",
           "node_domain",
           "summary"
+        ]
+      },
+      "public_interface": {
+        "intent": [
+          "graph",
+          "label",
+          "enrichment"
+        ],
+        "inputs": [
+          {
+            "name": "source",
+            "label": "Source",
+            "help": "Graph reference from a completed graph import or subgraph operation. Node IDs are independent of cell IDs."
+          },
+          {
+            "name": "annotations",
+            "label": "Annotations",
+            "help": "One annotation row per graph node keyed by node_id_column. Resolve duplicate IDs before analysis."
+          }
+        ],
+        "parameters": [
+          {
+            "name": "draws",
+            "type": "int",
+            "help": "Number of random replicates used to estimate the null distribution. Increase for finer tail resolution."
+          },
+          {
+            "name": "seed",
+            "type": "int",
+            "help": "Random seed for reproducible sampling or initialization under the same runtime."
+          },
+          {
+            "name": "memory_bytes",
+            "type": "int",
+            "help": "Working memory limit in bytes. Reduce input size if the estimated allocation exceeds it."
+          },
+          {
+            "name": "node_id_column",
+            "type": "string",
+            "help": "Column used to match each row to a graph node by ID."
+          },
+          {
+            "name": "label_column",
+            "type": "string",
+            "help": "Categorical annotation column whose edge mixing is compared with label permutations."
+          },
+          {
+            "name": "categories",
+            "type": "string_vec",
+            "help": "Category labels to include in the comparison. Omit to use the observed categories."
+          },
+          {
+            "name": "stratum_column",
+            "type": "string",
+            "help": "Optional grouping field that restricts permutations to nodes within the same stratum."
+          },
+          {
+            "name": "weight_attribute",
+            "type": "string",
+            "help": "Edge attribute supplying nonnegative strengths. Omit for unit weights."
+          },
+          {
+            "name": "missing",
+            "type": "choice",
+            "help": "Stop on missing annotation values or omit incomplete nodes and analyze the induced graph."
+          }
+        ],
+        "outputs": [
+          {
+            "name": "pairs",
+            "description": "Observed and null edge mixing by label pair for assessing enrichment or depletion."
+          },
+          {
+            "name": "node_domain",
+            "description": "Inclusion status for each original node after matching and missing-value handling."
+          },
+          {
+            "name": "summary",
+            "description": "Graph and permutation diagnostics for interpreting the pairwise enrichment estimates."
+          }
         ]
       }
     },
@@ -1091,6 +1683,90 @@
           "local_contributions",
           "node_domain",
           "summary"
+        ]
+      },
+      "public_interface": {
+        "intent": [
+          "graph",
+          "numeric",
+          "autocorrelation"
+        ],
+        "inputs": [
+          {
+            "name": "source",
+            "label": "Source",
+            "help": "Graph reference from a completed graph import or subgraph operation. Node IDs are independent of cell IDs."
+          },
+          {
+            "name": "annotations",
+            "label": "Annotations",
+            "help": "One annotation row per graph node keyed by node_id_column. Resolve duplicate IDs before analysis."
+          }
+        ],
+        "parameters": [
+          {
+            "name": "draws",
+            "type": "int",
+            "help": "Number of random replicates used to estimate the null distribution. Increase for finer tail resolution."
+          },
+          {
+            "name": "seed",
+            "type": "int",
+            "help": "Random seed for reproducible sampling or initialization under the same runtime."
+          },
+          {
+            "name": "memory_bytes",
+            "type": "int",
+            "help": "Working memory limit in bytes. Reduce input size if the estimated allocation exceeds it."
+          },
+          {
+            "name": "node_id_column",
+            "type": "string",
+            "help": "Column used to match each row to a graph node by ID."
+          },
+          {
+            "name": "stratum_column",
+            "type": "string",
+            "help": "Optional grouping field that restricts permutations to nodes within the same stratum."
+          },
+          {
+            "name": "weight_attribute",
+            "type": "string",
+            "help": "Edge attribute supplying nonnegative strengths. Omit for unit weights."
+          },
+          {
+            "name": "missing",
+            "type": "choice",
+            "help": "Stop on missing annotation values or omit incomplete nodes and analyze the induced graph."
+          },
+          {
+            "name": "variables",
+            "type": "string_vec",
+            "help": "Numeric annotation columns to test for autocorrelation across linked nodes."
+          },
+          {
+            "name": "normalization",
+            "type": "choice",
+            "help": "Weight scaling used before comparing neighboring values. Row normalization scales each node separately."
+          }
+        ],
+        "outputs": [
+          {
+            "name": "statistics",
+            "description": "Observed graph autocorrelation and permutation results for each numeric annotation."
+          },
+          {
+            "name": "local_contributions",
+            "description": "Node-level contributions to the global autocorrelation statistic for each variable."
+          },
+          {
+            "name": "node_domain",
+            "description": "Inclusion status for each original node after matching and missing-value handling."
+          },
+          {
+            "name": "summary",
+            "description": "Counts and permutation settings for interpreting the autocorrelation tests."
+          }
         ]
       }
     }

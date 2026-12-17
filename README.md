@@ -124,3 +124,23 @@ Version 0.2.0 adds `scwbnetworks::graph_propagate` (continuous/binary, signed se
 The table-based `scwbnetworks::network_compare` compares aligned node and edge
 records, retaining parallel-edge identities. See [the comparison contract and
 native graph export recipe](inst/examples/NETWORK_COMPARE.md).
+
+## Executable operation examples
+
+* [networks.R](inst/examples/networks.R) — Build two connected triangles, propagate scores, test annotations and compare the graph with its bridge removed.
+
+Each script creates a temporary bundle. The small datasets and computation
+budgets demonstrate the interfaces. Choose settings appropriate to the
+scientific question before analyzing real data.
+
+After installing the pack and its dependencies, run an example from the
+repository root in a fresh process.
+
+```sh
+Rscript --vanilla inst/examples/networks.R
+```
+
+The [operation index](inst/scworkbench/examples.tsv) links every operation
+to its installed example. With this pack active, use
+`wb$guide("scwbnetworks::graph_from_edge_table")` in scwbClient to see the call template,
+argument guidance and installed script path.

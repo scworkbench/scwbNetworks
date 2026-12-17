@@ -1,0 +1,10 @@
+operation	file	arguments
+scwbnetworks::graph_from_edge_table	networks.R	-
+scwbnetworks::graph_subgraph	networks.R	node_ids
+scwbnetworks::graph_connectivity_test	networks.R	node_ids
+scwbnetworks::graph_propagate	networks.R	-
+scwbnetworks::graph_communities	networks.R	-
+scwbnetworks::graph_node_metrics	networks.R	-
+scwbnetworks::network_compare	networks.R	-
+scwbnetworks::graph_label_enrichment	networks.R	-
+scwbnetworks::graph_numeric_autocorrelation	networks.R	-
