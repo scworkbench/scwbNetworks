@@ -1,0 +1,269 @@
+{
+  "scwbnetworks::graph_from_edge_table": {
+    "purpose": "Import a graph from keyed tables.",
+    "assumptions": "Provide source and target IDs and optional explicit nodes. IDs must be nonempty UTF-8 strings up to 256 bytes without controls.",
+    "algorithm": "Emit ordinary edges in table order and selected typed attributes in column order.",
+    "definition": "Each row is a separate edge. Without a node table, nodes follow first endpoint encounter. An explicit node table defines the order and includes isolates.",
+    "outputs": "Native graph and import counts including loops.",
+    "computation": "CPU memory estimate covers tables, nodes and edges. Native publication quotas also apply.",
+    "reproducibility": "Keep source order fixed for generated edge IDs.",
+    "compatibility": "Supports unbound homogeneous directed or undirected graphs.",
+    "limitations": "Parallel records and loops remain. A numeric attribute only affects methods when selected.",
+    "references": "scwbNetworks ordinary graph contract in the installed networks.R example.",
+    "capabilities": {
+      "graph_source": "edge_table"
+    },
+    "validation": [
+      {
+        "reference": "Keyed imported tables and promoted graph slices",
+        "scope": "Node and edge identities and selected attributes",
+        "check": "test_import_contracts",
+        "result": "Agreement required by the named contract test. Verify its pass status for this installation.",
+        "limitations": "Coverage is limited to the stated fixtures and behaviors."
+      }
+    ]
+  },
+  "scwbnetworks::graph_from_neighbors": {
+    "purpose": "Construct a reusable undirected cell graph from a directed neighbor search.",
+    "assumptions": "Use knn_neighbors with the same ordered cell IDs for queries and candidates, include_query = TRUE and at least k + 1 results.",
+    "algorithm": "Remove self by ID and keep the first k other cells in supplied rank order. Retain all queries in order, even mutual-graph isolates.",
+    "definition": "Union keeps either choice, mutual requires both. Store one edge per pair, first distance d and weight 1/(1+d) for inverse_distance or 1 for binary. Reciprocal distances must agree within 1e-12 times max(1,d1,d2).",
+    "outputs": "Native graph with distance and weight attributes plus import summary. Select weight_attribute = weight explicitly in graph_communities.",
+    "computation": "In-memory CPU grouping by unordered endpoint pair followed by bounded graph writes.",
+    "reproducibility": "Preserve the ranked table and query order. Ties inherit candidate order from knn_neighbors.",
+    "compatibility": "For a weighted union use k other cells. The deprecated embedding Leiden drops the first neighbor by position and can differ on ties.",
+    "limitations": "Only within-population searches are supported. Any short neighborhood, duplicate direction or missing target fails.",
+    "references": "scwbrepresentation::knn_neighbors and the installed neighbors.R example.",
+    "capabilities": {
+      "graph_source": "knn_neighbors",
+      "distance": "euclidean"
+    },
+    "validation": [
+      {
+        "reference": "Literal four-cell neighbor table",
+        "scope": "Self removal under ties, union and mutual symmetrization, weights and rejection cases",
+        "check": "test_neighbor_edges",
+        "result": "Agreement required by the named contract test. Verify its pass status for this installation.",
+        "limitations": "Coverage is limited to the stated fixtures and behaviors."
+      }
+    ]
+  },
+  "scwbnetworks::graph_subgraph": {
+    "purpose": "Extract an induced neighborhood.",
+    "assumptions": "Select existing node IDs from a homogeneous ordinary graph.",
+    "algorithm": "Traverse ego neighborhoods for the requested number of hops using the selected direction.",
+    "definition": "Keep seeds at zero hops. Retain all edges with both endpoints in the selected union, in source order.",
+    "outputs": "A graph with retained identities and attributes.",
+    "computation": "In-memory CPU topology traversal and streamed native output.",
+    "reproducibility": "Fix seed IDs, hop count, direction and source graph.",
+    "compatibility": "Preserves loops and parallel records in the induced graph.",
+    "limitations": "Unknown seeds fail unless explicitly omitted. Empty selections can produce empty graphs.",
+    "references": "igraph::ego documentation.",
+    "capabilities": {
+      "method": "induced_subgraph"
+    },
+    "validation": [
+      {
+        "reference": "Owned ordinary graph and explicit node subsets",
+        "scope": "Public graph extraction and retained results",
+        "check": "run_network_contracts",
+        "result": "Agreement required by the named contract test. Verify its pass status for this installation.",
+        "limitations": "Coverage is limited to the stated fixtures and behaviors."
+      }
+    ]
+  },
+  "scwbnetworks::graph_communities": {
+    "purpose": "Cluster graph nodes by weighted modularity Leiden.",
+    "assumptions": "Supply an undirected graph or explicitly project directed arcs. Set weight_attribute = weight for graph_from_neighbors. Omission gives unit strengths.",
+    "algorithm": "Sum parallel strengths, remove zero-strength edges and use igraph::cluster_leiden with modularity on active nodes. Assign isolates separate communities.",
+    "definition": "Sum internal_weight/total_weight minus resolution times squared community strength share over communities. Pass the original resolution to igraph.",
+    "outputs": "memberships, communities and run_summary tables. Use communities_to_cells to obtain a categorical cell vector.",
+    "computation": "In-memory CPU graph. For large graphs check memory_bytes, e.g. 1610612736 for roughly 370000 weighted edges.",
+    "reproducibility": "Record seed, iterations, beta, resolution, node order and igraph version.",
+    "compatibility": "Supports nonnegative strengths. Node IDs may be arbitrary external IDs. Compare partitions up to label permutation.",
+    "limitations": "Different edge order, ties and backend versions can alter a stochastic partition. Community labels follow first node occurrence.",
+    "references": "igraph::cluster_leiden and installed NETWORK_METHODS.md.",
+    "capabilities": {
+      "method": "leiden",
+      "objective": "modularity",
+      "graph_reuse": "true"
+    },
+    "validation": [
+      {
+        "reference": "Independent weighted modularity arithmetic on planted triangles",
+        "scope": "Projection, isolates and weighted partition",
+        "check": "test_community_science",
+        "result": "Agreement required by the named contract test. Verify its pass status for this installation.",
+        "limitations": "Coverage is limited to the stated fixtures and behaviors."
+      }
+    ]
+  },
+  "scwbnetworks::communities_to_cells": {
+    "purpose": "Attach community labels to cells for plotting and marker analysis.",
+    "assumptions": "Supply graph_communities memberships and a space defining the selected cells.",
+    "algorithm": "Match node_id to cell ID and order the labels on the selected space axis.",
+    "definition": "Each node contributes exactly one community_id. Coordinates do not affect labels.",
+    "outputs": "A categorical cell vector named by cell ID.",
+    "computation": "CPU ID matching and one space read.",
+    "reproducibility": "Preserve full identifiers and the selected cell order.",
+    "compatibility": "Works only with exact one-to-one node and cell correspondence.",
+    "limitations": "Rejects missing, duplicate or extra nodes. Matching IDs alone cannot prove a common biological origin.",
+    "references": "Installed neighbors.R example.",
+    "capabilities": {
+      "method": "align_communities"
+    },
+    "validation": [
+      {
+        "reference": "Three explicit keyed community assignments",
+        "scope": "Reordering to selected cell IDs and rejecting duplicate or missing nodes",
+        "check": "test_community_alignment",
+        "result": "Agreement required by the named contract test. Verify its pass status for this installation.",
+        "limitations": "Coverage is limited to the stated fixtures and behaviors."
+      }
+    ]
+  },
+  "scwbnetworks::graph_node_metrics": {
+    "purpose": "Summarize node connectivity.",
+    "assumptions": "Choose a homogeneous ordinary graph and optional nonnegative strength attribute.",
+    "algorithm": "Use igraph degree, strength and components in graph order.",
+    "definition": "Loops count twice toward total degree. Zero-weight edges count for connectivity and degree. Directed components are weak.",
+    "outputs": "One row per node including isolate status and directed metrics where applicable.",
+    "computation": "CPU topology and attributes are held in memory.",
+    "reproducibility": "Components follow first occurrence in node order.",
+    "compatibility": "Parallel records contribute individually. Unit strength is the default.",
+    "limitations": "Topology alone cannot establish regulatory effects.",
+    "references": "Installed NODE_METRICS.md and igraph degree and components documentation.",
+    "capabilities": {
+      "method": "node_metrics"
+    },
+    "validation": [
+      {
+        "reference": "Hand-computable multigraph",
+        "scope": "Degrees, strengths, components and isolates",
+        "check": "run_node_metrics_contracts",
+        "result": "Agreement required by the named contract test. Verify its pass status for this installation.",
+        "limitations": "Coverage is limited to the stated fixtures and behaviors."
+      }
+    ]
+  },
+  "scwbnetworks::graph_connectivity_test": {
+    "purpose": "Compare largest component size to a conditional random-set null.",
+    "assumptions": "Choose node IDs and an eligible background. Explicitly project directed input to simple undirected topology.",
+    "algorithm": "Remove loops, collapse parallel edges and draw without replacement under configured matching.",
+    "definition": "Largest connected component size is the primary statistic. Inclusive upper-tail P = (1 + null counts at least observed)/(1 + draws). Degree strata use floor(log2(degree+1)).",
+    "outputs": "Observed summary, draw statistics, sampled IDs and strata.",
+    "computation": "Build the CPU topology once. Memory increases with draws and sample size.",
+    "reproducibility": "Fix seed, background, node order and matching method.",
+    "compatibility": "Degree uses the full simple projection.",
+    "limitations": "The null is conditional on the supplied graph and background. Resolution depends on draw count.",
+    "references": "igraph components documentation and installed networks.R example.",
+    "capabilities": {
+      "method": "conditional_connectivity"
+    },
+    "validation": [
+      {
+        "reference": "Fixture graph and controlled random sets",
+        "scope": "Selection, projection and reproducibility on fixture",
+        "check": "run_network_contracts",
+        "result": "Agreement required by the named contract test. Verify its pass status for this installation.",
+        "limitations": "Coverage is limited to the stated fixtures and behaviors."
+      }
+    ]
+  },
+  "scwbnetworks::graph_propagate": {
+    "purpose": "Diffuse signed or unsigned scores over a fixed graph.",
+    "assumptions": "Use keyed seed scores and nonnegative strengths. Signs are explicit and separate from edge strength.",
+    "algorithm": "Use a row-stochastic walk with absorbing dangling states. Negative edges swap sign channels. PRPACK solves the walk except for trivial cases.",
+    "definition": "With restart r, seed s normalized by total absolute mass and transition P, solve f = r s + (1-r) transpose(P) f. preserve_l1 rescales both channels jointly.",
+    "outputs": "Per-node positive and negative scores, net and magnitude, plus backend and residual diagnostics.",
+    "computation": "CPU topology can expand to two states per node.",
+    "reproducibility": "Fix graph, seed scores, traversal, restart and backend version.",
+    "compatibility": "Tolerance checks normalized residual L1 divided by restart.",
+    "limitations": "This is sign-aware diffusion. It cannot establish causal regulation.",
+    "references": "Installed NETWORK_METHODS.md and igraph PageRank documentation.",
+    "capabilities": {
+      "method": "random_walk_restart"
+    },
+    "validation": [
+      {
+        "reference": "Explicit signed propagation fixtures",
+        "scope": "Seed and edge effects and mass diagnostics",
+        "check": "test_propagation_science",
+        "result": "Agreement required by the named contract test. Verify its pass status for this installation.",
+        "limitations": "Coverage is limited to the stated fixtures and behaviors."
+      }
+    ]
+  },
+  "scwbnetworks::network_compare": {
+    "purpose": "Measure correspondence of graph node and edge records.",
+    "assumptions": "Provide explicit key columns for both node and edge tables with shared namespaces and matching directedness.",
+    "algorithm": "Align records by ID. Require consistent endpoints for shared edge IDs, allowing reversal on undirected edges.",
+    "definition": "Jaccard is intersection size divided by union size, calculated separately for nodes and edge records. An empty union yields a missing score.",
+    "outputs": "Summary and keyed membership evidence for the declared comparison.",
+    "computation": "CPU matching holds input records and alignment in memory.",
+    "reproducibility": "Preserve namespaces, ID mapping and node universe.",
+    "compatibility": "Self loops and distinct parallel IDs remain records.",
+    "limitations": "Shared IDs assert correspondence and do not resolve biological aliases.",
+    "references": "Installed NETWORK_COMPARE.md.",
+    "capabilities": {
+      "method": "record_jaccard"
+    },
+    "validation": [
+      {
+        "reference": "Literal node and edge record sets",
+        "scope": "Alignment and distinct parallel edges",
+        "check": "test_network_compare_science",
+        "result": "Agreement required by the named contract test. Verify its pass status for this installation.",
+        "limitations": "Coverage is limited to the stated fixtures and behaviors."
+      }
+    ]
+  },
+  "scwbnetworks::graph_label_enrichment": {
+    "purpose": "Measure label mixing on a fixed graph.",
+    "assumptions": "Provide one keyed annotation per node. Explicit omission uses the complete-case induced graph. Choose categorical labels.",
+    "algorithm": "Permute annotations with optional strata. Use inclusive plus-one tails and double the smaller tail for two-sided P, capped at one. BH correction is separate per tail.",
+    "definition": "Count undirected pairs once and directed pairs by orientation. Sum selected strengths per label pair, retaining parallel records.",
+    "outputs": "Pair mass, edge counts, null statistics, node domain and summary.",
+    "computation": "CPU work increases with draw count and the number of edges and reported tests.",
+    "reproducibility": "Record seed, draw count, graph, annotation order, strength attribute and strata.",
+    "compatibility": "BH family size includes undefined tests. An invariant sampled null has unavailable inference.",
+    "limitations": "Permutation inference depends on exchangeability within the chosen strata. Local contributions are descriptive.",
+    "references": "Installed ANNOTATION_STATISTICS.md.",
+    "capabilities": {
+      "method": "label_enrichment"
+    },
+    "validation": [
+      {
+        "reference": "Small graphs with known label assignments",
+        "scope": "Label mixing statistics under permutation",
+        "check": "test_label_enrichment_science",
+        "result": "Agreement required by the named contract test. Verify its pass status for this installation.",
+        "limitations": "Coverage is limited to the stated fixtures and behaviors."
+      }
+    ]
+  },
+  "scwbnetworks::graph_numeric_autocorrelation": {
+    "purpose": "Measure numeric smoothness on a fixed graph.",
+    "assumptions": "Provide one keyed annotation per node. Explicit omission uses the complete-case induced graph. Choose numeric variables on an undirected graph without loops.",
+    "algorithm": "Permute annotations with optional strata. Use inclusive plus-one tails and double the smaller tail for two-sided P, capped at one. BH correction is separate per tail.",
+    "definition": "Global Moran I equals n / sum(W) times z-transpose W z divided by z-transpose z for centered z. Row normalization standardizes nonzero rows. Isolates remain in n.",
+    "outputs": "Global statistics, descriptive local contributions, node domain and summary.",
+    "computation": "CPU work increases with draw count and the number of edges and reported tests.",
+    "reproducibility": "Record seed, draw count, graph, annotation order, strength attribute and strata.",
+    "compatibility": "BH family size includes undefined tests. An invariant sampled null has unavailable inference.",
+    "limitations": "Permutation inference depends on exchangeability within the chosen strata. Local contributions are descriptive.",
+    "references": "Installed ANNOTATION_STATISTICS.md.",
+    "capabilities": {
+      "method": "moran_i"
+    },
+    "validation": [
+      {
+        "reference": "spdep::moran and spdep::localmoran",
+        "scope": "Weighted raw and row-standardized Moran statistics with isolates",
+        "check": "test_numeric_autocorrelation_science",
+        "result": "Agreement required by the named contract test. Verify its pass status for this installation.",
+        "limitations": "Coverage is limited to the stated fixtures and behaviors."
+      }
+    ]
+  }
+}

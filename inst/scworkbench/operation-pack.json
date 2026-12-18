@@ -12,7 +12,7 @@
       "name": "graph_from_edge_table",
       "qualified_name": "scwbnetworks::graph_from_edge_table",
       "title": "graph from edge table",
-      "description": "Bounded ordinary network operation; see package scientific contract.",
+      "description": "Build a graph from endpoint columns, optional attributes and a node table that can include isolates.",
       "runner": ".graph_from_edge_table",
       "inputs": [
         {
@@ -204,7 +204,7 @@
       "name": "graph_subgraph",
       "qualified_name": "scwbnetworks::graph_subgraph",
       "title": "graph subgraph",
-      "description": "Bounded ordinary network operation; see package scientific contract.",
+      "description": "Extract an induced subgraph on selected nodes and preserve their attributes.",
       "runner": ".graph_subgraph",
       "inputs": [
         {
@@ -340,7 +340,7 @@
       "name": "graph_connectivity_test",
       "qualified_name": "scwbnetworks::graph_connectivity_test",
       "title": "graph connectivity test",
-      "description": "Bounded ordinary network operation; see package scientific contract.",
+      "description": "Compare connectivity within a selected node set against random sets of the same size.",
       "runner": ".graph_connectivity_test",
       "inputs": [
         {
@@ -757,7 +757,7 @@
       "name": "graph_communities",
       "qualified_name": "scwbnetworks::graph_communities",
       "title": "Weighted modularity Leiden communities",
-      "description": "Explicit nonnegative strengths and undirected projection; descriptive partition.",
+      "description": "Detect weighted Leiden communities by modularity. To cluster cells on a saved neighbor graph set weight_attribute to weight, then use communities_to_cells.",
       "runner": ".graph_communities",
       "inputs": [
         {
@@ -868,7 +868,10 @@
       "public_interface": {
         "intent": [
           "graph",
-          "communities"
+          "communities",
+          "cluster",
+          "cells",
+          "leiden"
         ],
         "inputs": [
           {
@@ -1767,6 +1770,212 @@
             "name": "summary",
             "description": "Counts and permutation settings for interpreting the autocorrelation tests."
           }
+        ]
+      }
+    },
+    {
+      "name": "graph_from_neighbors",
+      "qualified_name": "scwbnetworks::graph_from_neighbors",
+      "title": "Construct an undirected cell graph from ranked neighbors",
+      "description": "Select the first k other cells per query, symmetrize directed choices and publish a reusable graph with weight and distance attributes.",
+      "runner": ".graph_from_neighbors",
+      "inputs": [
+        {
+          "name": "neighbors",
+          "kind": "obs_table",
+          "participation": "reference",
+          "reference_policy": "completed_producer_bound_v1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "result",
+          "kind": "graph",
+          "binding_policy": "forbidden",
+          "axis_sources": [],
+          "resource_budgets": {
+            "max_nodes": "100000000",
+            "max_edges": "100000000",
+            "max_incidences": "200000000",
+            "max_attribute_fields": "100000",
+            "max_staged_bytes": "4294967296",
+            "max_published_bytes": "4294967296",
+            "max_wal_bytes": "8589934592",
+            "max_spill_bytes": "4294967296",
+            "max_memory_bytes": "2147483648",
+            "max_collect_bytes": "536870912",
+            "partition_limits": {
+              "max_rows": "2048",
+              "max_decoded_bytes": "1048576"
+            }
+          }
+        },
+        {
+          "name": "import_summary",
+          "kind": "obs_table",
+          "table_type": "network_import_summary",
+          "entity_kind": "generic"
+        }
+      ],
+      "params_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "k": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 20
+          },
+          "symmetrize": {
+            "type": "string",
+            "enum": [
+              "union",
+              "mutual"
+            ],
+            "default": "union"
+          },
+          "weighting": {
+            "type": "string",
+            "enum": [
+              "inverse_distance",
+              "binary"
+            ],
+            "default": "inverse_distance"
+          },
+          "memory_bytes": {
+            "type": "integer",
+            "minimum": 1048576,
+            "default": 1073741824,
+            "maximum": 2147483648
+          }
+        },
+        "required": []
+      },
+      "dependencies": [],
+      "promotion_closure": {
+        "result": [
+          "result",
+          "import_summary"
+        ],
+        "import_summary": [
+          "result",
+          "import_summary"
+        ]
+      },
+      "public_interface": {
+        "intent": [
+          "graph",
+          "from",
+          "neighbors",
+          "knn",
+          "cluster"
+        ],
+        "inputs": [
+          {
+            "name": "neighbors",
+            "label": "Neighbors",
+            "help": "Ranked neighbors table from knn_neighbors on one cell population. Include queries and request at least k + 1 candidates to allow self removal."
+          }
+        ],
+        "outputs": [
+          {
+            "name": "result",
+            "description": "Undirected graph retaining all queries. Pass weight_attribute = \"weight\" to graph_communities."
+          },
+          {
+            "name": "import_summary",
+            "description": "Node, edge and loop counts after symmetrization."
+          }
+        ],
+        "parameters": [
+          {
+            "name": "k",
+            "type": "int",
+            "help": "Number of other cells retained per query after dropping self. Insufficient neighbors cause an error."
+          },
+          {
+            "name": "symmetrize",
+            "type": "choice",
+            "help": "Union preserves either direction. Mutual requires both directed choices and may isolate cells."
+          },
+          {
+            "name": "weighting",
+            "type": "choice",
+            "help": "Store weight = 1/(1+distance) or unit strength for binary edges."
+          },
+          {
+            "name": "memory_bytes",
+            "type": "int",
+            "help": "Maximum estimated memory in bytes for table conversion and publication."
+          }
+        ]
+      }
+    },
+    {
+      "name": "communities_to_cells",
+      "qualified_name": "scwbnetworks::communities_to_cells",
+      "title": "Align graph communities with cells",
+      "description": "Attach one community per cell after checking exact graph node and selected space cell identity.",
+      "runner": ".communities_to_cells",
+      "dependencies": [],
+      "params_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+      },
+      "public_interface": {
+        "intent": [
+          "communities",
+          "to",
+          "cells",
+          "knn",
+          "cluster"
+        ],
+        "inputs": [
+          {
+            "name": "memberships",
+            "label": "Memberships",
+            "help": "Table from graph_communities with distinct node_id values and categorical community_id."
+          },
+          {
+            "name": "space",
+            "label": "Space",
+            "help": "Space defining the selected cell axis. Node IDs must match the complete selected cell set."
+          }
+        ],
+        "outputs": [
+          {
+            "name": "clusters",
+            "description": "Categorical vector keyed by cell ID in selected order, for plots and marker comparisons."
+          }
+        ],
+        "parameters": []
+      },
+      "inputs": [
+        {
+          "name": "memberships",
+          "kind": "obs_table",
+          "participation": "reference",
+          "reference_policy": "completed_producer_bound_v1"
+        },
+        {
+          "name": "space",
+          "kind": "space",
+          "participation": "selected"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "clusters",
+          "kind": "cell_vector",
+          "value_kind": "categorical",
+          "axis_source": "space"
+        }
+      ],
+      "promotion_closure": {
+        "clusters": [
+          "clusters"
         ]
       }
     }

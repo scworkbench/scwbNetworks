@@ -4,7 +4,10 @@ Native graph operations for the current R operation-pack contract.
 Install the pack with compatible dependencies and activate it in each R
 process with `wb_operation_pack_load("scwbNetworks")`.
 
-The interface contains nine current native R operations:
+The interface contains eleven current native R operations.
+
+- `scwbnetworks::graph_from_neighbors` creates a weighted union or mutual graph from a ranked neighbor table.
+- `scwbnetworks::communities_to_cells` maps memberships onto a checked cell axis.
 
 - `scwbnetworks::graph_from_edge_table`: provenance-bound ordinary observation
   edge table, explicit source/target column selectors, optional edge ID column,
@@ -144,3 +147,37 @@ The [operation index](inst/scworkbench/examples.tsv) links every operation
 to its installed example. With this pack active, use
 `wb$guide("scwbnetworks::graph_from_edge_table")` in scwbClient to see the call template,
 argument guidance and installed script path.
+
+## Cluster cells on a reusable graph
+
+Supply the full key of a retained latent space in `key`. This example uses a whole
+population of at least 21 cells, with all coordinates in the space.
+
+```r
+wb <- scwbClient::scwb_open("example.bundle",
+  packs = c("scwbRepresentation", "scwbNetworks"))
+net <- wb$ops$scwbnetworks
+latent <- wb$get(key)
+ids <- rownames(wb$data(latent))
+nn <- wb$ops$scwbrepresentation$knn_neighbors(
+  space = latent, query_cells = ids, candidate_cells = ids,
+  k = 21L, include_query = TRUE, backend = "rann_exact")
+g <- net$graph_from_neighbors(neighbors = nn$neighbors, k = 20L,
+  symmetrize = "union", weighting = "inverse_distance")
+part <- net$graph_communities(source = g$result, weight_attribute = "weight",
+  resolution = 1.2, iterations = 2L, seed = 4L, memory_bytes = 1610612736L)
+cl <- net$communities_to_cells(memberships = part$memberships, space = latent)
+saved <- wb$keep(graph = g$result, clusters = cl$clusters)
+print(saved$graph$key)
+print(saved$clusters$key)
+wb$close()
+```
+
+[Complete core example](inst/examples/neighbors.R). Select the same query and
+candidate IDs. Search for one extra result to accommodate self matches.
+The graph operation drops self by ID and keeps the first k other cells by
+rank. Union keeps either direction, mutual requires both. Every query is a
+node. Edges store distance d and weight 1/(1+d), or 1 for binary weighting.
+Supply `weight_attribute = "weight"` at clustering time. Reuse the retained
+graph key to vary resolution without recomputing neighbors. Cell alignment
+requires a bijection between graph node IDs and the selected cell axis.

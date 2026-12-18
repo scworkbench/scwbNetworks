@@ -10,4 +10,4 @@ Description: Ordinary graph operations through current scworkbench native reader
 License: GPL (>= 3)
 Encoding: UTF-8
 Imports: scworkbench (>= 0.1.8), igraph (>= 2.3.3), Matrix
-Suggests: jsonlite, spdep
+Suggests: jsonlite, spdep, scwbRepresentation

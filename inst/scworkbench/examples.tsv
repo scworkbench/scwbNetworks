@@ -8,3 +8,5 @@ scwbnetworks::graph_node_metrics	networks.R	-
 scwbnetworks::network_compare	networks.R	-
 scwbnetworks::graph_label_enrichment	networks.R	-
 scwbnetworks::graph_numeric_autocorrelation	networks.R	-
+scwbnetworks::graph_from_neighbors	neighbors.R	k
+scwbnetworks::communities_to_cells	neighbors.R	-

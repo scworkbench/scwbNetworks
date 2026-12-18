@@ -64,7 +64,7 @@
       total_weight=input$total,memory_estimate_bytes=as.numeric(object.size(g))*2+n*2048+length(g$edges)*2048,stringsAsFactors=FALSE))
 }
 .graph_communities <- function(readers,writers,params,context) {
-  g<-.read_graph(readers$source(),params$memory_bytes)
+  g<-.read_graph(readers$source(),params$memory_bytes,compact=TRUE,weight_attribute=params$weight_attribute)
   out<-.communities(g,params)
   for(n in names(out)).table(writers,n,out[[n]])
   invisible(NULL)

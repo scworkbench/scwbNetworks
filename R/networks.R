@@ -3,6 +3,8 @@ register_operation_pack <- function() {
   scworkbench::wb_operation_pack_register(
     system.file("scworkbench", "operation-pack.json", package="scwbNetworks"),
     list(`scwbnetworks::graph_from_edge_table`=.graph_from_edge_table,
+         `scwbnetworks::graph_from_neighbors`=.graph_from_neighbors,
+         `scwbnetworks::communities_to_cells`=.communities_to_cells,
          `scwbnetworks::graph_subgraph`=.graph_subgraph,
          `scwbnetworks::graph_connectivity_test`=.graph_connectivity_test,
          `scwbnetworks::graph_label_enrichment`=.graph_label_enrichment,
@@ -44,20 +46,25 @@ register_operation_pack <- function() {
   },character(1))
   list(table=t[columns],columns=columns,types=types,scope=scope)
 }
+# Plain decimal strings let the native validator inspect complete parts.
+# as.character(integer) uses deferred strings and forces scalar fallback.
 .write_attrs <- function(w,a,component) {
   for(j in seq_along(a$columns)) {
     v<-a$table[[j]];type<-a$types[j]
-    if(component=="attribute_fields")w$write_part(component,list(list(scope=a$scope,field_ordinal=as.character(j-1L),name=a$columns[j],type=unname(type),nullable=anyNA(v))))
+    if(component=="attribute_fields")w$write_part(component,list(list(scope=a$scope,field_ordinal=sprintf("%d",j-1L),name=a$columns[j],type=unname(type),nullable=anyNA(v))))
     else .emit(w,component,length(v),function(i) {
       value<-if(is.na(v[i])) NULL else switch(type,bool=unname(v[i]),utf8=unname(v[i]),
         int64_decimal_string=as.character(v[i]),float64_le_hex=scworkbench::wb_graph_encode_finite_f64(v[i])[[1L]])
-      list(scope=a$scope,field_ordinal=as.character(j-1L),entity_ordinal=as.character(i-1L),value=value)
+      list(scope=a$scope,field_ordinal=sprintf("%d",j-1L),entity_ordinal=sprintf("%d",i-1L),value=value)
     })
   }
 }
 .graph_from_edge_table <- function(readers,writers,params,context) {
   e<-readers$edges()$table
   nt<-if(!is.null(context$inputs$nodes)) readers$nodes()$table else NULL
+  .publish_edges(e, nt, writers, params)
+}
+.publish_edges <- function(e, nt, writers, params) {
   s<-.ids(.column(e,params$source_column));t<-.ids(.column(e,params$target_column))
   n<-if(is.null(nt)) unique(as.vector(rbind(s,t))) else .ids(.column(nt,params$node_id_column),TRUE)
   if(any(!s %in% n)|any(!t %in% n)) .fail("Unknown endpoint in explicit node table")
@@ -82,11 +89,15 @@ register_operation_pack <- function() {
   invisible(NULL)
 }
 # Compact scientific columns, not wb_graph_to_igraph's duplicate JSON carrier.
-.read_graph <- function(reader,limit) {
+.read_graph <- function(reader,limit,compact=FALSE,weight_attribute=NULL) {
   h<-reader$header;c<-h$component_counts
   count<-function(n) as.integer(c[[n]])
   nn<-count("nodes");ne<-count("edges");ni<-count("incidences")
-  .memory(nn*256+ne*512+ni*256+count("attribute_values")*1024+count("attribute_fields")*1024,limit)
+  # Leiden requires only the selected numeric weights. Decode them during
+  # streaming to avoid retaining two JSON row lists per neighbor edge.
+  attr_bytes <- if (compact) ne * 8 else count("attribute_values") * 1024
+  .memory(nn*256+ne*512+ni*256+attr_bytes+count("attribute_fields")*1024,limit)
+  if (compact && !is.null(weight_attribute)) weights <- rep(NA_real_, ne)
   g<-list(direction=h$direction_mode,nodes=character(nn),edges=character(ne),kind=character(ne),edir=character(ne),
     iid=character(ni),ie=character(ni),inode=character(ni),role=character(ni),ordinal=numeric(ni),fields=list(),values=list())
   pos<-setNames(integer(3),c("nodes","edges","incidences"))
@@ -100,7 +111,14 @@ register_operation_pack <- function() {
       if(comp=="edges") {g$edges[ix]<-get("edge_id");g$kind[ix]<-get("kind");g$edir[ix]<-get("direction")}
       if(comp=="incidences") {g$iid[ix]<-get("incidence_id");g$ie[ix]<-get("edge_id");g$inode[ix]<-get("node_id");g$role[ix]<-get("role");g$ordinal[ix]<-vapply(r,`[[`,numeric(1),"ordinal")}
     } else if(comp=="attribute_fields") g$fields<-c(g$fields,r)
-    else if(comp=="attribute_values") g$values[[length(g$values)+1L]]<-r
+    else if(comp=="attribute_values") {
+      if (!compact) g$values[[length(g$values)+1L]] <- r
+      else if (!is.null(weight_attribute)) {
+        field <- .numeric_field(g, weight_attribute)
+        for (row in r) if (row$scope == "edge" && row$field_ordinal == field$field_ordinal)
+          weights[as.integer(row$entity_ordinal)+1L] <- .numeric_value(row$value, field$type)
+      }
+    }
     else if(comp %in% c("bindings","binding_mappings") && length(r)) .fail("Bound graphs unsupported by this slice")
   }
   if(any(g$kind!="ordinary") || !g$direction %in% c("directed","undirected") || any(g$edir!=g$direction)) .fail("Only homogeneous ordinary graphs supported")
@@ -109,6 +127,16 @@ register_operation_pack <- function() {
   if(!identical(g$ie,rep(g$edges,each=2L)) || !identical(g$ordinal,rep(c(0,1),ne))) .fail("Unsupported incidence ordering")
   wanted<-if(g$direction=="directed") rep(c("tail","head"),ne) else rep("member",ni)
   if(!identical(g$role,wanted)) .fail("Unsupported incidence roles")
+  if (compact) {
+    if (!is.null(weight_attribute)) {
+      .numeric_field(g, weight_attribute)
+      if (any(!is.finite(weights))) .fail("Selected edge attribute must be finite and complete")
+      g$selected_weight <- list(name=weight_attribute, values=weights)
+    }
+    g <- g[intersect(c("direction","nodes","edges","inode","selected_weight"), names(g))]
+    .memory(as.numeric(object.size(g))*3,limit)
+    return(g)
+  }
   endpoints<-match(g$inode,g$nodes)
   g$topology<-igraph::make_empty_graph(nn,directed=g$direction=="directed")
   if(ni)g$topology<-igraph::add_edges(g$topology,endpoints)
