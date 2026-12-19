@@ -78,7 +78,7 @@
     "algorithm": "Sum parallel strengths, remove zero-strength edges and use igraph::cluster_leiden with modularity on active nodes. Assign isolates separate communities.",
     "definition": "Sum internal_weight/total_weight minus resolution times squared community strength share over communities. Pass the original resolution to igraph.",
     "outputs": "memberships, communities and run_summary tables. Use communities_to_cells to obtain a categorical cell vector.",
-    "computation": "In-memory CPU graph. For large graphs check memory_bytes, e.g. 1610612736 for roughly 370000 weighted edges.",
+    "computation": "In-memory CPU graph. Supply memory_bytes only to limit estimated working memory. Omit it for no pack ceiling.",
     "reproducibility": "Record seed, iterations, beta, resolution, node order and igraph version.",
     "compatibility": "Supports nonnegative strengths. Node IDs may be arbitrary external IDs. Compare partitions up to label permutation.",
     "limitations": "Different edge order, ties and backend versions can alter a stochastic partition. Community labels follow first node occurrence.",

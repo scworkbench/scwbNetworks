@@ -5,7 +5,7 @@ Authors@R: person("Hendrik de Weerd", email = "dirkdeweerd.work@gmail.com", role
 Description: Ordinary graph operations through current scworkbench native readers
     and writers, using igraph traversal and components with reproducible degree
     stratified random sets, signed fixed-operator random walks with restart,
-    and weighted modularity Leiden partitions. Bounded in-memory algorithms
+    and weighted modularity Leiden partitions. In-memory algorithms
     preserve external identity.
 License: GPL (>= 3)
 Encoding: UTF-8

@@ -6,7 +6,7 @@ The default `weight_attribute=NULL` assigns each edge unit strength. An explicit
 
 Parallel edges each count toward degree and strength. A loop counts twice in undirected degree and strength. On directed graphs a loop counts once each for incoming and outgoing metrics. The directed table adds `in_degree`, `out_degree`, `in_strength` and `out_strength`. The total columns add those two directions.
 
-Zero-weight edges contribute to degree and connected components and contribute zero strength. Isolates are vertices with degree zero and receive their own component. Components are weak on directed graphs and ordinary connected components on undirected graphs, using all edges. Labels follow the first node in each component in source order. Empty graphs produce a typed empty table. `memory_bytes` controls bounded in-memory materialization.
+Zero-weight edges contribute to degree and connected components and contribute zero strength. Isolates are vertices with degree zero and receive their own component. Components are weak on directed graphs and ordinary connected components on undirected graphs, using all edges. Labels follow the first node in each component in source order. Empty graphs produce a typed empty table. Supply `memory_bytes` only if you want to limit estimated memory for materialisation.
 
 For a completed graph run, use the public operation interface:
 

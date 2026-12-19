@@ -76,11 +76,12 @@ not a calibrated biological association test.
 
 Connectivity builds one igraph topology per invocation, without
 a duplicate JSON graph carrier or rebuilding the full graph per permutation.
-It is bounded **in-memory**, not an above-RAM algorithm. `memory_bytes` defaults
-to 512 MiB (supported range 1 MiB–2 GiB) and checks conservative topology/attribute and draw-membership
-estimates; native output quotas additionally limit resources. Estimates are
-admission checks, not a measured hard process-RSS guarantee. Large attributes or
-many draws may require a larger supported budget or refusal.
+These algorithms run in memory. By default, the pack imposes no working-memory
+ceiling. To reject a job whose estimated working memory exceeds your budget,
+supply `memory_bytes` explicitly, for example `memory_bytes = 536870912L` for
+512 MiB. Estimates cover structures such as topology, attributes and draw
+membership. Actual peak memory may differ. Native output quotas and host or
+scheduler limits still apply.
 
 igraph is imported under its GPL (>=2) license; this package uses GPL (>=3).
 Algorithms use official [ego traversal](https://r.igraph.org/reference/ego.html),
@@ -165,7 +166,7 @@ nn <- wb$ops$scwbrepresentation$knn_neighbors(
 g <- net$graph_from_neighbors(neighbors = nn$neighbors, k = 20L,
   symmetrize = "union", weighting = "inverse_distance")
 part <- net$graph_communities(source = g$result, weight_attribute = "weight",
-  resolution = 1.2, iterations = 2L, seed = 4L, memory_bytes = 1610612736L)
+  resolution = 1.2, iterations = 2L, seed = 4L)
 cl <- net$communities_to_cells(memberships = part$memberships, space = latent)
 saved <- wb$keep(graph = g$result, clusters = cl$clusters)
 print(saved$graph$key)

@@ -110,7 +110,6 @@
           "memory_bytes": {
             "type": "integer",
             "minimum": 1048576,
-            "default": 536870912,
             "maximum": 2147483648
           }
         },
@@ -185,7 +184,7 @@
           {
             "name": "memory_bytes",
             "type": "int",
-            "help": "Working memory limit in bytes. Reduce input size if the estimated allocation exceeds it."
+            "help": "Optional ceiling in bytes on the estimated working memory. Omit for no pack ceiling. Actual memory use can differ."
           }
         ],
         "outputs": [
@@ -277,7 +276,6 @@
           "memory_bytes": {
             "type": "integer",
             "minimum": 1048576,
-            "default": 536870912,
             "maximum": 2147483648
           }
         },
@@ -325,7 +323,7 @@
           {
             "name": "memory_bytes",
             "type": "int",
-            "help": "Working memory limit in bytes. Reduce input size if the estimated allocation exceeds it."
+            "help": "Optional ceiling in bytes on the estimated working memory. Omit for no pack ceiling. Actual memory use can differ."
           }
         ],
         "outputs": [
@@ -431,7 +429,6 @@
           "memory_bytes": {
             "type": "integer",
             "minimum": 1048576,
-            "default": 536870912,
             "maximum": 2147483648
           }
         },
@@ -516,7 +513,7 @@
           {
             "name": "memory_bytes",
             "type": "int",
-            "help": "Working memory limit in bytes. Reduce input size if the estimated allocation exceeds it."
+            "help": "Optional ceiling in bytes on the estimated working memory. Omit for no pack ceiling. Actual memory use can differ."
           }
         ],
         "outputs": [
@@ -650,7 +647,6 @@
           "memory_bytes": {
             "type": "integer",
             "minimum": 1048576,
-            "default": 536870912,
             "maximum": 2147483647
           }
         },
@@ -738,7 +734,7 @@
           {
             "name": "memory_bytes",
             "type": "int",
-            "help": "Working memory limit in bytes. Reduce input size if the estimated allocation exceeds it."
+            "help": "Optional ceiling in bytes on the estimated working memory. Omit for no pack ceiling. Actual memory use can differ."
           }
         ],
         "outputs": [
@@ -841,7 +837,6 @@
           "memory_bytes": {
             "type": "integer",
             "minimum": 1048576,
-            "default": 536870912,
             "maximum": 2147483647
           }
         },
@@ -919,7 +914,7 @@
           {
             "name": "memory_bytes",
             "type": "int",
-            "help": "Working memory limit in bytes. Reduce input size if the estimated allocation exceeds it."
+            "help": "Optional ceiling in bytes on the estimated working memory. Omit for no pack ceiling. Actual memory use can differ."
           }
         ],
         "outputs": [
@@ -976,7 +971,6 @@
           "memory_bytes": {
             "type": "integer",
             "minimum": 1048576,
-            "default": 536870912,
             "maximum": 2147483647
           }
         },
@@ -1010,7 +1004,7 @@
           {
             "name": "memory_bytes",
             "type": "int",
-            "help": "Working memory limit in bytes. Reduce input size if the estimated allocation exceeds it."
+            "help": "Optional ceiling in bytes on the estimated working memory. Omit for no pack ceiling. Actual memory use can differ."
           }
         ],
         "outputs": [
@@ -1173,8 +1167,7 @@
           "memory_bytes": {
             "type": "integer",
             "minimum": 1048576,
-            "maximum": 2147483647,
-            "default": 536870912
+            "maximum": 2147483647
           }
         },
         "required": [
@@ -1327,7 +1320,7 @@
           {
             "name": "memory_bytes",
             "type": "int",
-            "help": "Working memory limit in bytes. Reduce input size if the estimated allocation exceeds it."
+            "help": "Optional ceiling in bytes on the estimated working memory. Omit for no pack ceiling. Actual memory use can differ."
           }
         ],
         "outputs": [
@@ -1405,7 +1398,6 @@
           "memory_bytes": {
             "type": "integer",
             "minimum": 1048576,
-            "default": 536870912,
             "maximum": 2147483647
           },
           "node_id_column": {
@@ -1498,7 +1490,7 @@
           {
             "name": "memory_bytes",
             "type": "int",
-            "help": "Working memory limit in bytes. Reduce input size if the estimated allocation exceeds it."
+            "help": "Optional ceiling in bytes on the estimated working memory. Omit for no pack ceiling. Actual memory use can differ."
           },
           {
             "name": "node_id_column",
@@ -1612,7 +1604,6 @@
           "memory_bytes": {
             "type": "integer",
             "minimum": 1048576,
-            "default": 536870912,
             "maximum": 2147483647
           },
           "node_id_column": {
@@ -1720,7 +1711,7 @@
           {
             "name": "memory_bytes",
             "type": "int",
-            "help": "Working memory limit in bytes. Reduce input size if the estimated allocation exceeds it."
+            "help": "Optional ceiling in bytes on the estimated working memory. Omit for no pack ceiling. Actual memory use can differ."
           },
           {
             "name": "node_id_column",
@@ -1845,7 +1836,6 @@
           "memory_bytes": {
             "type": "integer",
             "minimum": 1048576,
-            "default": 1073741824,
             "maximum": 2147483648
           }
         },
@@ -1906,7 +1896,7 @@
           {
             "name": "memory_bytes",
             "type": "int",
-            "help": "Maximum estimated memory in bytes for table conversion and publication."
+            "help": "Optional ceiling in bytes on the estimated working memory. Omit for no pack ceiling. Actual memory use can differ."
           }
         ]
       }

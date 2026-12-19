@@ -10,12 +10,12 @@ labels <- wb_session_run_op(wb_session_new(), b,
   "scwbnetworks::graph_label_enrichment", inputs=list(
     source=graph_ref, annotations=annotation_ref,
     label_column="label", categories=c("A", "B", "absent"),
-    draws=999L, seed=1L, memory_bytes=2147483647L))
+    draws=999L, seed=1L))
 numeric <- wb_session_run_op(labels$session, b,
   "scwbnetworks::graph_numeric_autocorrelation", inputs=list(
     source=graph_ref, annotations=annotation_ref,
     variables=c("score1", "score2"), normalization="row",
-    draws=999L, seed=1L, memory_bytes=2147483647L))
+    draws=999L, seed=1L))
 kept <- wb_session_promote_current(b, numeric$session, outputs=list(
   wb_ref_run(labels$run$run_id, "summary"),
   wb_ref_run(numeric$run$run_id, "summary")))

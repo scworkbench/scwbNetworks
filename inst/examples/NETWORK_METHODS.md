@@ -1,6 +1,6 @@
 # Signed propagation and weighted communities
 
-Requires current native SDK core03e56c5 or compatible newer core, scwbNetworks0.2.0 and igraph2.3.3 for the qualified environment. These are bounded in-memory graph/table algorithms. No source graph is mutated. Ordinary homogeneous directed/undirected unbound graphs are accepted; mixed graphs, hyperedges and graph bindings are rejected. Node IDs are graph-local UTF-8 identities, unrelated to cell IDs.
+Requires current native SDK core03e56c5 or compatible newer core, scwbNetworks0.2.0 and igraph2.3.3 for the qualified environment. These graph and table algorithms run in memory. No source graph is mutated. Ordinary homogeneous directed/undirected unbound graphs are accepted; mixed graphs, hyperedges and graph bindings are rejected. Node IDs are graph-local UTF-8 identities, unrelated to cell IDs.
 
 ## Random walk with restart
 
@@ -22,7 +22,7 @@ Positive-degree nodes are partitioned; each isolate is its own community. Empty/
 
 ## Lifecycle and limits
 
-Both operations use typed generic tables and unchanged graph references. Promote either propagation table to retain both; promote any community table to retain all3. References may be used in subsequent operations. `memory_bytes` defaults536870912; estimates include graph collection, arrays, lift/backend and tables. Exceeding an estimate fails before expansion. These are in-memory algorithms, not above-RAM processing.
+Both operations use typed generic tables and unchanged graph references. Promote either propagation table to retain both; promote any community table to retain all3. References may be used in subsequent operations. Omit `memory_bytes` for no pack ceiling. If supplied, it limits estimated memory for graph collection, arrays, backend processing and tables. Actual peak memory may differ.
 
 A retained realistic20,000-node/250,000-edge workflow with one nonuniform float64 strength per edge hit its30-minute cap during first publication, after both registered method results matched direct computation. Large weighted end-to-end usability is therefore **unqualified**. Native ingress, registered IO and publication costs must all be considered; small numerical/lifecycle passes do not establish full-scale speed. This limitation was retained without reducing the benchmark or changing core. No dense NxN materialization in production. Complete numerical contract and tests include dense/sparse independent solves on tiny graphs, malformed input rejection and native promotion/relocation/pack-free read-only checks.
 

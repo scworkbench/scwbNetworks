@@ -24,6 +24,7 @@ register_operation_pack <- function() {
   x
 }
 .memory <- function(bytes, limit) {
+  if (is.null(limit)) return(invisible(NULL))
   if(!is.finite(bytes) || bytes>limit) .fail(sprintf("Materialization estimate %.0f bytes exceeds memory_bytes %.0f",bytes,limit))
 }
 .emit <- function(w, component, n, row) {

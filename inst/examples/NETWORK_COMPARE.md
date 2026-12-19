@@ -38,9 +38,9 @@ Inputs with invalid selected values reject even when the row would be excluded
 by the chosen node universe.
 
 The runner reads each authenticated table once. Core materializes table inputs
-before the callback. The pack admits a conservative in-memory estimate under
-`memory_bytes`, then uses vector matching over explicit IDs. The default is
-512 MiB. It computes membership and arithmetic without per-value JSON encoding.
+before the callback. The pack uses vector matching over explicit IDs.
+Supply `memory_bytes` to check a conservative estimate after reading the inputs.
+Omitting it leaves the pack estimate unrestricted. It computes membership and arithmetic without per-value JSON encoding.
 
 For existing edge/node sources, use their retained references directly:
 

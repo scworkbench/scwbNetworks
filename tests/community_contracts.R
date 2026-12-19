@@ -1,5 +1,13 @@
 test_community_science <- function() {
  f<-getFromNamespace('.communities','scwbNetworks')
+ manifest <- jsonlite::read_json(system.file("scworkbench", "operation-pack.json", package="scwbNetworks"))
+ budgets <- Filter(Negate(is.null), lapply(manifest$operations,
+   function(op) op$params_schema$properties$memory_bytes))
+ stopifnot(length(budgets)==10L, all(vapply(budgets, function(x) !"default" %in% names(x), logical(1))))
+ check <- getFromNamespace(".memory", "scwbNetworks")
+ check(885212464, NULL)
+ check(885212464, 1610612736)
+ stopifnot(inherits(try(check(885212464, 536870912), silent=TRUE), "try-error"))
  params<-function(...)modifyList(list(weight_attribute='w',sign_attribute=NULL,projection='undirected_only',resolution=1,beta=.01,iterations=4L,seed=17L,memory_bytes=536870912),list(...),keep.null=TRUE)
  fixture<-function(n,a,b,w=rep(1,length(a)),direction='undirected')list(nodes=sprintf('n%d',seq_len(n)),edges=sprintf('e%d',seq_along(a)),inode=as.vector(rbind(sprintf('n%d',a),sprintf('n%d',b))),direction=direction,
   fields=list(list(scope='edge',name='w',field_ordinal='0',type='float64_le_hex')),
@@ -8,6 +16,9 @@ test_community_science <- function() {
  # Two planted triangles with weak bridge, parallel evidence and selfloop; one isolate.
  a<-c(1,1,2,4,4,5,3,1,2);b<-c(2,3,3,5,6,6,4,2,2);w<-c(2,2,2,2,2,2,.01,.5,.2)
  g<-fixture(7,a,b,w);p<-params();out<-f(g,p);m<-out$memberships$community_id
+ no_budget <- p
+ no_budget$memory_bytes <- NULL
+ stopifnot(identical(out, f(g,no_budget)))
  stopifnot(length(unique(m[1:3]))==1L,length(unique(m[4:6]))==1L,m[1]!=m[4],!m[7] %in% m[1:6],
    identical(out,f(g,p)),identical(out$memberships$node_id,g$nodes))
  # Independently derive weighted modularity from literal edge list and returned partition.
