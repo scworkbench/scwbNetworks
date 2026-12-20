@@ -191,3 +191,22 @@ For `communities_to_cells`, supply a `network_memberships` observation table
 with character `node_id` and `community_id`. Extra columns are allowed.
 Tables with generic or different roles are ineligible even if the columns
 look right. Rank, distance and population checks still apply at execution.
+
+## Passing graph results to another operation
+
+The seven graph inputs accept result collections through scwbClient. For
+example, after constructing an undirected neighbor graph, pass the whole
+collection to Leiden.
+
+```r
+nets <- wb$ops$scwbnetworks
+g <- nets$graph_from_neighbors(neighbors = nn, k = 5L, symmetrize = "union",
+                               weighting = "inverse_distance")
+cl <- nets$graph_communities(source = g, weight_attribute = "weight",
+                             resolution = 1.2, iterations = 2L, seed = 4L)
+```
+
+Core must verify one unbound ordinary undirected graph and rule out every
+other candidate. For directed input, choose the specific graph and any required
+projection explicitly. Parameters and edge weights remain subject to the
+operation's own checks.

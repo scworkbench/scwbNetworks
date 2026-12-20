@@ -211,6 +211,7 @@
           "kind": "graph",
           "participation": "reference",
           "source_policy": "completed_staged_or_retained_v1",
+          "graph_contract": "ordinary_undirected_auto_v1",
           "binding_policy": "forbidden"
         }
       ],
@@ -346,6 +347,7 @@
           "kind": "graph",
           "participation": "reference",
           "source_policy": "completed_staged_or_retained_v1",
+          "graph_contract": "ordinary_undirected_auto_v1",
           "binding_policy": "forbidden"
         }
       ],
@@ -548,6 +550,7 @@
           "kind": "graph",
           "participation": "reference",
           "source_policy": "completed_staged_or_retained_v1",
+          "graph_contract": "ordinary_undirected_auto_v1",
           "binding_policy": "forbidden"
         },
         {
@@ -761,6 +764,7 @@
           "kind": "graph",
           "participation": "reference",
           "source_policy": "completed_staged_or_retained_v1",
+          "graph_contract": "ordinary_undirected_auto_v1",
           "binding_policy": "forbidden"
         }
       ],
@@ -945,6 +949,7 @@
           "kind": "graph",
           "participation": "reference",
           "source_policy": "completed_staged_or_retained_v1",
+          "graph_contract": "ordinary_undirected_auto_v1",
           "binding_policy": "forbidden"
         }
       ],
@@ -1351,6 +1356,7 @@
           "kind": "graph",
           "participation": "reference",
           "source_policy": "completed_staged_or_retained_v1",
+          "graph_contract": "ordinary_undirected_auto_v1",
           "binding_policy": "forbidden"
         },
         {
@@ -1551,6 +1557,7 @@
           "kind": "graph",
           "participation": "reference",
           "source_policy": "completed_staged_or_retained_v1",
+          "graph_contract": "ordinary_undirected_auto_v1",
           "binding_policy": "forbidden"
         },
         {
