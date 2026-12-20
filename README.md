@@ -182,3 +182,12 @@ node. Edges store distance d and weight 1/(1+d), or 1 for binary weighting.
 Supply `weight_attribute = "weight"` at clustering time. Reuse the retained
 graph key to vary resolution without recomputing neighbors. Cell alignment
 requires a bijection between graph node IDs and the selected cell axis.
+
+### Table contracts
+
+Any producer may supply a `knn_neighbors` observation table with character
+`query_cell_id` and `cell_id`, numeric `neighbor_rank` and numeric `distance`.
+For `communities_to_cells`, supply a `network_memberships` observation table
+with character `node_id` and `community_id`. Extra columns are allowed.
+Tables with generic or different roles are ineligible even if the columns
+look right. Rank, distance and population checks still apply at execution.
