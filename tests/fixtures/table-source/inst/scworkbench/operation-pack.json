@@ -1,0 +1,63 @@
+{
+  "schema_version": "scworkbench.operation_pack.current",
+  "backend": "R",
+  "namespace": "tablefixture",
+  "package": {
+    "name": "scwbTableFixture",
+    "version": "0.0.1"
+  },
+  "entry_point": "scwbTableFixture::register_operation_pack",
+  "operations": [
+    {
+      "name": "produce",
+      "qualified_name": "tablefixture::produce",
+      "title": "Independent neighbor producer",
+      "description": "Small deterministic distance fixture with deliberately invalid sibling outputs.",
+      "runner": ".produce",
+      "inputs": [
+        {
+          "name": "space",
+          "kind": "space",
+          "participation": "selected"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "alternate",
+          "kind": "obs_table",
+          "table_type": "knn_neighbors",
+          "entity_kind": "cell"
+        },
+        {
+          "name": "missing",
+          "kind": "obs_table",
+          "table_type": "knn_neighbors",
+          "entity_kind": "cell"
+        },
+        {
+          "name": "badtype",
+          "kind": "obs_table",
+          "table_type": "knn_neighbors",
+          "entity_kind": "cell"
+        },
+        {
+          "name": "wrongrole",
+          "kind": "obs_table",
+          "table_type": "generic",
+          "entity_kind": "cell"
+        },
+        {
+          "name": "fit_summary",
+          "kind": "obs_table",
+          "table_type": "peakvi_fit_summary",
+          "entity_kind": "generic"
+        }
+      ],
+      "params_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      }
+    }
+  ]
+}

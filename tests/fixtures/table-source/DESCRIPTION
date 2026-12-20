@@ -1,0 +1,8 @@
+Package: scwbTableFixture
+Version: 0.0.1
+Title: Test Neighbor Tables
+Description: Independent test tables for network admission.
+Authors@R: person("Hendrik", "de Weerd", email="dirkdeweerd.work@gmail.com", role=c("aut","cre"))
+License: GPL (>= 3)
+Imports: scworkbench
+Encoding: UTF-8
