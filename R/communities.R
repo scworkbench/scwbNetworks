@@ -8,7 +8,7 @@
   if(!is.finite(2*total)).fail('Community total strength overflow')
   keep<-which(weight>0);n<-length(g$nodes)
   odd<-2L*keep-1L
-  endpoints<-match(g$inode[as.vector(rbind(odd,odd+1L))],g$nodes)
+  endpoints<-if(!is.null(g$src)) as.vector(rbind(g$src[keep],g$dst[keep])) else match(g$inode[as.vector(rbind(odd,odd+1L))],g$nodes)
   top<-igraph::make_empty_graph(n,directed=FALSE)
   if(length(keep)) {
     top<-igraph::add_edges(top,endpoints)

@@ -196,3 +196,14 @@ Use the qualified name with `wb$guide(operation, format = "list")$walkthrough` t
 
 - [`scwbnetworks::graph_communities`](inst/scworkbench/guides/graph_communities.md)
 - [`scwbnetworks::graph_from_neighbors`](inst/scworkbench/guides/graph_from_neighbors.md)
+
+### Native graph column checks
+
+When core offers a compact graph writer, nonempty undirected neighbor
+graphs with binary64 weights and distances can pass directly to Leiden as
+ordered columns. Integer distance fields and empty graphs use the general
+typed stream. Node order, generated IDs and weighting rules remain unchanged.
+
+With scwbRepresentation and RANN installed, run the installed
+`smoke/graph-columns.R` script with a fresh directory, then run
+`smoke/graph-columns.py` against that directory to check both readers.

@@ -65,7 +65,7 @@ register_operation_pack <- function() {
   nt<-if(!is.null(context$inputs$nodes)) readers$nodes()$table else NULL
   .publish_edges(e, nt, writers, params)
 }
-.publish_edges <- function(e, nt, writers, params) {
+.publish_edges <- function(e, nt, writers, params, w=NULL) {
   s<-.ids(.column(e,params$source_column));t<-.ids(.column(e,params$target_column))
   n<-if(is.null(nt)) unique(as.vector(rbind(s,t))) else .ids(.column(nt,params$node_id_column),TRUE)
   if(any(!s %in% n)|any(!t %in% n)) .fail("Unknown endpoint in explicit node table")
@@ -75,7 +75,7 @@ register_operation_pack <- function() {
   attributes<-list()
   if(!is.null(nt))attributes[[1L]]<-.attrs(nt,params$node_attributes,"node")
   attributes[[length(attributes)+1L]]<-.attrs(e,params$edge_attributes,"edge")
-  w<-writers$open_graph("result",list(schema="scworkbench.graph.content.v1",direction_mode=params$direction))
+  if(is.null(w)) w<-writers$open_graph("result",list(schema="scworkbench.graph.content.v1",direction_mode=params$direction))
   .emit(w,"nodes",length(n),function(i)list(node_id=n[i]))
   .emit(w,"edges",length(id),function(i)list(edge_id=id[i],kind="ordinary",direction=params$direction))
   .emit(w,"incidences",2L*length(id),function(i) {
@@ -98,6 +98,16 @@ register_operation_pack <- function() {
   # streaming to avoid retaining two JSON row lists per neighbor edge.
   attr_bytes <- if (compact) ne * 8 else count("attribute_values") * 1024
   .memory(nn*256+ne*512+ni*256+attr_bytes+count("attribute_fields")*1024,limit)
+  if (compact && is.function(reader$read_columns)) {
+    x <- reader$read_columns()
+    g <- list(direction=h$direction_mode,nodes=x$nodes,edges=seq_len(ne),src=x$src,dst=x$dst)
+    if (!is.null(weight_attribute)) {
+      if (!weight_attribute %in% c("weight","distance")) .fail(paste("Missing edge attribute",weight_attribute))
+      g$selected_weight <- list(name=weight_attribute,values=x[[weight_attribute]])
+    }
+    .memory(as.numeric(object.size(g))*3,limit)
+    return(g)
+  }
   if (compact && !is.null(weight_attribute)) weights <- rep(NA_real_, ne)
   g<-list(direction=h$direction_mode,nodes=character(nn),edges=character(ne),kind=character(ne),edir=character(ne),
     iid=character(ni),ie=character(ni),inode=character(ni),role=character(ni),ordinal=numeric(ni),fields=list(),values=list())
