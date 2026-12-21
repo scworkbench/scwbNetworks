@@ -3397,7 +3397,15 @@
         "outputs": [
           {
             "name": "result",
-            "description": "Undirected graph retaining all queries. Pass weight_attribute = \"weight\" to graph_communities."
+            "description": "Undirected graph retaining all queries. Pass weight_attribute = \"weight\" to graph_communities.",
+            "columns": [
+              {"name": "edge_id", "type": "character", "description": "Unique identifier of the retained edge."},
+              {"name": "source", "type": "character", "description": "Full cell ID at the first endpoint."},
+              {"name": "target", "type": "character", "description": "Full cell ID at the second endpoint."},
+              {"name": "direction", "type": "character", "description": "Undirected for every edge of this graph."},
+              {"name": "weight", "type": "double", "description": "One for binary weighting or 1 / (1 + distance) for inverse distance weighting."},
+              {"name": "distance", "type": "double", "description": "Distance between the two cells in the supplied neighbour table."}
+            ]
           },
           {
             "name": "import_summary",
