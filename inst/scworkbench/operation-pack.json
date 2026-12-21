@@ -19,14 +19,16 @@
           "name": "edges",
           "kind": "obs_table",
           "participation": "reference",
-          "reference_policy": "completed_producer_bound_v1"
+          "reference_policy": "completed_producer_bound_v1",
+          "column_parameters": ["source_column", "target_column", "edge_id_column", "edge_attributes"]
         },
         {
           "name": "nodes",
           "kind": "obs_table",
           "participation": "reference",
           "required": false,
-          "reference_policy": "completed_producer_bound_v1"
+          "reference_policy": "completed_producer_bound_v1",
+          "column_parameters": ["node_id_column", "node_attributes"]
         }
       ],
       "outputs": [
@@ -557,7 +559,8 @@
           "name": "scores",
           "kind": "obs_table",
           "participation": "reference",
-          "reference_policy": "completed_producer_bound_v1"
+          "reference_policy": "completed_producer_bound_v1",
+          "column_parameters": ["node_id_column", "score_column"]
         }
       ],
       "outputs": [
@@ -1031,25 +1034,29 @@
           "name": "a_nodes",
           "kind": "obs_table",
           "participation": "reference",
-          "reference_policy": "completed_producer_bound_v1"
+          "reference_policy": "completed_producer_bound_v1",
+          "column_parameters": ["a_node_key"]
         },
         {
           "name": "b_nodes",
           "kind": "obs_table",
           "participation": "reference",
-          "reference_policy": "completed_producer_bound_v1"
+          "reference_policy": "completed_producer_bound_v1",
+          "column_parameters": ["b_node_key"]
         },
         {
           "name": "a_edges",
           "kind": "obs_table",
           "participation": "reference",
-          "reference_policy": "completed_producer_bound_v1"
+          "reference_policy": "completed_producer_bound_v1",
+          "column_parameters": ["a_edge_key", "a_source", "a_target", "a_weight", "a_sign"]
         },
         {
           "name": "b_edges",
           "kind": "obs_table",
           "participation": "reference",
-          "reference_policy": "completed_producer_bound_v1"
+          "reference_policy": "completed_producer_bound_v1",
+          "column_parameters": ["b_edge_key", "b_source", "b_target", "b_weight", "b_sign"]
         }
       ],
       "outputs": [
@@ -1362,7 +1369,8 @@
         {
           "name": "annotations",
           "kind": "obs_table",
-          "participation": "reference"
+          "participation": "reference",
+          "column_parameters": ["node_id_column", "label_column", "stratum_column"]
         }
       ],
       "outputs": [
@@ -1563,7 +1571,8 @@
         {
           "name": "annotations",
           "kind": "obs_table",
-          "participation": "reference"
+          "participation": "reference",
+          "column_parameters": ["node_id_column", "variables", "stratum_column"]
         }
       ],
       "outputs": [
@@ -1983,7 +1992,8 @@
           "name": "clusters",
           "kind": "cell_vector",
           "value_kind": "categorical",
-          "axis_source": "space"
+          "axis_source": "space",
+          "vector_role": "clustering"
         }
       ],
       "promotion_closure": {
