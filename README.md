@@ -151,28 +151,7 @@ argument guidance and installed script path.
 
 ## Cluster cells on a reusable graph
 
-Supply the full key of a retained latent space in `key`. This example uses a whole
-population of at least 21 cells, with all coordinates in the space.
-
-```r
-wb <- scwbClient::scwb_open("example.bundle",
-  packs = c("scwbRepresentation", "scwbNetworks"))
-net <- wb$ops$scwbnetworks
-latent <- wb$get(key)
-ids <- rownames(wb$data(latent))
-nn <- wb$ops$scwbrepresentation$knn_neighbors(
-  space = latent, query_cells = ids, candidate_cells = ids,
-  k = 21L, include_query = TRUE, backend = "rann_exact")
-g <- net$graph_from_neighbors(neighbors = nn$neighbors, k = 20L,
-  symmetrize = "union", weighting = "inverse_distance")
-part <- net$graph_communities(source = g$result, weight_attribute = "weight",
-  resolution = 1.2, iterations = 2L, seed = 4L)
-cl <- net$communities_to_cells(memberships = part$memberships, space = latent)
-saved <- wb$keep(graph = g$result, clusters = cl$clusters)
-print(saved$graph$key)
-print(saved$clusters$key)
-wb$close()
-```
+Read the [installed walkthrough](inst/scworkbench/guides/graph_from_neighbors.md) to build a weighted graph from a space and keep the resulting labels. For a retained space, start with `space <- wb$get(key)`.
 
 [Complete core example](inst/examples/neighbors.R). Select the same query and
 candidate IDs. Search for one extra result to accommodate self matches.
@@ -203,10 +182,17 @@ nets <- wb$ops$scwbnetworks
 g <- nets$graph_from_neighbors(neighbors = nn, k = 5L, symmetrize = "union",
                                weighting = "inverse_distance")
 cl <- nets$graph_communities(source = g, weight_attribute = "weight",
-                             resolution = 1.2, iterations = 2L, seed = 4L)
+                             resolution = 0.8, iterations = 2L, seed = 37L)
 ```
 
 Core must verify one unbound ordinary undirected graph and rule out every
 other candidate. For directed input, choose the specific graph and any required
 projection explicitly. Parameters and edge weights remain subject to the
 operation's own checks.
+
+## Installed walkthroughs
+
+Use the qualified name with `wb$guide(operation, format = "list")$walkthrough` to locate the installed copy.
+
+- [`scwbnetworks::graph_communities`](inst/scworkbench/guides/graph_communities.md)
+- [`scwbnetworks::graph_from_neighbors`](inst/scworkbench/guides/graph_from_neighbors.md)

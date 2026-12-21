@@ -15,7 +15,7 @@ g <- wb_session_run_op(nn$session, b, "scwbnetworks::graph_from_neighbors",
   inputs = list(neighbors = wb_ref_run(nn$run$run_id, "neighbors"), k = 5L))
 part <- wb_session_run_op(g$session, b, "scwbnetworks::graph_communities",
   inputs = list(source = wb_ref_run(g$run$run_id, "result"), weight_attribute = "weight",
-    seed = 4L, iterations = 2L, resolution = 1.2))
+    seed = 37L, iterations = 2L, resolution = 0.8))
 out <- wb_session_run_op(part$session, b, "scwbnetworks::communities_to_cells",
   inputs = list(memberships = wb_ref_run(part$run$run_id, "memberships"), space = "latent"))
 print(table(out$run$outputs$clusters$value))
