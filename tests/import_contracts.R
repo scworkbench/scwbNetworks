@@ -11,7 +11,7 @@ test_import_contracts <- function(root) {
   r<-wb_session_run_op(session,b,'scwbnetworks::graph_from_edge_table',inputs=inputs);session<-r$session
   kept<-wb_session_promote_current(b,session,outputs='result')
   id<-kept$promoted$artifact_id[kept$promoted$output=='result' & kept$promoted$run_id==r$run$run_id]
-  list(summary=r$run$outputs$import_summary$table,nodes=wb_art_graph_slice(b,id,'nodes'),edges=wb_art_graph_slice(b,id,'edges'),incidences=wb_art_graph_slice(b,id,'incidences'),fields=wb_art_graph_slice(b,id,'attribute_fields'),values=wb_art_graph_slice(b,id,'attribute_values'))
+  list(summary=r$run$outputs$import_summary$table,nodes=wb_art_graph_slice(b,id,'nodes'),edges=wb_art_graph_slice(b,id,'edges'),fields=wb_art_graph_slice(b,id,'attribute_fields'),values=wb_art_graph_slice(b,id,'attribute_values'))
  }
  bad<-function(expr,pattern){e<-tryCatch({force(expr);NULL},error=identity);stopifnot(inherits(e,'error'),grepl(pattern,conditionMessage(e),fixed=TRUE))}
  empty<-data.frame(source=character(),target=character())
@@ -20,7 +20,7 @@ test_import_contracts <- function(root) {
  stopifnot(identical(vapply(x$nodes,`[[`,character(1),'node_id'),c('isolate','雪')),length(x$edges)==0L,length(x$values)==2L,is.null(x$values[[2]]$value))
  e<-data.frame(source=c('a','a','b'),target=c('b','b','b'),edge_id=c('one','two','loop'))
  x<-run(e,direction='directed',edge_id_column='edge_id')
- stopifnot(identical(vapply(x$edges,`[[`,character(1),'edge_id'),e$edge_id),all(vapply(x$edges,`[[`,character(1),'direction')=='directed'),identical(vapply(x$incidences,`[[`,character(1),'role'),rep(c('tail','head'),3L)))
+ stopifnot(identical(vapply(x$edges,`[[`,character(1),'edge_id'),e$edge_id),all(vapply(x$edges,`[[`,character(1),'direction')=='directed'),identical(vapply(x$edges,`[[`,character(1),'target'),e$target))
  bad(run(e,data.frame(node_id='a')),'Unknown endpoint in explicit node table')
  bad(run(e,data.frame(node_id=c('a','a','b'))),'IDs must be unique')
  dup<-e;dup$edge_id[2]<-'one';bad(run(dup,edge_id_column='edge_id'),'IDs must be unique')

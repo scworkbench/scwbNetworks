@@ -62,9 +62,8 @@ records <- function(artifact,component) {
 }
 full_nodes<-records(full_id,'nodes');full_edges<-records(full_id,'edges')
 sub_nodes<-records(sub_id,'nodes');sub_edges<-records(sub_id,'edges')
-incidences<-records(full_id,'incidences')
-by_edge<-split(incidences,vapply(incidences,`[[`,'','edge_id'))
-for(i in seq_len(nrow(edge))){part<-by_edge[[edge$edge_id[i]]];part<-part[order(vapply(part,function(r)as.numeric(r$ordinal),numeric(1)))];stopifnot(identical(vapply(part,`[[`,'','node_id'),c(edge$source[i],edge$target[i])))}
+stopifnot(identical(vapply(full_edges,`[[`,'','source'),edge$source),
+          identical(vapply(full_edges,`[[`,'','target'),edge$target))
 expect <- sort(unique(unlist(igraph::ego(simple,order=1L,nodes=selected),use.names=FALSE)))
 stopifnot(identical(vapply(full_nodes,`[[`,'','node_id'),node$node_id),identical(vapply(full_edges,`[[`,'','edge_id'),edge$edge_id),setequal(vapply(sub_nodes,`[[`,'','node_id'),igraph::V(simple)$name[expect]))
 for(name in names(stat))stopifnot(identical(wb_art_load(b,id(t$run$run_id,name))$table,stat[[name]]))

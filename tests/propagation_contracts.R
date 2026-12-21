@@ -4,9 +4,9 @@ test_propagation_science <- function() {
  validate<-getFromNamespace('.validate_rank','scwbNetworks')
  defaults<-function(...)modifyList(list(node_id_column='node_id',score_column='score',score_mode='signed',edge_mode='signed',weight_attribute='strength',sign_attribute='sign',traversal='out',restart=.2,normalization='preserve_l1',tolerance=1e-8,memory_bytes=536870912),list(...),keep.null=TRUE)
  fixture<-function(n,a,b,w=rep(1,length(a)),sign=rep(1,length(a)),direction='directed') {
-  fields<-list(list(scope='edge',name='strength',field_ordinal='0',type='float64_le_hex'),list(scope='edge',name='sign',field_ordinal='1',type='int64_decimal_string'))
-  values<-c(lapply(seq_along(w),function(i)list(scope='edge',field_ordinal='0',entity_ordinal=as.character(i-1L),value=scworkbench::wb_graph_encode_finite_f64(w[i])[[1L]])),lapply(seq_along(sign),function(i)list(scope='edge',field_ordinal='1',entity_ordinal=as.character(i-1L),value=as.character(sign[i]))))
-  list(nodes=sprintf('n%d',seq_len(n)),edges=sprintf('e%d',seq_along(a)),inode=as.vector(rbind(sprintf('n%d',a),sprintf('n%d',b))),fields=fields,values=list(values),direction=direction)
+  list(nodes=sprintf('n%d',seq_len(n)),edges=sprintf('e%d',seq_along(a)),src=a,dst=b,direction=direction,
+    attributes=list(edge=list(list(name='strength',type='float64',values=w),
+      list(name='sign',type='int64_decimal_string',values=as.character(sign)))))
  }
  oracle<-function(n,a,b,w,sign,s,r,direction='directed',traversal='out') {
   # Literal dense lifted matrix, independent normalizing loops and solving equation.
@@ -83,9 +83,9 @@ test_propagation_science <- function() {
  err(validate(c(0,0),2),'aggregate')
  for(bad in list(c(Inf,1),c(-.1,1),c(NA_real_,1)))err(validate(bad,2),'Invalid')
  err(f(g,t,defaults(memory_bytes=1)),'Materialization estimate')
- missing<-g;missing$values[[1]][[1]]$value<-NULL
+ missing<-g;missing$attributes$edge[[1]]$values[1]<-NA_real_
  err(f(missing,t,defaults()),'missing values')
- wide<-g;wide$fields[[1]]$type<-'int64_decimal_string';wide$values[[1]][[1]]$value<-'9007199254740993'
+ wide<-g;wide$attributes$edge[[1]]$type<-'int64_decimal_string';wide$attributes$edge[[1]]$values[1]<-'9007199254740993'
  err(f(wide,t,defaults()),'exact binary64')
  err(f(g,transform(t,score=c(1e308,1e308,0)),defaults()),'input score mass')
  err(validate(c(1e308,1e308),2),'backend result mass')

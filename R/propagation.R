@@ -12,28 +12,15 @@
 # Selected typed values only; unselected graph fields never become implicit weights.
 .edge_numeric <- function(g,name,default=1) {
   if(is.null(name))return(rep(default,length(g$edges)))
-  if (identical(name, g$selected_weight$name)) return(g$selected_weight$values)
-  f <- .numeric_field(g, name)
-  out<-rep(NA_real_,length(g$edges))
-  for(chunk in g$values)for(r in chunk)if(r$scope=='edge'&&r$field_ordinal==f$field_ordinal)
-    out[as.integer(r$entity_ordinal)+1L] <- .numeric_value(r$value, f$type)
-  if(any(!is.finite(out))).fail('Selected edge attribute must be finite and complete')
-  out
-}
-.numeric_field <- function(g, name) {
-  fields<-Filter(function(f)f$scope=='edge'&&f$name==name,g$fields)
-  if(length(fields)!=1L).fail(paste('Missing edge attribute',name))
-  f<-fields[[1L]]
-  if(!f$type %in% c('float64_le_hex','int64_decimal_string')).fail('Selected edge attribute must be numeric')
-  f
-}
-.numeric_value <- function(value, type) {
-  if(is.null(value)).fail('Selected edge attribute has missing values')
-  if(type=='int64_decimal_string') {
-    text<-sub('^-','',value);boundary<-'9007199254740992'
-    if(nchar(text)>16L||(nchar(text)==16L&&text>boundary)).fail('Selected int64 exceeds exact binary64 range')
-    x<-as.numeric(value);if(!is.finite(x)||abs(x)>2^53).fail('Selected int64 exceeds exact binary64 range');x
-  } else readBin(as.raw(strtoi(substring(value,seq(1,15,2),seq(2,16,2)),16L)),double(),n=1L,size=8L,endian='little')
+  fields <- Filter(function(f) identical(f$name,name),g$attributes$edge)
+  if(length(fields)!=1L) .fail(paste("Missing edge attribute",name))
+  f <- fields[[1L]]
+  if (!f$type %in% c("float64","int64_decimal_string")) .fail("Selected edge attribute must be numeric")
+  if (anyNA(f$values)) .fail("Selected edge attribute has missing values")
+  if(f$type=="float64") return(f$values)
+  text <- sub("^-","",f$values)
+  if(any(nchar(text)>16L | (nchar(text)==16L & text>"9007199254740992"))) .fail("Selected int64 exceeds exact binary64 range")
+  as.numeric(f$values)
 }
 .accumulate <- function(value,index,n) {
   out<-numeric(n)
@@ -46,7 +33,7 @@
   sign<-if(is.null(sign_attribute))rep(1,length(w)) else .edge_numeric(g,sign_attribute)
   if(any(!sign %in% c(-1,1))).fail('Edge signs must be exactly -1 or +1')
   odd<-if(length(w))seq.int(1L,2L*length(w),2L) else integer()
-  a<-match(g$inode[odd],g$nodes);b<-match(g$inode[odd+1L],g$nodes)
+  a<-g$src;b<-g$dst
   if(g$direction=='directed'&&traversal=='in'){tmp<-a;a<-b;b<-tmp}
   reverse<-if(g$direction=='undirected'||traversal=='all')which(a!=b) else integer()
   result<-list(from=c(a,b[reverse]),to=c(b,a[reverse]),weight=c(w,w[reverse]),sign=c(sign,sign[reverse]))

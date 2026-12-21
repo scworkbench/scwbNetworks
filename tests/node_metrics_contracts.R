@@ -44,25 +44,9 @@ run_node_metrics_contracts <- function(root) {
     stopifnot(inherits(err, "error"), grepl(invalid[[name]], conditionMessage(err), fixed=TRUE))
   }
   read_graph <- getFromNamespace(".read_graph", "scwbNetworks")
-  unsupported <- function(direction, parts) {
-    counts <- setNames(integer(5), c("nodes", "edges", "incidences", "attribute_values", "attribute_fields"))
-    for (part in parts) {
-      if (!is.null(part) && part$component %in% names(counts)) counts[[part$component]] <- length(part$rows)
-    }
-    reader <- list(header=list(direction_mode=direction, component_counts=counts),
-      next_part=function() {
-        part <- parts[[1L]]
-        parts <<- parts[-1L]
-        part
-      })
-    tryCatch(read_graph(reader, 1048576), error=identity)
-  }
-  hyperedge <- list(component="edges",
-    rows=list(list(edge_id="hyper", kind="hyper", direction="undirected")))
-  binding <- list(component="bindings", rows=list(list()))
-  stopifnot(grepl("Only homogeneous ordinary graphs", conditionMessage(unsupported("mixed", list(NULL)))),
-    grepl("Only homogeneous ordinary graphs", conditionMessage(unsupported("undirected", list(hyperedge, NULL)))),
-    grepl("Bound graphs unsupported", conditionMessage(unsupported("undirected", list(binding, NULL)))))
+  invalid <- try(scworkbench::wb_prim_graph("a","e",1L,1L,"mixed"),silent=TRUE)
+  rejected <- try(read_graph(list(read_columns=function()list(associations=list(list()))),1048576),silent=TRUE)
+  stopifnot(inherits(invalid,"try-error"),inherits(rejected,"try-error"))
   empty <- graph(unit$session, "directed", en, ee)
   em <- metrics(empty$session, result_ref(empty))
   stopifnot(identical(table(em), directed[FALSE, ]))

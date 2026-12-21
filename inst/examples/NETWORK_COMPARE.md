@@ -60,7 +60,7 @@ wb_session_promote_current(bundle, comparison$session,
 For native retained graphs, `graph_record_tables.R` provides a bounded public
 export using `wb_art_graph_info` and `wb_art_graph_slice`. It rejects bindings,
 hyperedges, incompatible direction and excessive component counts. It preserves
-native node/edge IDs, incidence endpoints and selected numeric weight/sign
+native node/edge IDs, ordered endpoints and selected numeric weight/sign
 fields. Supply the original direction explicitly, including for an empty graph.
 The graph certificate and identity triple accompany the tables. Use
 `wb_import_table` with the returned source declaration and the appropriate

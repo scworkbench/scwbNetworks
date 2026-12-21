@@ -34,7 +34,6 @@
           "resource_budgets": {
             "max_nodes": "16",
             "max_edges": "16",
-            "max_incidences": "64",
             "max_attribute_fields": "64",
             "max_staged_bytes": "268435456",
             "max_published_bytes": "268435456",
@@ -104,7 +103,6 @@
           "resource_budgets": {
             "max_nodes": "16",
             "max_edges": "16",
-            "max_incidences": "64",
             "max_attribute_fields": "64",
             "max_staged_bytes": "268435456",
             "max_published_bytes": "268435456",

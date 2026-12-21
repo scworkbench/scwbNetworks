@@ -13,7 +13,7 @@ stopifnot(inherits(err,'error'),grepl('binding policy',conditionMessage(err),fix
 invisible(wb_session_discard(bound$session))
 source_decl<-list(inputs=list(wb_source_input(source_id='owned_network_contract',role='edge_table',format='wb_primitive',scope='in_memory')))
 e<-data.frame(edge_id=c('ab','bc','ac','ab.parallel','cc.loop','df'),source=c('a','b','a','a','c','d'),target=c('b','c','c','b','c','f'),
- confidence=c(0.9,NA_real_,0.7,0.6,-0.0,0.5),flag=c(TRUE,FALSE,NA,TRUE,FALSE,TRUE),rank=c(1L,NA_integer_,3L,4L,5L,6L),citation=c('owned','雪',NA,'owned','owned','owned'),stringsAsFactors=FALSE)
+ confidence=c(0.9,NA_real_,0.7,0.6,-as.numeric('0'),0.5),flag=c(TRUE,FALSE,NA,TRUE,FALSE,TRUE),rank=c(1L,NA_integer_,3L,4L,5L,6L),citation=c('owned','雪',NA,'owned','owned','owned'),stringsAsFactors=FALSE)
 n<-data.frame(node_id=letters[1:6],label=c('alpha',NA,'gamma','delta','isolate','pair'),reviewed=c(TRUE,NA,FALSE,TRUE,FALSE,TRUE))
 er<-wb_import_table(b,wb_prim_obs_table(e),'owned_edges',source_decl,'edge_id')
 nr<-wb_import_table(b,wb_prim_obs_table(n),'owned_nodes',source_decl,'node_id')
@@ -67,16 +67,16 @@ refs<-list(wb_ref_run(chain_stats$run$run_id,'summary'),source,wb_ref_run(s$run$
 kept<-wb_session_promote_current(b,dt$session,outputs=refs)
 ids<-function(run,name)kept$promoted$artifact_id[kept$promoted$run_id==run & kept$promoted$output==name]
 stopifnot(identical(copy$run$outputs$result$table,e))
-components<-c('nodes','edges','incidences','attribute_fields','attribute_values','bindings','binding_mappings')
+components<-c('nodes','edges','attribute_fields','attribute_values','bindings','binding_mappings')
 records<-function(id)setNames(lapply(components,function(c)wb_art_graph_slice(b,id,c)),components)
 original<-records(ids(p$run$run_id,'result'));subset<-records(ids(s$run$run_id,'result'))
 stopifnot(identical(vapply(original$nodes,`[[`,character(1),'node_id'),letters[1:6]),
  identical(vapply(subset$nodes,`[[`,character(1),'node_id'),letters[1:3]),
- identical(subset$edges,original$edges[1:5]),identical(subset$incidences,original$incidences[1:10]),
+ identical(subset$edges,original$edges[1:5]),
  identical(subset$attribute_fields,original$attribute_fields))
 stopifnot(length(original$attribute_fields)==6L,length(original$attribute_values)==36L)
 value<-function(scope,field,entity)Filter(function(x)x$scope==scope&&x$field_ordinal==as.character(field)&&x$entity_ordinal==as.character(entity),original$attribute_values)[[1L]]$value
-stopifnot(identical(value('edge',0,0),'cdccccccccccec3f'),is.null(value('edge',0,1)),identical(value('edge',0,4),'0000000000000080'),identical(value('edge',1,0),TRUE),identical(value('edge',2,0),'1'),identical(value('edge',3,1),'雪'))
+stopifnot(identical(value('edge',0,0),0.9),is.null(value('edge',0,1)),identical(value('edge',0,4),-as.numeric('0'),num.eq=FALSE),identical(value('edge',1,0),TRUE),identical(value('edge',2,0),'1'),identical(value('edge',3,1),'雪'))
 for(r in subset$attribute_values){orig<-Filter(function(x)identical(x$scope,r$scope)&&identical(x$field_ordinal,r$field_ordinal)&&identical(x$entity_ordinal,r$entity_ordinal),original$attribute_values);stopifnot(length(orig)==1L,identical(r,orig[[1L]]))}
 stopifnot(length(records(ids(empty$run$run_id,'result'))$nodes)==0L,
  identical(vapply(records(ids(h$run$run_id,'result'))$nodes,`[[`,character(1),'node_id'),letters[1:3]))

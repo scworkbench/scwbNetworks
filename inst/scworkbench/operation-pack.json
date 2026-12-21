@@ -40,7 +40,6 @@
           "resource_budgets": {
             "max_nodes": "100000000",
             "max_edges": "100000000",
-            "max_incidences": "200000000",
             "max_attribute_fields": "100000",
             "max_staged_bytes": "4294967296",
             "max_published_bytes": "4294967296",
@@ -226,7 +225,6 @@
           "resource_budgets": {
             "max_nodes": "100000000",
             "max_edges": "100000000",
-            "max_incidences": "200000000",
             "max_attribute_fields": "100000",
             "max_staged_bytes": "4294967296",
             "max_published_bytes": "4294967296",
@@ -1812,7 +1810,6 @@
           "resource_budgets": {
             "max_nodes": "100000000",
             "max_edges": "100000000",
-            "max_incidences": "200000000",
             "max_attribute_fields": "100000",
             "max_staged_bytes": "4294967296",
             "max_published_bytes": "4294967296",

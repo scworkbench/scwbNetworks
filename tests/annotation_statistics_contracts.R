@@ -2,10 +2,9 @@
 .annotation_test_graph <- function(nodes,a,b,direction='undirected',w=NULL) {
   top<-igraph::make_empty_graph(length(nodes),directed=direction=='directed')
   if(length(a))top<-igraph::add_edges(top,as.vector(rbind(a,b)))
-  g<-list(nodes=nodes,edges=if(length(a))paste0('e',seq_along(a)) else character(),inode=as.vector(rbind(nodes[a],nodes[b])),direction=direction,topology=top,fields=list(),values=list())
+  g<-list(nodes=nodes,edges=if(length(a))paste0('e',seq_along(a)) else character(),src=a,dst=b,direction=direction,topology=top,attributes=list(edge=list()))
   if(!is.null(w)) {
-    g$fields<-list(list(scope='edge',name='strength',type='float64_le_hex',field_ordinal='0'))
-    g$values<-list(lapply(seq_along(w),function(i)list(scope='edge',field_ordinal='0',entity_ordinal=as.character(i-1L),value=scworkbench::wb_graph_encode_finite_f64(w[i])[[1L]])))
+    g$attributes$edge<-list(list(name='strength',type='float64',values=w))
   }
   g
 }

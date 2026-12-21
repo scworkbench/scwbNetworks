@@ -39,7 +39,7 @@
   if(any(w<0)).fail('Annotation edge strengths must be nonnegative')
   .finite_sum(w,'annotation input strength')
   odd<-seq_along(g$edges)*2L-1L
-  a<-match(g$inode[odd],g$nodes);b<-match(g$inode[odd+1L],g$nodes)
+  a<-g$src;b<-g$dst
   use<-keep[a]&keep[b];map<-integer(length(keep));map[keep]<-seq_len(sum(keep))
   list(a=map[a[use]],b=map[b[use]],w=w[use],input_loops=sum(a==b),excluded=sum(!use))
 }

@@ -10,11 +10,11 @@ root = Path(sys.argv[1])
 b = pybench.open_bundle(root / "bundle")
 try:
     x = pybench.artifact_graph_columns(b, (root / "artifact.txt").read_text().strip())
-    assert len(x["nodes"]) == 12 and len(x["src"]) == 23
-    parts = next(root.glob("session*/stage/operation_calls/*/outputs/result/graph.parts.scg"))
+    assert len(x.content["nodes"]) == 12 and len(x.content["src"]) == 23
+    parts = next(root.glob("session*/stage/operation_calls/*/outputs/result/graph.h5"))
     seal = json.loads(parts.with_name("payload.json").read_text())["observation"]
     y = pybench.staged_graph_columns(parts, seal)
-    assert all(np.array_equal(x[key], y[key]) for key in x)
+    assert x.identities == y.identities
 finally:
     pybench.close_bundle(b)
 print("PASS graph columns in PyBench")

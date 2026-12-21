@@ -42,25 +42,10 @@
 .graph_from_neighbors <- function(readers, writers, params, context) {
   g <- .neighbor_edges(readers$neighbors()$table, params$k, params$symmetrize,
                        params$weighting, params$memory_bytes)
-  # Keep the original typed row representation for empty graphs and
-  # integer distances. A compact writer accepts binary64 fields only.
-  e <- g$edges
-  w <- NULL
-  if (nrow(e) && is.double(e$distance) && is.double(e$weight)) {
-    n <- g$nodes$node_id
-    w <- writers$open_graph("result",list(schema="scworkbench.graph.content.v1",direction_mode="undirected"))
-    if (is.function(w$write_columns) && w$write_columns(list(nodes=n,src=match(e$source,n),dst=match(e$target,n),
-      weight=e$weight,distance=e$distance))) {
-      w$finish()
-      .table(writers,"import_summary",data.frame(nodes=length(n),edges=nrow(e),loops=sum(e$source==e$target),
-        direction="undirected",generated_edge_ids=TRUE))
-      return(invisible(NULL))
-    }
-  }
   .publish_edges(g$edges, g$nodes, writers,
     list(source_column = "source", target_column = "target", node_id_column = "node_id",
          edge_attributes = c("weight", "distance"), direction = "undirected",
-         memory_bytes = params$memory_bytes), w=w)
+         memory_bytes = params$memory_bytes))
 }
 
 .communities_to_cells <- function(readers, writers, params, context) {

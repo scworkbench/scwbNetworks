@@ -9,9 +9,8 @@ test_community_science <- function() {
  check(885212464, 1610612736)
  stopifnot(inherits(try(check(885212464, 536870912), silent=TRUE), "try-error"))
  params<-function(...)modifyList(list(weight_attribute='w',sign_attribute=NULL,projection='undirected_only',resolution=1,beta=.01,iterations=4L,seed=17L,memory_bytes=536870912),list(...),keep.null=TRUE)
- fixture<-function(n,a,b,w=rep(1,length(a)),direction='undirected')list(nodes=sprintf('n%d',seq_len(n)),edges=sprintf('e%d',seq_along(a)),inode=as.vector(rbind(sprintf('n%d',a),sprintf('n%d',b))),direction=direction,
-  fields=list(list(scope='edge',name='w',field_ordinal='0',type='float64_le_hex')),
-  values=list(lapply(seq_along(w),function(i)list(scope='edge',field_ordinal='0',entity_ordinal=as.character(i-1L),value=scworkbench::wb_graph_encode_finite_f64(w[i])[[1L]]))))
+ fixture<-function(n,a,b,w=rep(1,length(a)),direction='undirected')list(nodes=sprintf('n%d',seq_len(n)),edges=sprintf('e%d',seq_along(a)),src=a,dst=b,direction=direction,
+  attributes=list(edge=list(list(name="w",type="float64",values=w))))
  eq<-function(a,b)identical(outer(a,a,'=='),outer(b,b,'=='))
  # Two planted triangles with weak bridge, parallel evidence and selfloop; one isolate.
  a<-c(1,1,2,4,4,5,3,1,2);b<-c(2,3,3,5,6,6,4,2,2);w<-c(2,2,2,2,2,2,.01,.5,.2)

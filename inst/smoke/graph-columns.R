@@ -29,13 +29,13 @@ wb_close_bundle(b)
 b <- wb_open_bundle(path)
 info <- wb_art_graph_info(b,id)
 edges <- wb_art_graph_edges(b,id)
-stopifnot(info$storage_profile=="graph_hdf5_v1", nrow(edges)==23L,
+stopifnot(info$storage_profile=="graph_hdf5_v2", nrow(edges)==23L,
   identical(info$content_identity,g$run$outputs$result$content_identity),
   identical(edges$weight,1/(1+edges$distance)),
-  wb_art_graph_slice(b,id,"incidences",offset="1",limit=1L)[[1]]$incidence_id=="incidence.000000002")
+  wb_art_graph_slice(b,id,"edges",offset="1",limit=1L)[[1]]$edge_id=="edge.000000002")
 again <- leiden(wb_session_new(),wb_ref_artifact(id,"result"))
 stopifnot(identical(cl$run$outputs$memberships$table,again$run$outputs$memberships$table))
-wb_session_discard(again$session)
+invisible(wb_session_discard(again$session))
 wb_close_bundle(b)
 writeLines(id,file.path(root,"artifact.txt"))
 cat("PASS graph columns",root,"\n")

@@ -47,8 +47,8 @@ Subgraphs support unbound homogeneous ordinary graphs. Bound, mixed and hyper
 structures are explicitly rejected. Empty selections produce empty topology
 with retained field declarations and graph attributes. Known seeds are retained
 at hop zero; unknown seeds error unless `unknown="omit"`. Nodes and edges retain
-source order, their IDs, incidence IDs/roles/ordinals and retained native scalar
-attributes. Node, edge and incidence attribute entity ordinals are remapped.
+source order, their IDs and native scalar attributes. Endpoint indices are
+remapped to the retained node order.
 
 Connectivity uses largest connected component size as its prespecified primary
 statistic. Loops are removed and parallel edges collapsed only in the analysis
@@ -199,10 +199,10 @@ Use the qualified name with `wb$guide(operation, format = "list")$walkthrough` t
 
 ### Native graph column checks
 
-When core offers a compact graph writer, nonempty undirected neighbor
-graphs with binary64 weights and distances can pass directly to Leiden as
-ordered columns. Integer distance fields and empty graphs use the general
-typed stream. Node order, generated IDs and weighting rules remain unchanged.
+Ordinary directed and undirected graphs use the same immutable HDF5
+columns, including empty graphs and nullable fields. Neighbor graphs pass
+ordered endpoints, binary64 weights and distances directly to Leiden.
+Node order, generated IDs and weighting rules remain unchanged.
 
 With scwbRepresentation and RANN installed, run the installed
 `smoke/graph-columns.R` script with a fresh directory, then run
