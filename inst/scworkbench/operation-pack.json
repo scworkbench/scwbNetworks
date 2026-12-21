@@ -195,7 +195,34 @@
           },
           {
             "name": "import_summary",
-            "description": "Counts and import settings for checking the graph against its source tables."
+            "description": "Counts and import settings for checking the graph against its source tables.",
+            "columns": [
+              {
+                "name": "nodes",
+                "type": "integer",
+                "description": "Number of graph nodes including isolates."
+              },
+              {
+                "name": "edges",
+                "type": "integer",
+                "description": "Number of imported edge records."
+              },
+              {
+                "name": "loops",
+                "type": "integer",
+                "description": "Edges whose endpoints are the same node."
+              },
+              {
+                "name": "direction",
+                "type": "character",
+                "description": "Whether edges are directed or undirected."
+              },
+              {
+                "name": "generated_edge_ids",
+                "type": "logical",
+                "description": "Whether import assigned edge IDs automatically."
+              }
+            ]
           }
         ]
       }
@@ -521,19 +548,247 @@
         "outputs": [
           {
             "name": "summary",
-            "description": "Connectivity of selected nodes compared with random selections from the declared background."
+            "description": "Connectivity of selected nodes compared with random selections from the declared background.",
+            "columns": [
+              {
+                "name": "nodes",
+                "type": "integer",
+                "description": "Distinct nodes in the induced subgraph."
+              },
+              {
+                "name": "internal_edges",
+                "type": "integer",
+                "description": "Simple undirected edges within the node set."
+              },
+              {
+                "name": "components",
+                "type": "integer",
+                "description": "Connected components including isolated nodes."
+              },
+              {
+                "name": "largest_component",
+                "type": "integer",
+                "description": "Node count of the largest connected component."
+              },
+              {
+                "name": "primary_statistic",
+                "type": "character",
+                "description": "Statistic compared with the null draws."
+              },
+              {
+                "name": "empirical_p",
+                "type": "double",
+                "description": "Upper-tail probability estimated as (exceedances + 1) / (draws + 1)."
+              },
+              {
+                "name": "exceedances",
+                "type": "integer",
+                "description": "Draws whose largest component reached or exceeded the observed size."
+              },
+              {
+                "name": "draws",
+                "type": "integer",
+                "description": "Number of degree-matched samples."
+              },
+              {
+                "name": "seed",
+                "type": "integer",
+                "description": "Seed used for random sampling."
+              },
+              {
+                "name": "tail",
+                "type": "character",
+                "description": "Direction and correction used for the empirical test."
+              },
+              {
+                "name": "rng",
+                "type": "character",
+                "description": "Random generator and sampling algorithms."
+              },
+              {
+                "name": "eligible",
+                "type": "integer",
+                "description": "Distinct background nodes present in the graph."
+              },
+              {
+                "name": "draw_pool",
+                "type": "integer",
+                "description": "Background nodes remaining for sampling."
+              },
+              {
+                "name": "exclude_selected",
+                "type": "logical",
+                "description": "Whether selected nodes were removed from the draw pool."
+              },
+              {
+                "name": "selected_requested",
+                "type": "integer",
+                "description": "Number of submitted selection IDs including repeats."
+              },
+              {
+                "name": "selected_duplicates",
+                "type": "integer",
+                "description": "Repeated selection entries beyond the first."
+              },
+              {
+                "name": "selected_unknown",
+                "type": "integer",
+                "description": "Distinct selected IDs absent from the graph."
+              },
+              {
+                "name": "selected_ineligible",
+                "type": "integer",
+                "description": "Selected graph nodes outside the background."
+              },
+              {
+                "name": "background_unknown",
+                "type": "integer",
+                "description": "Distinct background IDs absent from the graph."
+              },
+              {
+                "name": "background_duplicates",
+                "type": "integer",
+                "description": "Repeated background entries beyond the first."
+              },
+              {
+                "name": "projection",
+                "type": "character",
+                "description": "Rule for projecting the original edges to an undirected graph."
+              },
+              {
+                "name": "input_edges",
+                "type": "integer",
+                "description": "Edge records in the original graph."
+              },
+              {
+                "name": "simple_edges",
+                "type": "numeric",
+                "description": "Edges after removing loops and collapsing parallel edges."
+              },
+              {
+                "name": "loops_removed",
+                "type": "integer",
+                "description": "Self-loops removed by projection."
+              },
+              {
+                "name": "parallel_edges_collapsed",
+                "type": "integer",
+                "description": "Redundant non-loop edge records merged by projection."
+              },
+              {
+                "name": "selected_input_edges",
+                "type": "integer",
+                "description": "Original edge records with both endpoints selected."
+              },
+              {
+                "name": "mean_degree",
+                "type": "double",
+                "description": "Mean degree of these nodes in the full simple graph, zero for an empty set."
+              },
+              {
+                "name": "null_mean_largest_component",
+                "type": "double",
+                "description": "Mean largest component size across draws."
+              },
+              {
+                "name": "lcc_effect",
+                "type": "double",
+                "description": "Observed largest component size minus its null mean."
+              }
+            ]
           },
           {
             "name": "null_stats",
-            "description": "Connectivity statistics for each random draw, used to assess the observed selection."
+            "description": "Connectivity statistics for each random draw, used to assess the observed selection.",
+            "columns": [
+              {
+                "name": "draw_id",
+                "type": "integer",
+                "description": "One-based index of the sampled node set."
+              },
+              {
+                "name": "nodes",
+                "type": "integer",
+                "description": "Distinct nodes in the induced subgraph."
+              },
+              {
+                "name": "internal_edges",
+                "type": "integer",
+                "description": "Simple undirected edges within the node set."
+              },
+              {
+                "name": "components",
+                "type": "integer",
+                "description": "Connected components including isolated nodes."
+              },
+              {
+                "name": "largest_component",
+                "type": "integer",
+                "description": "Node count of the largest connected component."
+              },
+              {
+                "name": "mean_degree",
+                "type": "double",
+                "description": "Mean degree of these nodes in the full simple graph, zero for an empty set."
+              },
+              {
+                "name": "degree_mean_difference",
+                "type": "double",
+                "description": "Sample mean degree minus observed mean degree."
+              }
+            ]
           },
           {
             "name": "null_membership",
-            "description": "Node identifiers sampled for each background draw to audit the null distribution."
+            "description": "Node identifiers sampled for each background draw to audit the null distribution.",
+            "columns": [
+              {
+                "name": "draw_id",
+                "type": "integer",
+                "description": "One-based index of the sampled node set."
+              },
+              {
+                "name": "node_id",
+                "type": "character",
+                "description": "Original graph node identifier."
+              },
+              {
+                "name": "stratum",
+                "type": "integer",
+                "description": "Degree bin given by floor(log2(degree + 1))."
+              },
+              {
+                "name": "degree",
+                "type": "integer",
+                "description": "Node degree in the full simple undirected graph."
+              }
+            ]
           },
           {
             "name": "strata",
-            "description": "Counts describing the sampling or permutation groups used to construct the null distribution."
+            "description": "Counts describing the sampling or permutation groups used to construct the null distribution.",
+            "columns": [
+              {
+                "name": "stratum",
+                "type": "integer",
+                "description": "Degree bin given by floor(log2(degree + 1))."
+              },
+              {
+                "name": "requested",
+                "type": "integer",
+                "description": "Selected nodes to match in each draw."
+              },
+              {
+                "name": "available",
+                "type": "integer",
+                "description": "Draw pool nodes in this bin."
+              },
+              {
+                "name": "observed_mean_degree",
+                "type": "double",
+                "description": "Mean degree of selected nodes in this bin, NA if none."
+              }
+            ]
           }
         ]
       }
@@ -744,11 +999,205 @@
         "outputs": [
           {
             "name": "node_scores",
-            "description": "Propagated value at each node, aligned to the original graph identifiers."
+            "description": "Propagated value at each node, aligned to the original graph identifiers.",
+            "columns": [
+              {
+                "name": "node_id",
+                "type": "character",
+                "description": "Original graph node identifier."
+              },
+              {
+                "name": "input_score",
+                "type": "double",
+                "description": "Initial score, zero for nodes without a supplied value."
+              },
+              {
+                "name": "positive",
+                "type": "double",
+                "description": "Propagated positive mass."
+              },
+              {
+                "name": "negative",
+                "type": "double",
+                "description": "Propagated negative mass expressed as a nonnegative amount."
+              },
+              {
+                "name": "net",
+                "type": "double",
+                "description": "Positive mass minus negative mass."
+              },
+              {
+                "name": "magnitude",
+                "type": "double",
+                "description": "Sum of both propagated masses."
+              }
+            ]
           },
           {
             "name": "run_summary",
-            "description": "Propagation settings and convergence diagnostics for checking the solution."
+            "description": "Propagation settings and convergence diagnostics for checking the solution.",
+            "columns": [
+              {
+                "name": "method",
+                "type": "character",
+                "description": "Algorithm applied to the graph."
+              },
+              {
+                "name": "backend",
+                "type": "character",
+                "description": "igraph routine used for the calculation."
+              },
+              {
+                "name": "backend_version",
+                "type": "character",
+                "description": "Installed igraph version."
+              },
+              {
+                "name": "restart",
+                "type": "numeric",
+                "description": "Probability of restarting from the seed distribution."
+              },
+              {
+                "name": "damping",
+                "type": "double",
+                "description": "Probability of following a transition."
+              },
+              {
+                "name": "score_mode",
+                "type": "character",
+                "description": "Whether signed input scores were allowed."
+              },
+              {
+                "name": "edge_mode",
+                "type": "character",
+                "description": "Whether edge signs affect propagation."
+              },
+              {
+                "name": "traversal",
+                "type": "character",
+                "description": "Direction used to follow graph edges."
+              },
+              {
+                "name": "normalization",
+                "type": "character",
+                "description": "Policy for scaling the propagated mass."
+              },
+              {
+                "name": "weight_attribute",
+                "type": "character",
+                "description": "Edge attribute supplying strengths, NA for unit weights."
+              },
+              {
+                "name": "sign_attribute",
+                "type": "character",
+                "description": "Edge attribute supplying signs, NA for unsigned propagation."
+              },
+              {
+                "name": "nodes",
+                "type": "integer",
+                "description": "Number of graph nodes including isolates."
+              },
+              {
+                "name": "input_edges",
+                "type": "integer",
+                "description": "Edge records in the original graph."
+              },
+              {
+                "name": "original_positive_arcs",
+                "type": "integer",
+                "description": "Positive-weight traversal arcs before splitting signed states."
+              },
+              {
+                "name": "lifted",
+                "type": "logical",
+                "description": "Whether the walk uses separate positive and negative states."
+              },
+              {
+                "name": "states",
+                "type": "numeric",
+                "description": "Number of random walk states."
+              },
+              {
+                "name": "transition_arcs",
+                "type": "integer",
+                "description": "Transition arcs including corrections for dangling states."
+              },
+              {
+                "name": "dangling_states",
+                "type": "integer",
+                "description": "States without positive outgoing weight before correction."
+              },
+              {
+                "name": "input_l1",
+                "type": "double",
+                "description": "Sum of absolute input scores."
+              },
+              {
+                "name": "positive_mass",
+                "type": "double",
+                "description": "Total positive mass across nodes."
+              },
+              {
+                "name": "negative_mass",
+                "type": "double",
+                "description": "Total negative mass as a nonnegative amount."
+              },
+              {
+                "name": "combined_mass",
+                "type": "double",
+                "description": "Sum of propagated magnitudes."
+              },
+              {
+                "name": "net_mass",
+                "type": "double",
+                "description": "Sum of signed net scores."
+              },
+              {
+                "name": "normalized_residual_l1",
+                "type": "double",
+                "description": "L1 residual of the normalized fixed-point equation."
+              },
+              {
+                "name": "normalized_error_bound_l1",
+                "type": "double",
+                "description": "Normalized residual divided by restart probability."
+              },
+              {
+                "name": "absolute_error_bound_l1",
+                "type": "double",
+                "description": "Error bound after restoring the output scale."
+              },
+              {
+                "name": "tolerance",
+                "type": "numeric",
+                "description": "Maximum permitted normalized error bound."
+              },
+              {
+                "name": "backend_executed",
+                "type": "logical",
+                "description": "Whether the PageRank solver ran."
+              },
+              {
+                "name": "backend_mass",
+                "type": "double",
+                "description": "Solver mass after clipping negative rounding errors and before normalization."
+              },
+              {
+                "name": "negative_rounding_adjustment",
+                "type": "double",
+                "description": "Magnitude of negative solver values clipped to zero."
+              },
+              {
+                "name": "iterations_available",
+                "type": "logical",
+                "description": "Whether the solver exposes an iteration count."
+              },
+              {
+                "name": "memory_estimate_bytes",
+                "type": "double",
+                "description": "Estimated working memory in bytes."
+              }
+            ]
           }
         ]
       }
@@ -925,15 +1374,161 @@
         "outputs": [
           {
             "name": "memberships",
-            "description": "Community assignment for each node in the graph."
+            "description": "Community assignment for each node in the graph.",
+            "columns": [
+              {
+                "name": "node_id",
+                "type": "character",
+                "description": "Original graph node identifier."
+              },
+              {
+                "name": "community_id",
+                "type": "character",
+                "description": "Community identifier assigned in order of first appearance."
+              }
+            ]
           },
           {
             "name": "communities",
-            "description": "Summary of the nodes assigned to each detected community."
+            "description": "Summary of the nodes assigned to each detected community.",
+            "columns": [
+              {
+                "name": "community_id",
+                "type": "character",
+                "description": "Community identifier assigned in order of first appearance."
+              },
+              {
+                "name": "nodes",
+                "type": "integer",
+                "description": "Nodes assigned to this community."
+              },
+              {
+                "name": "internal_weight",
+                "type": "double",
+                "description": "Sum of projected edge weights inside the community."
+              },
+              {
+                "name": "cut_weight",
+                "type": "double",
+                "description": "Total weight crossing the community boundary."
+              },
+              {
+                "name": "total_strength",
+                "type": "double",
+                "description": "Sum of node strengths in the community."
+              }
+            ]
           },
           {
             "name": "run_summary",
-            "description": "Graph projection and optimization diagnostics for the Leiden partition."
+            "description": "Graph projection and optimization diagnostics for the Leiden partition.",
+            "columns": [
+              {
+                "name": "method",
+                "type": "character",
+                "description": "Algorithm applied to the graph."
+              },
+              {
+                "name": "backend",
+                "type": "character",
+                "description": "igraph routine used for the calculation."
+              },
+              {
+                "name": "backend_version",
+                "type": "character",
+                "description": "Installed igraph version."
+              },
+              {
+                "name": "objective",
+                "type": "character",
+                "description": "Quality function optimized by Leiden."
+              },
+              {
+                "name": "resolution",
+                "type": "numeric",
+                "description": "Modularity resolution parameter."
+              },
+              {
+                "name": "beta",
+                "type": "numeric",
+                "description": "Randomness parameter for Leiden refinement."
+              },
+              {
+                "name": "seed",
+                "type": "integer",
+                "description": "Seed used for random sampling."
+              },
+              {
+                "name": "requested_iterations",
+                "type": "integer",
+                "description": "Leiden iteration setting."
+              },
+              {
+                "name": "backend_executed",
+                "type": "logical",
+                "description": "Whether positive-strength nodes required optimization."
+              },
+              {
+                "name": "convergence_available",
+                "type": "logical",
+                "description": "Whether the backend reports convergence."
+              },
+              {
+                "name": "modularity",
+                "type": "double",
+                "description": "Resolution-adjusted modularity, NA for zero total weight."
+              },
+              {
+                "name": "nodes",
+                "type": "integer",
+                "description": "Number of graph nodes including isolates."
+              },
+              {
+                "name": "communities",
+                "type": "integer",
+                "description": "Number of communities including isolated singletons."
+              },
+              {
+                "name": "input_edges",
+                "type": "integer",
+                "description": "Edge records in the original graph."
+              },
+              {
+                "name": "projected_positive_edges",
+                "type": "integer",
+                "description": "Positive-weight edges in the optimization graph."
+              },
+              {
+                "name": "zero_edges",
+                "type": "integer",
+                "description": "Original zero-weight edge records."
+              },
+              {
+                "name": "isolates",
+                "type": "integer",
+                "description": "Nodes with zero projected strength."
+              },
+              {
+                "name": "projection",
+                "type": "character",
+                "description": "Rule for projecting the original edges to an undirected graph."
+              },
+              {
+                "name": "weight_attribute",
+                "type": "character",
+                "description": "Edge attribute supplying strengths, NA for unit weights."
+              },
+              {
+                "name": "total_weight",
+                "type": "double",
+                "description": "Sum of projected edge weights."
+              },
+              {
+                "name": "memory_estimate_bytes",
+                "type": "double",
+                "description": "Estimated working memory in bytes."
+              }
+            ]
           }
         ]
       }
@@ -1016,7 +1611,58 @@
         "outputs": [
           {
             "name": "metrics",
-            "description": "Per-node graph statistics keyed by node ID for joining to external annotations."
+            "description": "Per-node graph statistics keyed by node ID for joining to external annotations.",
+            "columns": [
+              {
+                "name": "node_id",
+                "type": "character",
+                "description": "Original graph node identifier."
+              },
+              {
+                "name": "degree",
+                "type": "integer",
+                "description": "Incident edge ends counting loops twice."
+              },
+              {
+                "name": "strength",
+                "type": "double",
+                "description": "Sum of incident weights counting loops twice."
+              },
+              {
+                "name": "component_id",
+                "type": "character",
+                "description": "Weak component identifier in order of first appearance."
+              },
+              {
+                "name": "isolate",
+                "type": "logical",
+                "description": "Whether the node has degree zero."
+              },
+              {
+                "name": "in_degree",
+                "type": "integer",
+                "description": "Incoming edges counting each loop once.",
+                "when": "The source graph is directed."
+              },
+              {
+                "name": "out_degree",
+                "type": "integer",
+                "description": "Outgoing edges counting each loop once.",
+                "when": "The source graph is directed."
+              },
+              {
+                "name": "in_strength",
+                "type": "double",
+                "description": "Sum of incoming weights.",
+                "when": "The source graph is directed."
+              },
+              {
+                "name": "out_strength",
+                "type": "double",
+                "description": "Sum of outgoing weights.",
+                "when": "The source graph is directed."
+              }
+            ]
           }
         ]
       }
@@ -1336,15 +1982,206 @@
         "outputs": [
           {
             "name": "nodes",
-            "description": "Aligned node records showing which network contains each node ID."
+            "description": "Aligned node records showing which network contains each node ID.",
+            "columns": [
+              {
+                "name": "node_id",
+                "type": "character",
+                "description": "Original graph node identifier."
+              },
+              {
+                "name": "in_a",
+                "type": "logical",
+                "description": "Whether network A contains this ID."
+              },
+              {
+                "name": "in_b",
+                "type": "logical",
+                "description": "Whether network B contains this ID."
+              },
+              {
+                "name": "membership",
+                "type": "character",
+                "description": "ID classification as shared, a_only or b_only."
+              }
+            ]
           },
           {
             "name": "edges",
-            "description": "Aligned edge IDs and endpoint comparisons, preserving parallel records."
+            "description": "Aligned edge IDs and endpoint comparisons, preserving parallel records.",
+            "columns": [
+              {
+                "name": "edge_id",
+                "type": "character",
+                "description": "Edge record ID used for alignment."
+              },
+              {
+                "name": "source",
+                "type": "character",
+                "description": "Source node ID from A when present, otherwise B."
+              },
+              {
+                "name": "target",
+                "type": "character",
+                "description": "Target node ID from A when present, otherwise B."
+              },
+              {
+                "name": "in_a",
+                "type": "logical",
+                "description": "Whether network A contains this ID."
+              },
+              {
+                "name": "in_b",
+                "type": "logical",
+                "description": "Whether network B contains this ID."
+              },
+              {
+                "name": "membership",
+                "type": "character",
+                "description": "ID classification as shared, a_only or b_only."
+              },
+              {
+                "name": "loop",
+                "type": "logical",
+                "description": "Whether the endpoints coincide."
+              },
+              {
+                "name": "a_weight",
+                "type": "double",
+                "description": "Selected weight in A, NA if unavailable."
+              },
+              {
+                "name": "b_weight",
+                "type": "double",
+                "description": "Selected weight in B, NA if unavailable."
+              },
+              {
+                "name": "weight_delta_a_minus_b",
+                "type": "double",
+                "description": "Weight in A minus weight in B for shared weighted edges."
+              },
+              {
+                "name": "a_sign",
+                "type": "double",
+                "description": "Selected sign in A, NA if unavailable."
+              },
+              {
+                "name": "b_sign",
+                "type": "double",
+                "description": "Selected sign in B, NA if unavailable."
+              },
+              {
+                "name": "sign_agreement",
+                "type": "logical",
+                "description": "Whether selected signs agree for a shared edge, NA without a pair."
+              }
+            ]
           },
           {
             "name": "summary",
-            "description": "Agreement and coverage of the networks on the declared node universe."
+            "description": "Agreement and coverage of the networks on the declared node universe.",
+            "columns": [
+              {
+                "name": "element",
+                "type": "character",
+                "description": "Type of IDs compared, nodes or edge records."
+              },
+              {
+                "name": "a_count",
+                "type": "integer",
+                "description": "IDs in A within the comparison domain."
+              },
+              {
+                "name": "b_count",
+                "type": "integer",
+                "description": "IDs in B within the comparison domain."
+              },
+              {
+                "name": "intersection_count",
+                "type": "integer",
+                "description": "IDs shared between networks."
+              },
+              {
+                "name": "union_count",
+                "type": "integer",
+                "description": "Distinct IDs across both networks."
+              },
+              {
+                "name": "a_only",
+                "type": "integer",
+                "description": "IDs exclusive to A."
+              },
+              {
+                "name": "b_only",
+                "type": "integer",
+                "description": "IDs exclusive to B."
+              },
+              {
+                "name": "jaccard",
+                "type": "double",
+                "description": "Intersection count divided by union count, NA for an empty union."
+              },
+              {
+                "name": "status",
+                "type": "character",
+                "description": "Whether the comparison universe is empty."
+              },
+              {
+                "name": "direction",
+                "type": "character",
+                "description": "Whether edges are directed or undirected."
+              },
+              {
+                "name": "node_universe",
+                "type": "character",
+                "description": "Policy used to select nodes for comparison."
+              },
+              {
+                "name": "node_namespace",
+                "type": "character",
+                "description": "Declared common namespace of node IDs."
+              },
+              {
+                "name": "edge_namespace",
+                "type": "character",
+                "description": "Declared common namespace of edge IDs."
+              },
+              {
+                "name": "excluded_a_edge_records",
+                "type": "integer",
+                "description": "Edges in A outside the chosen node universe."
+              },
+              {
+                "name": "excluded_b_edge_records",
+                "type": "integer",
+                "description": "Edges in B outside the chosen node universe."
+              },
+              {
+                "name": "weights_selected",
+                "type": "logical",
+                "description": "Whether edge weights were compared."
+              },
+              {
+                "name": "signs_selected",
+                "type": "logical",
+                "description": "Whether edge signs were compared."
+              },
+              {
+                "name": "shared_weight_pairs",
+                "type": "integer",
+                "description": "Shared edges compared by weight."
+              },
+              {
+                "name": "shared_sign_pairs",
+                "type": "integer",
+                "description": "Shared edges compared by sign."
+              },
+              {
+                "name": "sign_agreements",
+                "type": "integer",
+                "description": "Shared edges with matching selected signs."
+              }
+            ]
           }
         ]
       }
@@ -1538,15 +2375,301 @@
         "outputs": [
           {
             "name": "pairs",
-            "description": "Observed and null edge mixing by label pair for assessing enrichment or depletion."
+            "description": "Observed and null edge mixing by label pair for assessing enrichment or depletion.",
+            "columns": [
+              {
+                "name": "label_from",
+                "type": "character",
+                "description": "First endpoint label of the tested pair."
+              },
+              {
+                "name": "label_to",
+                "type": "character",
+                "description": "Second endpoint label of the tested pair."
+              },
+              {
+                "name": "nodes_from",
+                "type": "integer",
+                "description": "Retained nodes bearing the first label."
+              },
+              {
+                "name": "nodes_to",
+                "type": "integer",
+                "description": "Retained nodes bearing the second label."
+              },
+              {
+                "name": "observed_edges",
+                "type": "integer",
+                "description": "Edge records matching this label pair."
+              },
+              {
+                "name": "observed_mass",
+                "type": "double",
+                "description": "Total edge weight matching this label pair."
+              },
+              {
+                "name": "null_mean",
+                "type": "double",
+                "description": "Mean statistic under permutation."
+              },
+              {
+                "name": "null_sd",
+                "type": "double",
+                "description": "Sample standard deviation under permutation."
+              },
+              {
+                "name": "effect",
+                "type": "double",
+                "description": "Observed statistic minus its permutation mean."
+              },
+              {
+                "name": "z",
+                "type": "double",
+                "description": "Effect divided by null standard deviation when defined."
+              },
+              {
+                "name": "upper_exceedances",
+                "type": "integer",
+                "description": "Permutations reaching or exceeding the observed statistic within tolerance."
+              },
+              {
+                "name": "lower_exceedances",
+                "type": "integer",
+                "description": "Permutations at or below the observed statistic within tolerance."
+              },
+              {
+                "name": "p_upper",
+                "type": "double",
+                "description": "Upper-tail permutation probability with plus-one correction."
+              },
+              {
+                "name": "p_lower",
+                "type": "double",
+                "description": "Lower-tail permutation probability with plus-one correction."
+              },
+              {
+                "name": "p_two_sided",
+                "type": "double",
+                "description": "Twice the smaller tail probability capped at one."
+              },
+              {
+                "name": "upper_tail_ci_low",
+                "type": "double",
+                "description": "Lower 95% confidence bound for the upper-tail probability."
+              },
+              {
+                "name": "upper_tail_ci_high",
+                "type": "double",
+                "description": "Upper 95% confidence bound for the upper-tail probability."
+              },
+              {
+                "name": "lower_tail_ci_low",
+                "type": "double",
+                "description": "Lower 95% confidence bound for the lower-tail probability."
+              },
+              {
+                "name": "lower_tail_ci_high",
+                "type": "double",
+                "description": "Upper 95% confidence bound for the lower-tail probability."
+              },
+              {
+                "name": "inference_status",
+                "type": "character",
+                "description": "Whether inference is defined or why it is unavailable."
+              },
+              {
+                "name": "p_adjusted_upper",
+                "type": "double",
+                "description": "Benjamini-Hochberg adjusted upper-tail probability."
+              },
+              {
+                "name": "p_adjusted_lower",
+                "type": "double",
+                "description": "Benjamini-Hochberg adjusted lower-tail probability."
+              },
+              {
+                "name": "p_adjusted_two_sided",
+                "type": "double",
+                "description": "Benjamini-Hochberg adjusted two-sided probability."
+              },
+              {
+                "name": "ratio",
+                "type": "double",
+                "description": "Observed mass divided by mean null mass, NA for a zero denominator."
+              }
+            ]
           },
           {
             "name": "node_domain",
-            "description": "Inclusion status for each original node after matching and missing-value handling."
+            "description": "Inclusion status for each original node after matching and missing-value handling.",
+            "columns": [
+              {
+                "name": "node_id",
+                "type": "character",
+                "description": "Original graph node identifier."
+              },
+              {
+                "name": "included",
+                "type": "logical",
+                "description": "Whether this node entered the permutation domain."
+              },
+              {
+                "name": "exclusion",
+                "type": "character",
+                "description": "Inclusion marker or reason for omission."
+              },
+              {
+                "name": "permutation_stratum",
+                "type": "character",
+                "description": "Permutation group label, all for unrestricted shuffling."
+              }
+            ]
           },
           {
             "name": "summary",
-            "description": "Graph and permutation diagnostics for interpreting the pairwise enrichment estimates."
+            "description": "Graph and permutation diagnostics for interpreting the pairwise enrichment estimates.",
+            "columns": [
+              {
+                "name": "input_nodes",
+                "type": "integer",
+                "description": "Original graph nodes."
+              },
+              {
+                "name": "included_nodes",
+                "type": "integer",
+                "description": "Nodes retained for inference."
+              },
+              {
+                "name": "excluded_nodes",
+                "type": "integer",
+                "description": "Nodes omitted because of missing annotations."
+              },
+              {
+                "name": "input_edges",
+                "type": "integer",
+                "description": "Edge records in the original graph."
+              },
+              {
+                "name": "included_edges",
+                "type": "integer",
+                "description": "Edges with both endpoints retained."
+              },
+              {
+                "name": "excluded_edges",
+                "type": "integer",
+                "description": "Edges removed with omitted nodes."
+              },
+              {
+                "name": "input_loops",
+                "type": "integer",
+                "description": "Original self-loop count."
+              },
+              {
+                "name": "included_loops",
+                "type": "integer",
+                "description": "Self-loop count after node filtering."
+              },
+              {
+                "name": "direction",
+                "type": "character",
+                "description": "Whether edges are directed or undirected."
+              },
+              {
+                "name": "weight_attribute",
+                "type": "character",
+                "description": "Edge attribute supplying strengths, NA for unit weights."
+              },
+              {
+                "name": "missing",
+                "type": "character",
+                "description": "Policy applied to absent annotations."
+              },
+              {
+                "name": "permutation_domain",
+                "type": "character",
+                "description": "Whether shuffling is unrestricted or confined to supplied strata."
+              },
+              {
+                "name": "strata",
+                "type": "integer",
+                "description": "Number of permutation groups."
+              },
+              {
+                "name": "singleton_strata",
+                "type": "integer",
+                "description": "Groups containing a single node."
+              },
+              {
+                "name": "draws",
+                "type": "integer",
+                "description": "Number of permutations."
+              },
+              {
+                "name": "seed",
+                "type": "integer",
+                "description": "Seed used for random sampling."
+              },
+              {
+                "name": "rng",
+                "type": "character",
+                "description": "Random generator and state restoration policy."
+              },
+              {
+                "name": "tails",
+                "type": "character",
+                "description": "Definition of one-sided and two-sided probabilities."
+              },
+              {
+                "name": "tail_comparison_tolerance",
+                "type": "character",
+                "description": "Numerical tolerance used in exceedance counts."
+              },
+              {
+                "name": "one_sided_resolution",
+                "type": "double",
+                "description": "Minimum attainable corrected one-sided probability."
+              },
+              {
+                "name": "two_sided_resolution",
+                "type": "double",
+                "description": "Minimum attainable corrected two-sided probability."
+              },
+              {
+                "name": "uncertainty",
+                "type": "character",
+                "description": "Confidence interval method for tail probabilities."
+              },
+              {
+                "name": "adjustment",
+                "type": "character",
+                "description": "Multiple-testing procedure and family definition."
+              },
+              {
+                "name": "null_preserves",
+                "type": "character",
+                "description": "Properties held fixed during permutation."
+              },
+              {
+                "name": "movable_nodes",
+                "type": "integer",
+                "description": "Nodes in strata containing more than one distinct annotation value."
+              },
+              {
+                "name": "locked_strata",
+                "type": "integer",
+                "description": "Permutation groups with no annotation variation."
+              },
+              {
+                "name": "pair_counting",
+                "type": "character",
+                "description": "How edges, direction, parallel records and loops contribute."
+              },
+              {
+                "name": "adjustment_family_size",
+                "type": "integer",
+                "description": "Number of hypotheses per tail for multiple-testing adjustment."
+              }
+            ]
           }
         ]
       }
@@ -1761,19 +2884,402 @@
         "outputs": [
           {
             "name": "statistics",
-            "description": "Observed graph autocorrelation and permutation results for each numeric annotation."
+            "description": "Observed graph autocorrelation and permutation results for each numeric annotation.",
+            "columns": [
+              {
+                "name": "variable",
+                "type": "character",
+                "description": "Numeric annotation column under analysis."
+              },
+              {
+                "name": "statistic",
+                "type": "character",
+                "description": "Global spatial autocorrelation measure."
+              },
+              {
+                "name": "observed_I",
+                "type": "double",
+                "description": "Observed global Moran I, NA when undefined."
+              },
+              {
+                "name": "n",
+                "type": "integer",
+                "description": "Nodes in the analysis including isolates."
+              },
+              {
+                "name": "S0",
+                "type": "double",
+                "description": "Sum of all weights in the effective spatial weights matrix."
+              },
+              {
+                "name": "normalization",
+                "type": "character",
+                "description": "Whether weights are raw or row-normalized."
+              },
+              {
+                "name": "isolates",
+                "type": "integer",
+                "description": "Retained nodes with zero incident strength."
+              },
+              {
+                "name": "locked_strata",
+                "type": "integer",
+                "description": "Permutation groups with no annotation variation."
+              },
+              {
+                "name": "mean",
+                "type": "double",
+                "description": "Mean annotation over included nodes."
+              },
+              {
+                "name": "sum_squared_deviations",
+                "type": "double",
+                "description": "Sum of squared deviations from the annotation mean."
+              },
+              {
+                "name": "movable_nodes",
+                "type": "integer",
+                "description": "Nodes in strata containing more than one distinct annotation value."
+              },
+              {
+                "name": "null_mean",
+                "type": "double",
+                "description": "Mean statistic under permutation."
+              },
+              {
+                "name": "null_sd",
+                "type": "double",
+                "description": "Sample standard deviation under permutation."
+              },
+              {
+                "name": "effect",
+                "type": "double",
+                "description": "Observed statistic minus its permutation mean."
+              },
+              {
+                "name": "z",
+                "type": "double",
+                "description": "Effect divided by null standard deviation when defined."
+              },
+              {
+                "name": "upper_exceedances",
+                "type": "integer",
+                "description": "Permutations reaching or exceeding the observed statistic within tolerance."
+              },
+              {
+                "name": "lower_exceedances",
+                "type": "integer",
+                "description": "Permutations at or below the observed statistic within tolerance."
+              },
+              {
+                "name": "p_upper",
+                "type": "double",
+                "description": "Upper-tail permutation probability with plus-one correction."
+              },
+              {
+                "name": "p_lower",
+                "type": "double",
+                "description": "Lower-tail permutation probability with plus-one correction."
+              },
+              {
+                "name": "p_two_sided",
+                "type": "double",
+                "description": "Twice the smaller tail probability capped at one."
+              },
+              {
+                "name": "upper_tail_ci_low",
+                "type": "double",
+                "description": "Lower 95% confidence bound for the upper-tail probability."
+              },
+              {
+                "name": "upper_tail_ci_high",
+                "type": "double",
+                "description": "Upper 95% confidence bound for the upper-tail probability."
+              },
+              {
+                "name": "lower_tail_ci_low",
+                "type": "double",
+                "description": "Lower 95% confidence bound for the lower-tail probability."
+              },
+              {
+                "name": "lower_tail_ci_high",
+                "type": "double",
+                "description": "Upper 95% confidence bound for the lower-tail probability."
+              },
+              {
+                "name": "inference_status",
+                "type": "character",
+                "description": "Whether inference is defined or why it is unavailable."
+              },
+              {
+                "name": "p_adjusted_upper",
+                "type": "double",
+                "description": "Benjamini-Hochberg adjusted upper-tail probability."
+              },
+              {
+                "name": "p_adjusted_lower",
+                "type": "double",
+                "description": "Benjamini-Hochberg adjusted lower-tail probability."
+              },
+              {
+                "name": "p_adjusted_two_sided",
+                "type": "double",
+                "description": "Benjamini-Hochberg adjusted two-sided probability."
+              }
+            ]
           },
           {
             "name": "local_contributions",
-            "description": "Node-level contributions to the global autocorrelation statistic for each variable."
+            "description": "Node-level contributions to the global autocorrelation statistic for each variable.",
+            "columns": [
+              {
+                "name": "node_id",
+                "type": "character",
+                "description": "Original graph node identifier."
+              },
+              {
+                "name": "variable",
+                "type": "character",
+                "description": "Numeric annotation column under analysis."
+              },
+              {
+                "name": "value",
+                "type": "numeric",
+                "description": "Original numeric annotation."
+              },
+              {
+                "name": "centered_value",
+                "type": "double",
+                "description": "Annotation minus the included-node mean."
+              },
+              {
+                "name": "spatial_lag",
+                "type": "double",
+                "description": "Weighted sum of neighboring centered values."
+              },
+              {
+                "name": "local_I",
+                "type": "double",
+                "description": "Centered value times spatial lag divided by population variance."
+              },
+              {
+                "name": "quadrant",
+                "type": "character",
+                "description": "Sign combination of centered value and lag, or zero_or_isolate."
+              },
+              {
+                "name": "isolate",
+                "type": "logical",
+                "description": "Whether incident strength is zero."
+              },
+              {
+                "name": "inference",
+                "type": "character",
+                "description": "Indicates descriptive contributions without a local test."
+              }
+            ]
           },
           {
             "name": "node_domain",
-            "description": "Inclusion status for each original node after matching and missing-value handling."
+            "description": "Inclusion status for each original node after matching and missing-value handling.",
+            "columns": [
+              {
+                "name": "node_id",
+                "type": "character",
+                "description": "Original graph node identifier."
+              },
+              {
+                "name": "included",
+                "type": "logical",
+                "description": "Whether this node entered the permutation domain."
+              },
+              {
+                "name": "exclusion",
+                "type": "character",
+                "description": "Inclusion marker or reason for omission."
+              },
+              {
+                "name": "permutation_stratum",
+                "type": "character",
+                "description": "Permutation group label, all for unrestricted shuffling."
+              }
+            ]
           },
           {
             "name": "summary",
-            "description": "Counts and permutation settings for interpreting the autocorrelation tests."
+            "description": "Counts and permutation settings for interpreting the autocorrelation tests.",
+            "columns": [
+              {
+                "name": "input_nodes",
+                "type": "integer",
+                "description": "Original graph nodes."
+              },
+              {
+                "name": "included_nodes",
+                "type": "integer",
+                "description": "Nodes retained for inference."
+              },
+              {
+                "name": "excluded_nodes",
+                "type": "integer",
+                "description": "Nodes omitted because of missing annotations."
+              },
+              {
+                "name": "input_edges",
+                "type": "integer",
+                "description": "Edge records in the original graph."
+              },
+              {
+                "name": "included_edges",
+                "type": "integer",
+                "description": "Edges with both endpoints retained."
+              },
+              {
+                "name": "excluded_edges",
+                "type": "integer",
+                "description": "Edges removed with omitted nodes."
+              },
+              {
+                "name": "input_loops",
+                "type": "integer",
+                "description": "Original self-loop count."
+              },
+              {
+                "name": "included_loops",
+                "type": "integer",
+                "description": "Self-loop count after node filtering."
+              },
+              {
+                "name": "direction",
+                "type": "character",
+                "description": "Whether edges are directed or undirected."
+              },
+              {
+                "name": "weight_attribute",
+                "type": "character",
+                "description": "Edge attribute supplying strengths, NA for unit weights."
+              },
+              {
+                "name": "missing",
+                "type": "character",
+                "description": "Policy applied to absent annotations."
+              },
+              {
+                "name": "permutation_domain",
+                "type": "character",
+                "description": "Whether shuffling is unrestricted or confined to supplied strata."
+              },
+              {
+                "name": "strata",
+                "type": "integer",
+                "description": "Number of permutation groups."
+              },
+              {
+                "name": "singleton_strata",
+                "type": "integer",
+                "description": "Groups containing a single node."
+              },
+              {
+                "name": "draws",
+                "type": "integer",
+                "description": "Number of permutations."
+              },
+              {
+                "name": "seed",
+                "type": "integer",
+                "description": "Seed used for random sampling."
+              },
+              {
+                "name": "rng",
+                "type": "character",
+                "description": "Random generator and state restoration policy."
+              },
+              {
+                "name": "tails",
+                "type": "character",
+                "description": "Definition of one-sided and two-sided probabilities."
+              },
+              {
+                "name": "tail_comparison_tolerance",
+                "type": "character",
+                "description": "Numerical tolerance used in exceedance counts."
+              },
+              {
+                "name": "one_sided_resolution",
+                "type": "double",
+                "description": "Minimum attainable corrected one-sided probability."
+              },
+              {
+                "name": "two_sided_resolution",
+                "type": "double",
+                "description": "Minimum attainable corrected two-sided probability."
+              },
+              {
+                "name": "uncertainty",
+                "type": "character",
+                "description": "Confidence interval method for tail probabilities."
+              },
+              {
+                "name": "adjustment",
+                "type": "character",
+                "description": "Multiple-testing procedure and family definition."
+              },
+              {
+                "name": "null_preserves",
+                "type": "character",
+                "description": "Properties held fixed during permutation."
+              },
+              {
+                "name": "normalization",
+                "type": "character",
+                "description": "Whether weights are raw or row-normalized."
+              },
+              {
+                "name": "S0",
+                "type": "double",
+                "description": "Sum of all weights in the effective spatial weights matrix."
+              },
+              {
+                "name": "n",
+                "type": "integer",
+                "description": "Nodes in the analysis including isolates."
+              },
+              {
+                "name": "isolates",
+                "type": "integer",
+                "description": "Retained nodes with zero incident strength."
+              },
+              {
+                "name": "variables",
+                "type": "integer",
+                "description": "Number of numeric annotation columns tested."
+              },
+              {
+                "name": "adjustment_family_size",
+                "type": "integer",
+                "description": "Number of hypotheses per tail for multiple-testing adjustment."
+              },
+              {
+                "name": "pair_counting",
+                "type": "character",
+                "description": "How edges, direction, parallel records and loops contribute."
+              },
+              {
+                "name": "isolate_policy",
+                "type": "character",
+                "description": "Treatment of zero-strength nodes in global estimates."
+              },
+              {
+                "name": "local_convention",
+                "type": "character",
+                "description": "Scaling convention used for local Moran contributions."
+              },
+              {
+                "name": "local_global_identity",
+                "type": "character",
+                "description": "Relationship between average local contribution and global Moran I."
+              }
+            ]
           }
         ]
       }
@@ -1895,7 +3401,34 @@
           },
           {
             "name": "import_summary",
-            "description": "Node, edge and loop counts after symmetrization."
+            "description": "Node, edge and loop counts after symmetrization.",
+            "columns": [
+              {
+                "name": "nodes",
+                "type": "integer",
+                "description": "Number of graph nodes including isolates."
+              },
+              {
+                "name": "edges",
+                "type": "integer",
+                "description": "Number of imported edge records."
+              },
+              {
+                "name": "loops",
+                "type": "integer",
+                "description": "Edges whose endpoints are the same node."
+              },
+              {
+                "name": "direction",
+                "type": "character",
+                "description": "Whether edges are directed or undirected."
+              },
+              {
+                "name": "generated_edge_ids",
+                "type": "logical",
+                "description": "Whether import assigned edge IDs automatically."
+              }
+            ]
           }
         ],
         "parameters": [
