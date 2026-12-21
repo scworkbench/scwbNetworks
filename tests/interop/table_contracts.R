@@ -45,7 +45,7 @@ partition <- function(g) run("scwbnetworks::graph_communities", source=refs(g)$r
 labels <- function(ref) run(label_op, memberships=ref,space="latent")$outputs$clusters$value
 if (stage) {
   nn <- refs(run("scwbrepresentation::knn_neighbors",space="latent",
-                 query_cells=ids,candidate_cells=ids,k=4L,include_query=TRUE,backend="rann_exact"))
+                 query_cells=ids,candidate_cells=ids,k=4L,backend="rann_exact"))
   other <- refs(run("tablefixture::produce",space="latent"))
   part <- refs(partition(graph(nn$neighbors)))
 } else {

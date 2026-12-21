@@ -19,7 +19,7 @@ stopifnot(identical(scworkbench::wb_op_interface("scwbnetworks::graph_communitie
                     "ordinary_undirected_auto_v1"))
 if (!fresh) {
   nn <- wb$ops$scwbrepresentation$knn_neighbors(space="latent",query_cells=ids,
-    candidate_cells=ids,k=6L,include_query=TRUE,backend="rann_exact")
+    candidate_cells=ids,k=6L,backend="rann_exact")
   g <- graph(neighbors=nn,k=5L,symmetrize="union",weighting="inverse_distance")
 } else {
   keys <- readRDS(paste0(path,".rds"))

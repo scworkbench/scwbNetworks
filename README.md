@@ -153,10 +153,10 @@ argument guidance and installed script path.
 
 Read the [installed walkthrough](inst/scworkbench/guides/graph_from_neighbors.md) to build a weighted graph from a space and keep the resulting labels. For a retained space, start with `space <- wb$get(key)`.
 
-[Complete core example](inst/examples/neighbors.R). Select the same query and
-candidate IDs. Search for one extra result to accommodate self matches.
-The graph operation drops self by ID and keeps the first k other cells by
-rank. Union keeps either direction, mutual requires both. Every query is a
+[Complete core example](inst/examples/neighbors.R). Request k neighbors in
+`knn_neighbors`. By default each cell excludes itself and the graph uses
+all returned neighbors. Set a smaller graph k to truncate by rank.
+Union keeps either direction, mutual requires both. Every query is a
 node. Edges store distance d and weight 1/(1+d), or 1 for binary weighting.
 Supply `weight_attribute = "weight"` at clustering time. Reuse the retained
 graph key to vary resolution without recomputing neighbors. Cell alignment

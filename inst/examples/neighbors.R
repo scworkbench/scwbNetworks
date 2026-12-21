@@ -10,7 +10,7 @@ wb_define_cells(b, ids)
 wb_add_space(b, "latent", z)
 nn <- wb_session_run_op(wb_session_new(), b, "scwbrepresentation::knn_neighbors",
   inputs = list(space = "latent", query_cells = ids, candidate_cells = ids,
-    include_query = TRUE, k = 6L, backend = "rann_exact"))
+    k = 5L, backend = "rann_exact"))
 g <- wb_session_run_op(nn$session, b, "scwbnetworks::graph_from_neighbors",
   inputs = list(neighbors = wb_ref_run(nn$run$run_id, "neighbors"), k = 5L))
 part <- wb_session_run_op(g$session, b, "scwbnetworks::graph_communities",

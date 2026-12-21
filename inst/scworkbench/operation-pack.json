@@ -1782,7 +1782,7 @@
       "name": "graph_from_neighbors",
       "qualified_name": "scwbnetworks::graph_from_neighbors",
       "title": "Construct an undirected cell graph from ranked neighbors",
-      "description": "Select the first k other cells per query, symmetrize directed choices and publish a reusable graph with weight and distance attributes.",
+      "description": "Use all other neighbors per query or limit to the first k, symmetrize directed choices and publish a reusable graph with weight and distance attributes.",
       "runner": ".graph_from_neighbors",
       "inputs": [
         {
@@ -1836,8 +1836,7 @@
         "properties": {
           "k": {
             "type": "integer",
-            "minimum": 1,
-            "default": 20
+            "minimum": 1
           },
           "symmetrize": {
             "type": "string",
@@ -1886,7 +1885,7 @@
           {
             "name": "neighbors",
             "label": "Neighbors",
-            "help": "Ranked knn_neighbors table on one cell population. Include queries and request at least k + 1 candidates to allow self removal."
+            "help": "Ranked knn_neighbors table on one cell population. Self matches are ignored."
           }
         ],
         "outputs": [
@@ -1903,7 +1902,7 @@
           {
             "name": "k",
             "type": "int",
-            "help": "Number of other cells retained per query after dropping self. Insufficient neighbors cause an error."
+            "help": "Optional limit on other neighbors per query. Omit to use all supplied non-self neighbors. Each query must have at least one."
           },
           {
             "name": "symmetrize",

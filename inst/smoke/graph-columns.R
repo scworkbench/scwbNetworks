@@ -14,7 +14,7 @@ set.seed(3)
 wb_add_space(b,"latent",matrix(rnorm(36),12,dimnames=list(ids,paste0("D",1:3))))
 s <- wb_session_create(b,root)
 nn <- wb_session_run_op(s,b,"scwbrepresentation::knn_neighbors",inputs=list(space="latent",
-  query_cells=ids,candidate_cells=ids,k=4L,include_query=TRUE,backend="rann_exact"))
+  query_cells=ids,candidate_cells=ids,k=4L,backend="rann_exact"))
 ref <- function(z, key) wb_ref_run(z$run$run_id,key)
 g <- wb_session_run_op(nn$session,b,"scwbnetworks::graph_from_neighbors",
   inputs=list(neighbors=ref(nn,"neighbors"),k=3L,symmetrize="union",weighting="inverse_distance"))

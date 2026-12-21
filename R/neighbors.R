@@ -21,8 +21,10 @@
   if (any(distance[i == j] != 0)) .fail("Self distances must be zero")
   other <- which(i != j)
   counts <- tabulate(i[other], nbins = length(nodes))
-  if (any(counts < k)) .fail("Insufficient other neighbors. Request k + 1 with include_query = TRUE")
-  take <- other[sequence(counts) <= k]
+  if (any(counts == 0L)) .fail("Each query needs at least one other neighbor")
+  if (!is.null(k) && any(counts < k))
+    .fail("Insufficient other neighbors. Reduce k or request more neighbors in knn_neighbors.")
+  take <- if (is.null(k)) other else other[sequence(counts) <= k]
   lo <- pmin(i[take], j[take])
   hi <- pmax(i[take], j[take])
   pair <- paste(lo, hi)

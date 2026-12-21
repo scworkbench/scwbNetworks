@@ -25,8 +25,8 @@
   },
   "scwbnetworks::graph_from_neighbors": {
     "purpose": "Construct a reusable undirected cell graph from a directed neighbor search.",
-    "assumptions": "Use knn_neighbors with the same ordered cell IDs for queries and candidates, include_query = TRUE and at least k + 1 results.",
-    "algorithm": "Remove self by ID and keep the first k other cells in supplied rank order. Retain all queries in order, even mutual-graph isolates.",
+    "assumptions": "Use a within-population neighbor table. Every query must have at least one other neighbor.",
+    "algorithm": "Remove self by ID and use all remaining neighbors unless k limits the number per query. Retain all queries in order, even mutual-graph isolates.",
     "definition": "Union keeps either choice, mutual requires both. Store one edge per pair, first distance d and weight 1/(1+d) for inverse_distance or 1 for binary. Reciprocal distances must agree within 1e-12 times max(1,d1,d2).",
     "outputs": "Native graph with distance and weight attributes plus import summary. Select weight_attribute = weight explicitly in graph_communities.",
     "computation": "In-memory CPU grouping by unordered endpoint pair followed by bounded graph writes.",
