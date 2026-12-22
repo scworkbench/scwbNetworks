@@ -18,6 +18,7 @@ nn <- wb_session_run_op(s,b,"scwbrepresentation::knn_neighbors",inputs=list(spac
 ref <- function(z, key) wb_ref_run(z$run$run_id,key)
 g <- wb_session_run_op(nn$session,b,"scwbnetworks::graph_from_neighbors",
   inputs=list(neighbors=ref(nn,"neighbors"),k=3L,symmetrize="union",weighting="inverse_distance"))
+wb_close_bundle(wb_session_view(g$session))
 s <- wb_session_resume(b,g$session$durable$workspace)
 leiden <- function(s,source) wb_session_run_op(s,b,"scwbnetworks::graph_communities",
   inputs=list(source=source,weight_attribute="weight",resolution=1.2,iterations=2L,seed=4L))
