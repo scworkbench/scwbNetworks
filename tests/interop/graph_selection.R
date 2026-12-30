@@ -32,7 +32,7 @@ direct <- cluster(g$result)
 binding <- function(x) wb$history(x$memberships)$run$inputs$user_inputs
 stopifnot(identical(binding(chosen),binding(direct)), !is.null(binding(chosen)$source))
 if (!fresh) {
-  saved <- wb$keep(result=g$result, other=nn$neighbor_distance,.warn=FALSE)
+  saved <- wb$keep(result=g$result, other=nn$neighbors,.warn=FALSE)
   saveRDS(wb$keys(saved),paste0(path,".rds"))
 } else {
   before <- wb$staged()

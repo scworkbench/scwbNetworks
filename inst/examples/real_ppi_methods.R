@@ -1,4 +1,6 @@
 #!/usr/bin/env Rscript
+# Advanced direct-core qualification script. For an analyst workflow use
+# wb$example("graph_communities") in scwbClient.
 # Offline extension. Real physical edges are unsigned; regulatory signs exist ONLY in an owned toy.
 args<-commandArgs(TRUE)
 if(!length(args))stop('Usage: Rscript real_ppi_methods.R OUTPUT_DIRECTORY [DATA_DIRECTORY]')

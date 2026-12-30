@@ -1,4 +1,6 @@
 #!/usr/bin/env Rscript
+# Advanced direct-core qualification script. For an analyst workflow use
+# wb$example("graph_from_edge_table") in scwbClient.
 # Offline IntAct example. Requires exact qualified local core03e56c5 (not the
 # older core in the collaborator SIF) and this installed example pack.
 args <- commandArgs(TRUE)

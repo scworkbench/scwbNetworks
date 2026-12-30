@@ -23,6 +23,14 @@ s <- wb_session_resume(b,g$session$durable$workspace)
 leiden <- function(s,source) wb_session_run_op(s,b,"scwbnetworks::graph_communities",
   inputs=list(source=source,weight_attribute="weight",resolution=1.2,iterations=2L,seed=4L))
 cl <- leiden(s,ref(g,"result"))
+# A completed publication can retire its stage. Preserve only this
+# test fixture's staged graph and seal for the independent Python reader.
+files <- Sys.glob(file.path(root, "session*", "stage", "operation_calls", "*",
+                            "outputs", "result", "graph.h5"))
+stopifnot(length(files)==1L)
+fixture <- file.path(root, "staged-example")
+stopifnot(dir.create(fixture), all(file.copy(
+  c(files,file.path(dirname(files),"payload.json")),fixture)))
 kept <- wb_session_promote_current(b,cl$session,outputs=list(ref(nn,"neighbors"),
   ref(g,"result"),ref(cl,"memberships")))$promoted
 id <- kept$artifact_id[kept$run_id==g$run$run_id & kept$output=="result"]

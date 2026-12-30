@@ -1,8 +1,21 @@
 # scwbNetworks
 
+## Start with scwbClient
+
+Open an existing bundle and inspect a method. The example uses its own synthetic data.
+
+```r
+wb <- scwbClient::scwb_open(path, packs = "scwbNetworks")
+wb$guide("graph_from_neighbors")
+wb$example("graph_from_neighbors")
+wb$close()
+```
+
+## Pack reference
+
 Native graph operations for the current R operation-pack contract.
 Install the pack with compatible dependencies and activate it in each R
-process with `wb_operation_pack_load("scwbNetworks")`.
+process with `wb$activate("scwbNetworks")`.
 
 The interface contains eleven current native R operations.
 
@@ -96,7 +109,7 @@ public chain. Run it with the source-pinned compatible core and this pack in a p
 ## Run locally
 
 Install the companion core Git archive and this package into a private R library,
-then activate explicitly with `wb_operation_pack_load("scwbNetworks")`. Namespace
+then activate explicitly with `wb$activate("scwbNetworks")`. Namespace
 loading alone does not register operations. For example:
 
 ```sh

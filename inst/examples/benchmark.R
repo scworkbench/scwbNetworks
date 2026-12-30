@@ -1,3 +1,5 @@
+# Advanced direct-core qualification script. For an analyst workflow use
+# wb$example("graph_node_metrics") in scwbClient.
 args<-commandArgs(TRUE)
 root<-if(length(args))args[[1L]] else tempfile('network-benchmark-')
 dir.create(root,recursive=TRUE,showWarnings=FALSE)
